@@ -402,14 +402,29 @@ class Store:
      db.execute('DELETE FROM records WHERE kind=? AND natural_key=?',(p['kind'],item['data'][key]))
     if item['status']=='accepted':db.execute('INSERT INTO records VALUES(?,?,?,?,?,?,?,?)',(p['kind'],item['data'][key],item['row_hash'],json.dumps(item['data']),upload_id,item['record'],json.dumps(item['raw']),json.dumps(item['transforms'])))
    if self.fault_hook:self.fault_hook('after-records')
+   result['link_check']=self.link_report(db)
+   db.execute('UPDATE uploads SET result=? WHERE id=?',(json.dumps(result,allow_nan=False),upload_id))
    db.execute('INSERT INTO events(created,upload_id,event_type)VALUES(?,?,?)',(committed_at,upload_id,'ingestion_committed'))
    db.execute('UPDATE validations SET committed=? WHERE id=?',(upload_id,identifier))
   return result
+ def link_report(self,db=None,limit=200):
+  """Re-check every stored work order's equipment link against the current asset register."""
+  if db is None:
+   with self.connect()as db:return self.link_report(db,limit)
+  assets={r['natural_key']for r in db.execute("SELECT natural_key FROM records WHERE kind='assets'")}
+  linked=unassigned=0;unlinked=[]
+  for r in db.execute("SELECT natural_key,data,upload_id FROM records WHERE kind='work-orders' ORDER BY natural_key"):
+   eq=json.loads(r['data']).get('equipment_id')
+   if not eq:unassigned+=1
+   elif eq in assets:linked+=1
+   else:unlinked.append({'work_order_id':r['natural_key'],'equipment_id':eq,'upload_id':r['upload_id']})
+  total=linked+unassigned+len(unlinked)
+  return {'version':'asset-link-check-1.0','checked_at':utcnow(),'asset_register':bool(assets),'assets':len(assets),'work_orders':total,'linked':linked if assets else 0,'unverified':0 if assets else linked+len(unlinked),'unlinked_count':len(unlinked)if assets else 0,'unassigned':unassigned,'unlinked':unlinked[:limit]if assets else[],'definition':'Stored work orders whose equipment_id is not in the current local asset register. Checked after every import, whichever dataset arrives first.'}
  def history(self):
   with self.connect()as db:
-   runs=[dict(r)for r in db.execute('SELECT id,created,kind,filename,ledger FROM uploads ORDER BY rowid DESC LIMIT 30')];counts={r['kind']:r['n']for r in db.execute('SELECT kind,count(*) AS n FROM records GROUP BY kind')}
+   runs=[dict(r)for r in db.execute('SELECT id,created,kind,filename,ledger FROM uploads ORDER BY rowid DESC LIMIT 30')];counts={r['kind']:r['n']for r in db.execute('SELECT kind,count(*) AS n FROM records GROUP BY kind')};links=self.link_report(db,50)
   for r in runs:r['ledger']=json.loads(r['ledger'])
-  return {'runs':runs,'counts':counts}
+  return {'runs':runs,'counts':counts,'links':links}
  def result(self,identifier):
   with self.connect()as db:r=db.execute('SELECT result FROM uploads WHERE id=?',(identifier,)).fetchone()
   if not r:raise Problem('Import result not found.',404)

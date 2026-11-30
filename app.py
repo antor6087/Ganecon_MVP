@@ -32,6 +32,7 @@ def make_handler(store):
      evidence_path=ROOT/'evidence/validation_report.json';evidence=json.loads(evidence_path.read_text(encoding='utf-8'))if evidence_path.exists()else None
      return self.send(200,{'contract':CONTRACT,'schema_version':SCHEMA_VERSION,'model':store.mapper.metadata,'history':store.history(),'evidence':evidence,'scope':'Local single-user prototype. Use synthetic or de-identified data. No client-platform connection.'})
     if path=='/api/history':return self.send(200,store.history())
+    if path=='/api/links':return self.send(200,store.link_report())
     if path.startswith('/api/results/'):
      suffix=path[len('/api/results/'):];is_csv=suffix.endswith('.csv');identifier=suffix[:-4]if is_csv else suffix;result=store.result(identifier)
      if is_csv:
