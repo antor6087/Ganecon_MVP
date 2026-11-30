@@ -43,7 +43,15 @@ def make_handler(store):
     raise Problem('Not found.',404)
    except Problem as e:self.send(e.status,{'error':e.message,'details':e.details})
    except Exception:logging.exception('Request failed');self.send(500,{'error':'Local server error. No successful import is assumed. Check the server log and retry validation.'})
+  def drain(self):
+   # Read an unread request body before an early refusal; on Windows, closing with unread data aborts the response.
+   if getattr(self,'body_read',False):return
+   try:length=int(self.headers.get('Content-Length','0'))
+   except ValueError:return
+   if 0<length<=MAX_BYTES*3:self.rfile.read(length)
+   self.body_read=True
   def do_POST(self):
+   self.body_read=False
    try:
     if not self.host_ok():raise Problem('This prototype serves localhost only.',403)
     origins={f'http://127.0.0.1:{self.server.server_port}',f'http://localhost:{self.server.server_port}'}
@@ -53,7 +61,8 @@ def make_handler(store):
     try:length=int(self.headers.get('Content-Length','0'))
     except ValueError:raise Problem('Invalid request length.',400)
     if not 0<length<=MAX_BYTES*3:raise Problem('Request size exceeds the prototype limit.',413)
-    try:body=json.loads(self.rfile.read(length).decode('utf-8'),parse_constant=lambda _:(_ for _ in ()).throw(ValueError('Non-finite JSON')))
+    raw=self.rfile.read(length);self.body_read=True
+    try:body=json.loads(raw.decode('utf-8'),parse_constant=lambda _:(_ for _ in ()).throw(ValueError('Non-finite JSON')))
     except (ValueError,UnicodeDecodeError):raise Problem('Invalid UTF-8 JSON.',400)
     if not isinstance(body,dict):raise Problem('A JSON object is required.',400)
     path=urlparse(self.path).path
@@ -63,7 +72,7 @@ def make_handler(store):
      if not isinstance(body.get('validation_id'),str):raise Problem('Validation ID is required.',400)
      return self.send(200,store.commit(body['validation_id'],body.get('accept_warnings'),body.get('confirm')))
     raise Problem('Not found.',404)
-   except Problem as e:self.send(e.status,{'error':e.message,'details':e.details})
+   except Problem as e:self.drain();self.send(e.status,{'error':e.message,'details':e.details})
    except Exception:logging.exception('Request failed');self.send(500,{'error':'Local server error. The import transaction was rolled back. Run validation again.'})
  return Handler
 
