@@ -252,6 +252,7 @@ def normalise(field,value,kind,unit,policy=None):
   return out,{'rule':'status-vocabulary-1.0','original':value,'converted':out},warning
  if typ=='criticality':
   labels={'CRITICAL':5,'HIGH':4,'MEDIUM':3,'LOW':2,'VERY LOW':1,'A':5,'B':4,'C':3,'D':2,'E':1}
+  if s.upper()in {'NON','NOT ASSESSED','UNASSESSED'}:return None,{'rule':'criticality-1-to-5-1.0','original':value,'converted':None,'meaning':'not assessed'},'Criticality not assessed; stored with no rating.'
   if s.upper()in labels:out=labels[s.upper()]
   elif s in {'1','2','3','4','5'}:out=int(s)
   else:raise ValueError('Supported criticality is 1–5, A–E or Critical/High/Medium/Low/Very low. Other scales need explicit design review.')

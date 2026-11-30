@@ -45,6 +45,12 @@ class ClientFileCase(unittest.TestCase):
  def test_iso_date_only_with_declaration(self):
   v=review(self.store,'work-orders','Ticket Number,Reported Date\nW1,2026-01-05\n',mapping={'Ticket Number':'work_order_id','Reported Date':'start_date'},policy={'time_origin':'reported','utc_offset':'Z','date_only':'midnight'})
   self.assertEqual(v['rows'][0]['data']['start_date'],'2026-01-05T00:00:00Z')
+ def test_criticality_non_means_not_assessed(self):
+  v=review(self.store,'assets','Machine Tag,Criticality\nA,NON\nB,HIGH\nC,Low\nD,\nE,maybe\n',mapping={'Machine Tag':'equipment_id','Criticality':'criticality_rating'})
+  self.assertEqual([r['data']['criticality_rating']if r['data']else None for r in v['rows']],[None,4,2,None,None])
+  self.assertEqual(v['ledger']['accepted'],4);self.assertEqual(v['ledger']['rejected'],1)
+  self.assertTrue(any(i['severity']=='warning'and'not assessed'in i['message']for i in v['issues']))
+  self.assertEqual(v['rows'][0]['transforms'][0]['meaning'],'not assessed')
  def test_unknown_text_repair_refused(self):
   from core import Problem
   with self.assertRaises(Problem):review(self.store,'work-orders','Ticket Number\nW1\n',mapping={'Ticket Number':'work_order_id'},policy={'time_origin':'reported','text_repair':'guess'})
