@@ -55,6 +55,10 @@ def timestamp(value):
 # declares the format once per import and every conversion is recorded.
 FORMAT_VERSION='reviewed-format-1.0'
 DATE_FORMATS={'iso','DMY','MDY','YMD'}
+TEXT_REPAIRS={'none','macroman'}
+# Mac Roman punctuation bytes that were later read as Latin-1/Windows-1252. Only punctuation is
+# repaired; accented letters are left alone because they can be genuine.
+MACROMAN_REPAIR={'\u00ca':' ','\u00d5':'\u2019','\u00d4':'\u2018','\u00d2':'\u201c','\u00d3':'\u201d','\u00d0':'\u2013','\u00d1':'\u2014','\u00a5':'\u2022'}
 COST_FORMATS={'plain','grouped'}
 CURRENCY_SYMBOLS={'AUD':('$','A$','AU$'),'USD':('$','US$'),'EUR':('€',),'GBP':('£',)}
 MONTHS={name:i for i,names in enumerate([('jan','january'),('feb','february'),('mar','march'),('apr','april'),('may',),('jun','june'),('jul','july'),('aug','august'),('sep','sept','september'),('oct','october'),('nov','november'),('dec','december')],1)for name in names}
@@ -248,6 +252,8 @@ def normalise(field,value,kind,unit,policy=None):
   elif s in {'1','2','3','4','5'}:out=int(s)
   else:raise ValueError('Supported criticality is 1–5, A–E or Critical/High/Medium/Low/Very low. Other scales need explicit design review.')
   return out,{'rule':'criticality-1-to-5-1.0','original':value,'converted':out},None
+ if policy.get('text_repair')=='macroman'and any(c in MACROMAN_REPAIR for c in s):
+  out=''.join(MACROMAN_REPAIR.get(c,c)for c in s);return out,{'rule':FORMAT_VERSION+':macroman-repair','original':value,'converted':out},None
  return s,None,None
 
 def validate_mapping(kind,headers,decisions,policy):
@@ -273,6 +279,7 @@ def validate_mapping(kind,headers,decisions,policy):
  if COST_FIELDS&targets and policy.get('currency')not in ('AUD','USD','EUR','GBP'):errors.append('Declare one currency for all cost fields: AUD, USD, EUR or GBP.')
  if policy.get('date_format','iso')not in DATE_FORMATS:errors.append('Choose a supported source date format: ISO, day/month/year, month/day/year or year/month/day.')
  if policy.get('utc_offset')and not re.fullmatch(OFFSET_RE,str(policy['utc_offset'])):errors.append('Declare the UTC offset as Z or ±HH:MM, e.g. +10:00.')
+ if policy.get('text_repair','none')not in TEXT_REPAIRS:errors.append('Choose a supported text repair: none or Mac export characters.')
  if policy.get('cost_format','plain')not in COST_FORMATS:errors.append('Choose a supported cost format: plain numbers or grouped/currency-symbol amounts.')
  if errors:raise Problem('Mapping review is incomplete.',details=errors)
  return sorted(normal,key=lambda x:headers.index(x['source']))
@@ -432,7 +439,7 @@ class Store:
  def validate(self,request):
   policy=request.get('policy')or{}
   if not isinstance(policy,dict):raise Problem('Invalid review policy.')
-  policy={'currency':policy.get('currency',''),'time_origin':policy.get('time_origin',''),'date_format':policy.get('date_format')or'iso','utc_offset':policy.get('utc_offset')or'','cost_format':policy.get('cost_format')or'plain'}
+  policy={'currency':policy.get('currency',''),'time_origin':policy.get('time_origin',''),'date_format':policy.get('date_format')or'iso','utc_offset':policy.get('utc_offset')or'','cost_format':policy.get('cost_format')or'plain','text_repair':policy.get('text_repair')or'none'}
   if not all(isinstance(v,str)for v in policy.values()):raise Problem('Invalid review policy.')
   if not isinstance(request.get('reviewer'),str):raise Problem('Reviewer must be a name or team identifier.')
   if not isinstance(request.get('preview_id'),str):raise Problem('Upload preview ID is required.')
