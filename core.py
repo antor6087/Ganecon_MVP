@@ -55,7 +55,7 @@ def parse_csv(text):
  if len(text.encode('utf-8'))>MAX_BYTES:raise Problem('CSV exceeds the 2 MB prototype limit.',413)
  if '\x00'in text:raise Problem('NUL bytes are not allowed in CSV.')
  try:
-  reader=csv.reader(io.StringIO(text.lstrip('\ufeff')),strict=True);headers=next(reader)
+  reader=csv.reader(io.StringIO(text.lstrip('\ufeff'),newline=None),strict=True);headers=next(reader)
   headers=[x.strip()for x in headers]
   if not 1<=len(headers)<=MAX_COLUMNS:raise Problem('CSV must have between 1 and 64 columns.')
   if any(not h or len(h)>200 for h in headers):raise Problem('Column names must be non-empty and at most 200 characters.')
