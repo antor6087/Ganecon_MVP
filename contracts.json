@@ -1,0 +1,339 @@
+{
+  "version": "ganecon-contract-1.0",
+  "source_file": "apps/functions/src/ingest/templates.ts",
+  "source_sha256": "af831054c188958015e82c50c553929e46ab493eef58009db370c0ad9ae8341f",
+  "datasets": {
+    "work-orders": {
+      "label": "Maintenance history",
+      "key": "work_order_id",
+      "columns": [
+        {
+          "key": "work_order_id",
+          "label": "Work Order Number",
+          "type": "text",
+          "required": true,
+          "persisted": true,
+          "max_length": 100,
+          "description": "Unique work order identifier (Maximo WONUM, SAP AUFNR). Dedupe key.",
+          "source_line": 82
+        },
+        {
+          "key": "equipment_id",
+          "label": "Asset Number",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 100,
+          "description": "Equipment/asset identifier the work was performed on.",
+          "source_line": 83
+        },
+        {
+          "key": "maintenance_type",
+          "label": "Work Type",
+          "type": "maintenance_type",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "CM/PM/RM/EM or vendor codes (PM01, PPM \u2026). Normalised via the vocabulary map; unresolvable \u2192 'Unknown' (excluded from failure/censoring populations).",
+          "source_line": 84
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 1000,
+          "description": "Short text of the work order. Used for failure-mode inference and CM disambiguation.",
+          "source_line": 85
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "status",
+          "required": false,
+          "persisted": false,
+          "max_length": null,
+          "description": "COMP/CLOSE/CLOSED/COMPLETED \u2192 COMPLETED; open statuses (INPRG, WAPPR, WMATL, PENDING) are right-censored.",
+          "source_line": 86
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "type": "priority",
+          "required": false,
+          "persisted": false,
+          "max_length": null,
+          "description": "Work order priority. Blank \u2192 '4' (confirmed domain default).",
+          "source_line": 87
+        },
+        {
+          "key": "start_date",
+          "label": "Report/Start Date",
+          "type": "timestamp",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Actual start or report date. ISO 8601 or D/M/YYYY; Excel date cells accepted. Stored in start_date.",
+          "source_line": 88
+        },
+        {
+          "key": "completion_date",
+          "label": "Completion Date",
+          "type": "timestamp",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Actual finish date/time. Must not precede start_date (warning).",
+          "source_line": 89
+        },
+        {
+          "key": "failure_mode",
+          "label": "Failure Code",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 200,
+          "description": "Failure code/mode. Inferred from description when blank.",
+          "source_line": 90
+        },
+        {
+          "key": "root_cause",
+          "label": "Cause Code",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 500,
+          "description": "Cause code / discovery source.",
+          "source_line": 91
+        },
+        {
+          "key": "corrective_action",
+          "label": "Remedy Code",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 500,
+          "description": "Remedy / action taken. Drives restoration-evidence probing.",
+          "source_line": 92
+        },
+        {
+          "key": "downtime_hours",
+          "label": "Downtime Hours",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Downtime in hours. Negative \u2192 0 (warning). Derived from dates when blank.",
+          "source_line": 93
+        },
+        {
+          "key": "cost_labor",
+          "label": "Labour Cost",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Labour cost.",
+          "source_line": 94
+        },
+        {
+          "key": "cost_materials",
+          "label": "Material Cost",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Material/parts cost.",
+          "source_line": 95
+        },
+        {
+          "key": "cost_total",
+          "label": "Total Cost",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Total cost. Derived as labour + materials when blank.",
+          "source_line": 96
+        },
+        {
+          "key": "technician",
+          "label": "Technician",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 200,
+          "description": "Lead technician / craftsperson.",
+          "source_line": 97
+        },
+        {
+          "key": "functional_location",
+          "label": "Location",
+          "type": "text",
+          "required": false,
+          "persisted": false,
+          "max_length": null,
+          "description": "Functional location (raw_data only).",
+          "source_line": 98
+        },
+        {
+          "key": "pm_task_id",
+          "label": "PM Number",
+          "type": "text",
+          "required": false,
+          "persisted": false,
+          "max_length": null,
+          "description": "PM that generated the work order, if any (raw_data only).",
+          "source_line": 99
+        }
+      ]
+    },
+    "assets": {
+      "label": "Asset register",
+      "key": "equipment_id",
+      "columns": [
+        {
+          "key": "equipment_id",
+          "label": "Equipment ID",
+          "type": "text",
+          "required": true,
+          "persisted": true,
+          "max_length": 100,
+          "description": "Unique equipment/asset identifier (Maximo ASSETNUM, SAP EQUNR). Dedupe key.",
+          "source_line": 113
+        },
+        {
+          "key": "equipment_description",
+          "label": "Description",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 500,
+          "description": "Asset description.",
+          "source_line": 114
+        },
+        {
+          "key": "asset_type",
+          "label": "Asset Type",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 100,
+          "description": "Asset type / category.",
+          "source_line": 115
+        },
+        {
+          "key": "asset_class",
+          "label": "Asset Class",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 100,
+          "description": "Asset class / classification.",
+          "source_line": 116
+        },
+        {
+          "key": "functional_location",
+          "label": "Functional Location",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 200,
+          "description": "Functional location path.",
+          "source_line": 117
+        },
+        {
+          "key": "criticality_rating",
+          "label": "Criticality",
+          "type": "criticality",
+          "required": false,
+          "persisted": true,
+          "max_length": 50,
+          "description": "Critical/High/Medium/Low, A\u2013E or 1\u201310; normalised to 1\u20135 where recognised.",
+          "source_line": 118
+        },
+        {
+          "key": "manufacturer",
+          "label": "Manufacturer",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 200,
+          "description": "Manufacturer / vendor.",
+          "source_line": 119
+        },
+        {
+          "key": "model",
+          "label": "Model",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 200,
+          "description": "Model number.",
+          "source_line": 120
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "status",
+          "required": false,
+          "persisted": true,
+          "max_length": 50,
+          "description": "Operating status.",
+          "source_line": 121
+        },
+        {
+          "key": "installation_date",
+          "label": "Installation Date",
+          "type": "date",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Installation date (YYYY-MM-DD or D/M/YYYY).",
+          "source_line": 122
+        },
+        {
+          "key": "commission_date",
+          "label": "Commissioning Date",
+          "type": "date",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Commissioning date.",
+          "source_line": 123
+        },
+        {
+          "key": "operating_hours",
+          "label": "Operating Hours",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Cumulative operating hours. Negative \u2192 0 (warning).",
+          "source_line": 124
+        },
+        {
+          "key": "mtbf_hours",
+          "label": "MTBF Hours",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Vendor/CMMS-stated MTBF, if any.",
+          "source_line": 125
+        },
+        {
+          "key": "failure_count",
+          "label": "Failure Count",
+          "type": "integer",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Historic failure count. Negative \u2192 0 (warning).",
+          "source_line": 126
+        }
+      ]
+    }
+  }
+}

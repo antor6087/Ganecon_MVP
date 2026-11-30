@@ -1,0 +1,4 @@
+Machine Tag,Asset Name,Equipment Type,Manufacturer,Operating Hours,Failure Count
+P-101,Cooling water pump,Pump,Flowserve,12000h,3
+C-201,Air compressor,Compressor,Atlas Copco,8000h,1
+F-301,Exhaust fan,Fan,ABB,6000h,2

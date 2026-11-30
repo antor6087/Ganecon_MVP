@@ -1,0 +1,6 @@
+work_order_id,equipment_id,maintenance_type,description,status,priority,start_date,completion_date,failure_mode,root_cause,corrective_action,downtime_hours,cost_labor,cost_materials,cost_total,technician,functional_location,pm_task_id
+WO-100,P-101,CM,Bearing inspection and replacement,COMPLETED,,2026-01-05T08:00:00Z,2026-01-05T10:00:00Z,,,,2.0,,,300.0,,,
+WO-101,C-201,RM,Seal replacement,COMPLETED,,2026-01-06T08:00:00Z,2026-01-06T12:00:00Z,,,,4.0,,,600.0,,,
+WO-102,F-301,CM,Motor repair,COMPLETED,,2026-01-07T08:00:00Z,2026-01-07T14:00:00Z,,,,6.0,,,900.0,,,
+WO-103,P-101,PM,Routine lubrication,COMPLETED,,2026-01-08T08:00:00Z,2026-01-08T09:00:00Z,,,,1.0,,,100.0,,,
+WO-104,C-201,CM,Awaiting parts,OPEN,,2026-01-09T08:00:00Z,,,,,0.0,,,0.0,,,

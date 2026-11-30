@@ -1,0 +1,296 @@
+"""Dependable local ingestion with explicit review, units and transactional provenance."""
+from pathlib import Path
+from collections import Counter,defaultdict
+from contextlib import contextmanager
+from datetime import datetime,timezone,timedelta,date
+import csv,hashlib,io,json,math,re,sqlite3,time,uuid
+from mapping_model import Mapper,fingerprint
+
+ROOT=Path(__file__).resolve().parent
+CONTRACT=json.loads((ROOT/'contracts.json').read_text(encoding='utf-8'))
+SCHEMA_VERSION=CONTRACT['version']+'-'+fingerprint(CONTRACT)[:12]
+UNIT_VERSION='explicit-duration-1.0'
+CALC_VERSION='reviewed-time-summary-1.0'
+MAX_BYTES=2*1024*1024;MAX_ROWS=20000;MAX_COLUMNS=64
+DURATION_FIELDS={'downtime_hours','operating_hours','mtbf_hours'}
+COST_FIELDS={'cost_labor','cost_materials','cost_total'}
+UNITS={'h':1,'hr':1,'hrs':1,'hour':1,'hours':1,'min':1/60,'mins':1/60,'minute':1/60,'minutes':1/60,'s':1/3600,'sec':1/3600,'secs':1/3600,'second':1/3600,'seconds':1/3600}
+
+class Problem(Exception):
+ def __init__(self,message,status=422,details=None):super().__init__(message);self.message=message;self.status=status;self.details=details or[]
+
+def utcnow():return datetime.now(timezone.utc).isoformat(timespec='seconds')
+def finite_number(value):
+ s=str(value).strip()
+ if not re.fullmatch(r'[+]?\d+(?:\.\d+)?|[+]?\.\d+',s):raise ValueError('Use a non-negative plain number; symbols, commas and text are not accepted.')
+ n=float(s)
+ if not math.isfinite(n)or n>1e12:raise ValueError('Number is outside the supported range.')
+ return n
+
+def duration_hours(value,declared='embedded'):
+ s=str(value).strip();match=re.fullmatch(r'([+]?\d+(?:\.\d+)?|[+]?\.\d+)\s*([A-Za-z]+)?',s)
+ if not match:raise ValueError('Use a non-negative duration such as 120min or 2h; ambiguous text is refused.')
+ n=finite_number(match[1]);suffix=(match[2]or'').lower()
+ if declared not in {'embedded','h','min','s'}:raise ValueError('Unsupported source-unit decision.')
+ if suffix:
+  if suffix not in UNITS:raise ValueError('Unknown duration unit: '+suffix)
+  if declared!='embedded'and UNITS[suffix]!=UNITS[declared]:raise ValueError('Cell unit conflicts with the reviewed source unit. Use embedded units for a mixed-unit column.')
+  factor=UNITS[suffix];source_unit=suffix
+ else:
+  if declared=='embedded':raise ValueError('Bare duration needs an explicit source unit (hours, minutes or seconds).')
+  factor=UNITS[declared];source_unit=declared
+ out=n*factor
+ if out>1e9:raise ValueError('Duration is outside the supported range.')
+ return out,{'rule_version':UNIT_VERSION,'original':value,'source_unit':source_unit,'target_unit':'h','factor':factor,'converted':out}
+
+def timestamp(value):
+ s=str(value).strip()
+ if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:\d{2})',s):raise ValueError('Use ISO 8601 with a timezone, e.g. 2026-01-01T08:00:00Z. Ambiguous local dates are refused.')
+ try:dt=datetime.fromisoformat(s.replace('Z','+00:00'))
+ except ValueError:raise ValueError('Invalid calendar date/time.')
+ return dt.astimezone(timezone.utc).isoformat().replace('+00:00','Z')
+
+def parse_csv(text):
+ if not isinstance(text,str)or not text.strip():raise Problem('Choose a non-empty UTF-8 CSV file.')
+ if len(text.encode('utf-8'))>MAX_BYTES:raise Problem('CSV exceeds the 2 MB prototype limit.',413)
+ if '\x00'in text:raise Problem('NUL bytes are not allowed in CSV.')
+ try:
+  reader=csv.reader(io.StringIO(text.lstrip('\ufeff')),strict=True);headers=next(reader)
+  headers=[x.strip()for x in headers]
+  if not 1<=len(headers)<=MAX_COLUMNS:raise Problem('CSV must have between 1 and 64 columns.')
+  if any(not h or len(h)>200 for h in headers):raise Problem('Column names must be non-empty and at most 200 characters.')
+  if len(set(h.casefold()for h in headers))!=len(headers):raise Problem('Duplicate column names are ambiguous. Give each source column a unique name.')
+  rows=[]
+  for i,values in enumerate(reader,2):
+   if len(rows)>=MAX_ROWS:raise Problem('CSV exceeds the 20,000-record prototype limit.',413)
+   if values and len(values)!=len(headers):raise Problem(f'CSV record {i} has {len(values)} values; expected {len(headers)}. Check quoting and separators.')
+   if any(len(v)>5000 for v in values):raise Problem(f'CSV record {i} contains a cell longer than 5,000 characters.')
+   rows.append({'record':i,'values':values,'blank':not values or all(not v.strip()for v in values)})
+  if not any(not r['blank']for r in rows):raise Problem('CSV contains no data records.')
+ except (csv.Error,StopIteration)as e:raise Problem('CSV could not be parsed: '+str(e))
+ return headers,rows
+
+def normalise(field,value,kind,unit):
+ if not value.strip():return None,None,None
+ key=field['key'];typ=field['type'];warning=None;transform=None;s=value.strip()
+ if len(s)>(field.get('max_length')or 5000):raise ValueError('Value exceeds the canonical field length limit.')
+ if key in DURATION_FIELDS:
+  out,transform=duration_hours(value,unit);return out,transform,None
+ if typ in {'number','integer'}:
+  out=finite_number(s)
+  if typ=='integer'and not out.is_integer():raise ValueError('An integer is required.')
+  return int(out)if typ=='integer'else out,None,None
+ if typ=='timestamp':
+  out=timestamp(s);return out,{'rule':'strict-iso-to-utc-1.0','original':value,'converted':out},None
+ if typ=='date':
+  if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',s):raise ValueError('Use an unambiguous ISO date: YYYY-MM-DD.')
+  try:out=date.fromisoformat(s).isoformat()
+  except ValueError:raise ValueError('Invalid calendar date.')
+  return out,None,None
+ if typ=='maintenance_type':
+  types={'CM':'CM','CORRECTIVE':'CM','CORRECTIVE MAINTENANCE':'CM','RM':'RM','REACTIVE':'RM','PM':'PM','PREVENTIVE':'PM','PREVENTATIVE':'PM','EM':'EM','EMERGENCY':'EM'}
+  out=types.get(s.upper(),'UNKNOWN')
+  if out=='UNKNOWN':warning='Unrecognised maintenance type is retained as UNKNOWN and excluded from restore/repair analysis.'
+  return out,{'rule':'explicit-work-type-1.0','original':value,'converted':out},warning
+ if typ=='status':
+  if kind=='work-orders':
+   done={'COMP','CLOSE','FINCOMP','COMPLETED','CLOSED'};opened={'INPRG','WAPPR','WMATL','PENDING','OPEN','IN PROGRESS'}
+   out='COMPLETED'if s.upper()in done else'OPEN'if s.upper()in opened else'UNKNOWN'
+   if out=='UNKNOWN':warning='Unrecognised completion status; excluded from completed-work analysis.'
+  else:out=s.upper()
+  return out,{'rule':'status-vocabulary-1.0','original':value,'converted':out},warning
+ if typ=='criticality':
+  labels={'CRITICAL':5,'HIGH':4,'MEDIUM':3,'LOW':2,'VERY LOW':1,'A':5,'B':4,'C':3,'D':2,'E':1}
+  if s.upper()in labels:out=labels[s.upper()]
+  elif s in {'1','2','3','4','5'}:out=int(s)
+  else:raise ValueError('Supported criticality is 1–5, A–E or Critical/High/Medium/Low/Very low. Other scales need explicit design review.')
+  return out,{'rule':'criticality-1-to-5-1.0','original':value,'converted':out},None
+ return s,None,None
+
+def validate_mapping(kind,headers,decisions,policy):
+ if kind not in CONTRACT['datasets']:raise Problem('Unsupported dataset.')
+ if not isinstance(decisions,list)or len(decisions)!=len(headers):raise Problem('Review every source column, including ignored columns.')
+ columns=CONTRACT['datasets'][kind]['columns'];allowed={f['key']:f for f in columns};seen=set();targets=set();normal=[];errors=[]
+ for d in decisions:
+  if not isinstance(d,dict):raise Problem('Invalid mapping decision.')
+  source=d.get('source');target=d.get('target')or None;unit=d.get('unit','embedded')
+  if source not in headers or source in seen:raise Problem('Mapping sources must match the original unique CSV headers.')
+  seen.add(source)
+  if d.get('approved')is not True:errors.append(f'Review and confirm: {source}')
+  if target is not None and not isinstance(target,str):raise Problem('Mapping targets must be canonical field names or null.')
+  if target is not None and target not in allowed:errors.append(f'{source}: target {target} is outside the canonical {kind} contract.')
+  if target in targets:errors.append(f'Multiple source columns map to {target}. Choose one; ignored columns still need review.')
+  if target is not None:targets.add(target)
+  if not isinstance(unit,str)or unit not in {'embedded','h','min','s'}:errors.append(f'{source}: unsupported unit decision.')
+  normal.append({'source':source,'target':target,'unit':unit,'approved':d.get('approved')is True})
+ if seen!=set(headers):errors.append('All original source columns must be reviewed.')
+ for c in columns:
+  if c['required']and c['key']not in targets:errors.append('Required field is not mapped: '+c['key'])
+ if kind=='work-orders'and 'start_date'in targets and policy.get('time_origin')not in ('reported','actual_start'):errors.append('Confirm what start_date represents: reported time or actual work start.')
+ if COST_FIELDS&targets and policy.get('currency')not in ('AUD','USD','EUR','GBP'):errors.append('Declare one currency for all cost fields: AUD, USD, EUR or GBP.')
+ if errors:raise Problem('Mapping review is incomplete.',details=errors)
+ return sorted(normal,key=lambda x:headers.index(x['source']))
+
+def calculate(rows,kind,policy):
+ def observed_sum(field):
+  values=[r[field]for r in rows if r.get(field)is not None]
+  return sum(values)if values else None
+ if kind=='assets':return {'version':CALC_VERSION,'asset_count':len(rows),'operating_hours_total':observed_sum('operating_hours'),'definition':'Sum of declared cumulative operating hours for imported assets; not fleet utilisation or MTBF.'}
+ elapsed=[];excluded=Counter();by_asset=defaultdict(list)
+ for r in rows:
+  if r.get('maintenance_type')not in {'CM','RM'}:excluded['not_corrective']+=1;continue
+  if r.get('status')!='COMPLETED':excluded['not_completed']+=1;continue
+  if not r.get('start_date')or not r.get('completion_date'):excluded['missing_dates']+=1;continue
+  hours=(datetime.fromisoformat(r['completion_date'].replace('Z','+00:00'))-datetime.fromisoformat(r['start_date'].replace('Z','+00:00'))).total_seconds()/3600
+  if hours<=0:excluded['non_positive_interval']+=1;continue
+  elapsed.append(hours);by_asset[r.get('equipment_id')or'(unassigned)'].append(hours)
+ n=len(elapsed);origin=policy.get('time_origin');mean=sum(elapsed)/n if n else None
+ return {'version':CALC_VERSION,'time_origin':origin,'measure':'Mean restore time (MTTR)'if origin=='reported'else'Mean repair duration'if origin=='actual_start'else'Unavailable — date meaning not reviewed','definition':'Mean completion_date minus reviewed start_date, over completed CM/RM records. Restore time requires start_date to mean reported time.','mean_restore_hours':mean if origin=='reported'else None,'mean_repair_hours':mean if origin=='actual_start'else None,'qualifying_records':n,'excluded':dict(excluded),'by_equipment':[{'equipment_id':k,'records':len(v),'mean_hours':sum(v)/len(v)}for k,v in sorted(by_asset.items())],'downtime_hours_total':observed_sum('downtime_hours'),'downtime_rows':sum(r.get('downtime_hours')is not None for r in rows),'cost_total':observed_sum('cost_total'),'cost_rows':sum(r.get('cost_total')is not None for r in rows),'currency':policy.get('currency')or None,'warning':'Small synthetic/local population; this arithmetic summary is not a predictive model, calibrated confidence score or validated estimate of future performance.'}
+
+def evaluate(kind,headers,rows,decisions,policy,existing):
+ fields={f['key']:f for f in CONTRACT['datasets'][kind]['columns']};key=CONTRACT['datasets'][kind]['key'];index={h:i for i,h in enumerate(headers)};items=[];issues=[];asset_ids={k for (t,k)in existing if t=='assets'}
+ for raw in rows:
+  if raw['blank']:items.append({'record':raw['record'],'status':'blank','data':None,'transforms':[],'raw':{}});continue
+  data={f:None for f in fields};transforms=[];row_errors=[];raw_map=dict(zip(headers,raw['values']));row_warnings=[]
+  for d in decisions:
+   if not d['target']:continue
+   target=d['target'];value=raw['values'][index[d['source']]]
+   try:
+    out,transform,warning=normalise(fields[target],value,kind,d['unit']);data[target]=out
+    if transform:transforms.append({'source':d['source'],'target':target,**transform})
+    if warning:row_warnings.append((target,warning))
+   except ValueError as e:row_errors.append((target,str(e)))
+  if not data.get(key):row_errors.append((key,'A natural-key identifier is required.'))
+  for target,c in fields.items():
+   if c['required']and not data.get(target)and target!=key:row_errors.append((target,'Required value is missing.'))
+  if kind=='work-orders':
+   if data.get('start_date')and data.get('completion_date')and datetime.fromisoformat(data['completion_date'].replace('Z','+00:00'))<datetime.fromisoformat(data['start_date'].replace('Z','+00:00')):row_errors.append(('completion_date','Completion must not precede the reviewed start time.'))
+   eq=data.get('equipment_id')
+   if eq and asset_ids and eq not in asset_ids:row_errors.append(('equipment_id','Equipment does not exist in the local asset register.'))
+   if not eq:row_warnings.append(('equipment_id','No equipment link; record remains unassigned.'))
+   elif not asset_ids:row_warnings.append(('equipment_id','No asset register imported; equipment link is unverified.'))
+   if data.get('maintenance_type')is None:row_warnings.append(('maintenance_type','Missing work type; excluded from corrective-work analysis.'))
+   if data.get('status')is None:row_warnings.append(('status','Missing completion status; excluded from completed-work analysis.'))
+   if data.get('cost_total')is None and data.get('cost_labor')is not None and data.get('cost_materials')is not None:
+    data['cost_total']=data['cost_labor']+data['cost_materials'];transforms.append({'target':'cost_total','rule':'labor-plus-materials-1.0','converted':data['cost_total'],'basis':'Explicit components only; no ratio estimates.'})
+  for target,msg in row_errors:issues.append({'record':raw['record'],'severity':'error','field':target,'message':msg})
+  for target,msg in row_warnings:issues.append({'record':raw['record'],'severity':'warning','field':target,'message':msg})
+  items.append({'record':raw['record'],'status':'rejected'if row_errors else'accepted','data':data,'row_hash':fingerprint(data),'transforms':transforms,'raw':raw_map})
+ # Classify whole conflicting groups; never choose the first conflicting record silently.
+ groups=defaultdict(list)
+ for item in items:
+  if item['status']=='accepted':groups[item['data'][key]].append(item)
+ for natural_key,group in groups.items():
+  hashes={r['row_hash']for r in group};old=existing.get((kind,natural_key))
+  if len(hashes)>1 or old is not None and any(h!=old['row_hash']for h in hashes):
+   for item in group:item['status']='rejected';issues.append({'record':item['record'],'severity':'error','field':key,'message':'Conflicting records share this identifier. Existing values are never silently overwritten.'})
+  else:
+   for j,item in enumerate(group):
+    if old is not None or j>0:item['status']='duplicate';issues.append({'record':item['record'],'severity':'info','field':key,'message':'Exact canonical duplicate; excluded from inserts.'})
+ ledger={status:sum(i['status']==status for i in items)for status in ['accepted','rejected','duplicate','blank']};ledger['parsed']=len(rows)
+ assert ledger['parsed']==sum(ledger[k]for k in ['accepted','rejected','duplicate','blank'])
+ accepted=[i['data']for i in items if i['status']=='accepted']
+ return {'ledger':ledger,'issues':issues,'rows':items,'analytics':calculate(accepted,kind,policy),'asset_links_verified':bool(asset_ids)if kind=='work-orders'else None}
+
+def csv_export(rows,columns):
+ out=io.StringIO(newline='');writer=csv.writer(out);writer.writerow(columns)
+ def safe(v):
+  if v is None:return''
+  if isinstance(v,(int,float)):return v
+  s=str(v)
+  return "'"+s if s.lstrip().startswith(('=','+','-','@','\t','\r'))else s
+ for row in rows:writer.writerow([safe(row.get(c,''))for c in columns])
+ return out.getvalue()
+
+class Store:
+ def __init__(self,data_dir,model_path=None,fault_hook=None):
+  self.dir=Path(data_dir);self.dir.mkdir(parents=True,exist_ok=True);self.path=self.dir/'workspace.sqlite3';self.mapper=Mapper(model_path or ROOT/'model.json');self.fault_hook=fault_hook
+  if self.mapper.document['contract_sha256']!=fingerprint(CONTRACT):raise RuntimeError('Model/contract version mismatch. Rebuild model.json using train_model.py.')
+  with self.connect()as db:
+   db.executescript('''PRAGMA journal_mode=WAL;
+   CREATE TABLE IF NOT EXISTS previews(id TEXT PRIMARY KEY,created REAL NOT NULL,payload TEXT NOT NULL);
+   CREATE TABLE IF NOT EXISTS validations(id TEXT PRIMARY KEY,preview_id TEXT NOT NULL,created REAL NOT NULL,request TEXT NOT NULL,state_hash TEXT NOT NULL,result TEXT NOT NULL,committed TEXT);
+   CREATE TABLE IF NOT EXISTS uploads(id TEXT PRIMARY KEY,created TEXT NOT NULL,kind TEXT NOT NULL,filename TEXT NOT NULL,raw_text TEXT NOT NULL,provenance TEXT NOT NULL,ledger TEXT NOT NULL,result TEXT NOT NULL);
+   CREATE TABLE IF NOT EXISTS records(kind TEXT NOT NULL,natural_key TEXT NOT NULL,row_hash TEXT NOT NULL,data TEXT NOT NULL,upload_id TEXT NOT NULL,source_record INTEGER NOT NULL,raw TEXT NOT NULL,transforms TEXT NOT NULL,PRIMARY KEY(kind,natural_key),FOREIGN KEY(upload_id)REFERENCES uploads(id));
+   CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY,created TEXT NOT NULL,upload_id TEXT NOT NULL,event_type TEXT NOT NULL,FOREIGN KEY(upload_id)REFERENCES uploads(id));''')
+ @contextmanager
+ def connect(self):
+  db=sqlite3.connect(self.path,timeout=15);db.row_factory=sqlite3.Row;db.execute('PRAGMA foreign_keys=ON')
+  try:yield db;db.commit()
+  except BaseException:db.rollback();raise
+  finally:db.close()
+ def state(self,db):
+  return {(r['kind'],r['natural_key']):dict(r)for r in db.execute('SELECT kind,natural_key,row_hash,upload_id FROM records ORDER BY kind,natural_key')}
+ def state_hash(self,db):return fingerprint([dict(r)for r in db.execute('SELECT kind,natural_key,row_hash,upload_id FROM records ORDER BY kind,natural_key')])
+ def preview(self,kind,filename,text):
+  if not isinstance(kind,str)or kind not in CONTRACT['datasets']:raise Problem('Choose work-orders or assets.')
+  headers,rows=parse_csv(text);identifier=str(uuid.uuid4());suggestions=[]
+  allowed={f['key']for f in CONTRACT['datasets'][kind]['columns']}
+  for i,header in enumerate(headers):
+   suggestion=self.mapper.suggest(kind,header)
+   if suggestion['target']not in allowed:suggestion['target']=None
+   suggestions.append({'source':header,'samples':[r['values'][i]for r in rows if not r['blank']][:3],**suggestion})
+  filename=str(filename or'upload.csv').replace('\\','/').rsplit('/',1)[-1][:120]
+  payload={'id':identifier,'kind':kind,'filename':filename,'text':text,'headers':headers,'rows':rows,'content_sha256':hashlib.sha256(text.encode('utf-8')).hexdigest(),'suggestions':suggestions}
+  with self.connect()as db:
+   db.execute('DELETE FROM previews WHERE created < ?',(time.time()-3600,));db.execute('DELETE FROM validations WHERE created < ? AND committed IS NULL',(time.time()-3600,))
+   db.execute('INSERT INTO previews VALUES(?,?,?)',(identifier,time.time(),json.dumps(payload)))
+  return {k:v for k,v in payload.items()if k not in {'text','rows'}}|{'row_count':len(rows),'schema_version':SCHEMA_VERSION,'model':self.mapper.metadata}
+ def _get_preview(self,db,identifier):
+  p=db.execute('SELECT * FROM previews WHERE id=?',(identifier,)).fetchone()
+  if not p or p['created']<time.time()-3600:raise Problem('Upload preview has expired. Preview the source file again.',410)
+  return json.loads(p['payload'])
+ def validate(self,request):
+  policy=request.get('policy')or{}
+  if not isinstance(policy,dict):raise Problem('Invalid review policy.')
+  policy={'currency':policy.get('currency',''),'time_origin':policy.get('time_origin','')}
+  if not isinstance(request.get('reviewer'),str):raise Problem('Reviewer must be a name or team identifier.')
+  if not isinstance(request.get('preview_id'),str):raise Problem('Upload preview ID is required.')
+  reviewer=request['reviewer'].strip()
+  if not reviewer or len(reviewer)>80:raise Problem('Enter the reviewer’s name or team identifier (1–80 characters).')
+  with self.connect()as db:
+   p=self._get_preview(db,request.get('preview_id'));decisions=validate_mapping(p['kind'],p['headers'],request.get('mapping'),policy)
+   result=evaluate(p['kind'],p['headers'],p['rows'],decisions,policy,self.state(db));state_hash=self.state_hash(db)
+   identifier=str(uuid.uuid4());mapping_version='map-'+fingerprint({'mapping':decisions,'policy':policy})[:16]
+   provenance={'scope':'single-user-local-prototype','content_sha256':p['content_sha256'],'schema_version':SCHEMA_VERSION,'source_contract_sha256':CONTRACT['source_sha256'],'mapping_version':mapping_version,'mapping':decisions,'unit_rule_version':UNIT_VERSION,'calculation_version':CALC_VERSION,'model_version':self.mapper.metadata['version'],'model_sha256':self.mapper.hash,'reviewer':reviewer,'reviewed_at':utcnow(),'policy':policy,'asset_dataset_upload_ids':sorted({r['upload_id']for (kind,key),r in self.state(db).items()if kind=='assets'})}
+   result.update({'validation_id':identifier,'preview_id':p['id'],'kind':p['kind'],'filename':p['filename'],'provenance':provenance,'expires_in_seconds':900})
+   saved={'mapping':decisions,'policy':policy,'reviewer':reviewer}
+   db.execute('INSERT INTO validations VALUES(?,?,?,?,?,?,NULL)',(identifier,p['id'],time.time(),json.dumps(saved),state_hash,json.dumps(result,allow_nan=False)))
+  return result
+ def commit(self,identifier,accept_warnings=False,confirm=False):
+  if confirm is not True:raise Problem('Explicit import confirmation is required.')
+  with self.connect()as db:
+   db.execute('BEGIN IMMEDIATE');v=db.execute('SELECT * FROM validations WHERE id=?',(identifier,)).fetchone()
+   if not v:raise Problem('Validation not found. Run validation first.',404)
+   if v['committed']:return json.loads(db.execute('SELECT result FROM uploads WHERE id=?',(v['committed'],)).fetchone()['result'])|{'replayed':True}
+   if v['created']<time.time()-900:raise Problem('Validation expired. Run validation again.',410)
+   if v['state_hash']!=self.state_hash(db):raise Problem('Workspace changed after validation. Validate again before importing.',409)
+   result=json.loads(v['result']);p=self._get_preview(db,v['preview_id']);saved=json.loads(v['request'])
+   if not result['ledger']['accepted']:raise Problem('No new valid records to import. Resolve errors or review duplicate records.')
+   if (result['ledger']['rejected']or any(i['severity']=='warning'for i in result['issues']))and accept_warnings is not True:raise Problem('Acknowledge the rejected rows and warnings before importing only the valid records.')
+   # Re-evaluate on the locked current workspace; do not trust browser-supplied rows.
+   check=evaluate(p['kind'],p['headers'],p['rows'],saved['mapping'],saved['policy'],self.state(db))
+   if check['ledger']!=result['ledger']or fingerprint(check['rows'])!=fingerprint(result['rows']):raise Problem('Validation is stale. Run validation again.',409)
+   upload_id=str(uuid.uuid4());committed_at=utcnow();result.update({'upload_id':upload_id,'committed_at':committed_at,'replayed':False})
+   result['provenance'].update({'dataset_version':upload_id,'dataset_fingerprint':fingerprint([i['data']for i in result['rows']if i['status']=='accepted']),'committed_at':committed_at})
+   db.execute('INSERT INTO uploads VALUES(?,?,?,?,?,?,?,?)',(upload_id,committed_at,p['kind'],p['filename'],p['text'],json.dumps(result['provenance']),json.dumps(result['ledger']),json.dumps(result,allow_nan=False)))
+   key=CONTRACT['datasets'][p['kind']]['key']
+   for item in result['rows']:
+    if item['status']=='accepted':db.execute('INSERT INTO records VALUES(?,?,?,?,?,?,?,?)',(p['kind'],item['data'][key],item['row_hash'],json.dumps(item['data']),upload_id,item['record'],json.dumps(item['raw']),json.dumps(item['transforms'])))
+   if self.fault_hook:self.fault_hook('after-records')
+   db.execute('INSERT INTO events(created,upload_id,event_type)VALUES(?,?,?)',(committed_at,upload_id,'ingestion_committed'))
+   db.execute('UPDATE validations SET committed=? WHERE id=?',(upload_id,identifier))
+  return result
+ def history(self):
+  with self.connect()as db:
+   runs=[dict(r)for r in db.execute('SELECT id,created,kind,filename,ledger FROM uploads ORDER BY rowid DESC LIMIT 30')];counts={r['kind']:r['n']for r in db.execute('SELECT kind,count(*) AS n FROM records GROUP BY kind')}
+  for r in runs:r['ledger']=json.loads(r['ledger'])
+  return {'runs':runs,'counts':counts}
+ def result(self,identifier):
+  with self.connect()as db:r=db.execute('SELECT result FROM uploads WHERE id=?',(identifier,)).fetchone()
+  if not r:raise Problem('Import result not found.',404)
+  return json.loads(r['result'])
+ def validation(self,identifier):
+  with self.connect()as db:r=db.execute('SELECT result FROM validations WHERE id=?',(identifier,)).fetchone()
+  if not r:raise Problem('Validation not found.',404)
+  return json.loads(r['result'])

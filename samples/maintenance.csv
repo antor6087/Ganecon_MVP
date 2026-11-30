@@ -1,0 +1,6 @@
+Ticket Number,Machine Tag,Work Type,Completion Status,Reported Date,Actual Finish,Outage Duration,Total Cost,Work Description
+WO-100,P-101,CM,COMP,2026-01-05T08:00:00Z,2026-01-05T10:00:00Z,120min,300,Bearing inspection and replacement
+WO-101,C-201,RM,CLOSED,2026-01-06T08:00:00Z,2026-01-06T12:00:00Z,4h,600,Seal replacement
+WO-102,F-301,CM,COMPLETED,2026-01-07T08:00:00Z,2026-01-07T14:00:00Z,360min,900,Motor repair
+WO-103,P-101,PM,COMP,2026-01-08T08:00:00Z,2026-01-08T09:00:00Z,1h,100,Routine lubrication
+WO-104,C-201,CM,INPRG,2026-01-09T08:00:00Z,,0h,0,Awaiting parts

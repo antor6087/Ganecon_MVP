@@ -1,0 +1,107 @@
+{
+  "executed_at": "2026-11-21T13:35:41.964Z",
+  "browser": "Chromium / installed Chrome; isolated temporary profile",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "checks": [
+    {
+      "name": "Source page opens",
+      "passed": true
+    },
+    {
+      "name": "Empty workspace on fresh database",
+      "passed": true
+    },
+    {
+      "name": "No unreviewed mapping can be validated",
+      "passed": true
+    },
+    {
+      "name": "ML maps Machine Tag to canonical equipment_id",
+      "passed": true
+    },
+    {
+      "name": "Keyboard focus survives review update",
+      "passed": true
+    },
+    {
+      "name": "Asset ledger accepts three records",
+      "passed": true
+    },
+    {
+      "name": "Asset import result is committed",
+      "passed": true
+    },
+    {
+      "name": "Time meaning resets for each new source",
+      "passed": true
+    },
+    {
+      "name": "Maintenance ledger accepts five records",
+      "passed": true
+    },
+    {
+      "name": "120min conversion is displayed as 2 hours",
+      "passed": true
+    },
+    {
+      "name": "Commit cannot occur without acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Result displays known MTTR of 4 hours",
+      "passed": true
+    },
+    {
+      "name": "Lineage contains dataset, mapping, units and model identity",
+      "passed": true
+    },
+    {
+      "name": "Normalised CSV download has canonical downtime 2",
+      "passed": true
+    },
+    {
+      "name": "Quality scenario ledger is 3 valid, 4 rejected, 1 duplicate",
+      "passed": true
+    },
+    {
+      "name": "Unknown unit and asset errors visible",
+      "passed": true
+    },
+    {
+      "name": "Three imports retained in history",
+      "passed": true
+    },
+    {
+      "name": "History can reopen committed result",
+      "passed": true
+    },
+    {
+      "name": "Untrusted header is displayed without HTML execution",
+      "passed": true
+    },
+    {
+      "name": "Model validation evidence is displayed",
+      "passed": true
+    },
+    {
+      "name": "Mobile page has no horizontal body overflow",
+      "passed": true
+    },
+    {
+      "name": "Browser console and page have no errors",
+      "passed": true
+    }
+  ],
+  "passed": 22,
+  "failed": 0,
+  "console_errors": [],
+  "scope": "Isolated synthetic browser workflow; not client staging or stakeholder UAT.",
+  "temporary_data_directory": "C:\\Users\\kriip\\AppData\\Local\\Temp\\ganecon-browser-u74fbN"
+}

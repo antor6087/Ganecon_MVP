@@ -1,0 +1,57 @@
+test_actual_start_is_not_mislabelled_restore_mttr (test_mvp.CoreCase.test_actual_start_is_not_mislabelled_restore_mttr) ... ok
+test_ambiguous_header_requires_manual_review (test_mvp.CoreCase.test_ambiguous_header_requires_manual_review) ... ok
+test_ambiguous_or_invalid_dates_refused (test_mvp.CoreCase.test_ambiguous_or_invalid_dates_refused) ... ok
+test_asset_link_validation (test_mvp.CoreCase.test_asset_link_validation) ... ok
+test_bare_duration_requires_decision (test_mvp.CoreCase.test_bare_duration_requires_decision) ... ok
+test_canonical_contract_exact_fields_and_dataset_scope (test_mvp.CoreCase.test_canonical_contract_exact_fields_and_dataset_scope) ... ok
+test_canonical_text_length_limit_enforced (test_mvp.CoreCase.test_canonical_text_length_limit_enforced) ... ok
+test_commit_requires_explicit_confirmation (test_mvp.CoreCase.test_commit_requires_explicit_confirmation) ... ok
+test_complete_workflow_independent_known_answer (test_mvp.CoreCase.test_complete_workflow_independent_known_answer) ... ok
+test_concurrent_commit_has_one_import (test_mvp.CoreCase.test_concurrent_commit_has_one_import) ... ok
+test_conflicting_duplicate_group_rejects_both (test_mvp.CoreCase.test_conflicting_duplicate_group_rejects_both) ... ok
+test_conflicting_existing_record_not_overwritten (test_mvp.CoreCase.test_conflicting_existing_record_not_overwritten) ... ok
+test_cost_currency_must_be_reviewed (test_mvp.CoreCase.test_cost_currency_must_be_reviewed) ... ok
+test_csv_bom_quoted_comma_newline_and_blank_ledger (test_mvp.CoreCase.test_csv_bom_quoted_comma_newline_and_blank_ledger) ... ok
+test_csv_duplicate_headers_and_bad_width_refused (test_mvp.CoreCase.test_csv_duplicate_headers_and_bad_width_refused) ... ok
+test_csv_export_prevents_formula_interpretation (test_mvp.CoreCase.test_csv_export_prevents_formula_interpretation) ... ok
+test_csv_limits (test_mvp.CoreCase.test_csv_limits) ... ok
+test_date_meaning_must_be_reviewed (test_mvp.CoreCase.test_date_meaning_must_be_reviewed) ... ok
+test_declared_unit_cannot_silently_override_embedded_unit (test_mvp.CoreCase.test_declared_unit_cannot_silently_override_embedded_unit) ... ok
+test_dry_run_writes_no_operational_records_or_events (test_mvp.CoreCase.test_dry_run_writes_no_operational_records_or_events) ... ok
+test_duplicate_reupload_inserts_nothing (test_mvp.CoreCase.test_duplicate_reupload_inserts_nothing) ... ok
+test_expired_validation_refused (test_mvp.CoreCase.test_expired_validation_refused) ... ok
+test_explicit_minutes_120_is_two_hours (test_mvp.CoreCase.test_explicit_minutes_120_is_two_hours) ... ok
+test_fault_rolls_back_data_registry_and_event (test_mvp.CoreCase.test_fault_rolls_back_data_registry_and_event) ... ok
+test_hours_minutes_seconds_equivalent (test_mvp.CoreCase.test_hours_minutes_seconds_equivalent) ... ok
+test_ignored_column_also_requires_review (test_mvp.CoreCase.test_ignored_column_also_requires_review) ... ok
+test_legacy_header_suggestions_emit_canonical_targets (test_mvp.CoreCase.test_legacy_header_suggestions_emit_canonical_targets) ... ok
+test_mapping_collision_refused (test_mvp.CoreCase.test_mapping_collision_refused) ... ok
+test_mapping_or_unit_change_changes_lineage (test_mvp.CoreCase.test_mapping_or_unit_change_changes_lineage) ... ok
+test_microsecond_and_offset_date_ordering (test_mvp.CoreCase.test_microsecond_and_offset_date_ordering) ... ok
+test_missing_required_mapping_refused (test_mvp.CoreCase.test_missing_required_mapping_refused) ... ok
+test_missing_values_not_reported_as_zero (test_mvp.CoreCase.test_missing_values_not_reported_as_zero) ... ok
+test_model_bound_to_current_contract (test_mvp.CoreCase.test_model_bound_to_current_contract) ... ok
+test_model_outputs_only_canonical_targets (test_mvp.CoreCase.test_model_outputs_only_canonical_targets) ... ok
+test_model_retraining_is_reproducible (test_mvp.CoreCase.test_model_retraining_is_reproducible) ... ok
+test_model_training_and_heldout_splits_disjoint (test_mvp.CoreCase.test_model_training_and_heldout_splits_disjoint) ... ok
+test_new_asset_dataset_makes_old_validation_stale (test_mvp.CoreCase.test_new_asset_dataset_makes_old_validation_stale) ... ok
+test_nonpositive_and_missing_metric_intervals_accounted (test_mvp.CoreCase.test_nonpositive_and_missing_metric_intervals_accounted) ... ok
+test_partial_import_requires_warning_acknowledgement (test_mvp.CoreCase.test_partial_import_requires_warning_acknowledgement) ... ok
+test_provenance_and_raw_values_survive_restart (test_mvp.CoreCase.test_provenance_and_raw_values_survive_restart) ... ok
+test_quality_challenge_known_ledger_and_arithmetic (test_mvp.CoreCase.test_quality_challenge_known_ledger_and_arithmetic) ... ok
+test_repeat_commit_is_idempotent (test_mvp.CoreCase.test_repeat_commit_is_idempotent) ... ok
+test_timestamp_timezone_conversion (test_mvp.CoreCase.test_timestamp_timezone_conversion) ... ok
+test_unknown_negative_nonfinite_and_comma_units_refused (test_mvp.CoreCase.test_unknown_negative_nonfinite_and_comma_units_refused) ... ok
+test_unreviewed_mapping_refused (test_mvp.CoreCase.test_unreviewed_mapping_refused) ... ok
+test_cross_origin_write_refused (test_mvp.HttpCase.test_cross_origin_write_refused) ... ok
+test_database_and_traversal_not_served (test_mvp.HttpCase.test_database_and_traversal_not_served) ... ok
+test_host_header_refused (test_mvp.HttpCase.test_host_header_refused) ... ok
+test_http_preview_validate_commit_full_path (test_mvp.HttpCase.test_http_preview_validate_commit_full_path) ... ok
+test_invalid_json_shape_refused (test_mvp.HttpCase.test_invalid_json_shape_refused) ... ok
+test_missing_custom_header_refused (test_mvp.HttpCase.test_missing_custom_header_refused) ... ok
+test_security_headers_and_model_meta (test_mvp.HttpCase.test_security_headers_and_model_meta) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 3.150s
+
+OK

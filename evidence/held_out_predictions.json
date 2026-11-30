@@ -1,0 +1,1802 @@
+[
+  {
+    "dataset": "assets",
+    "target": "equipment_id",
+    "header": "plant equipment reference",
+    "split": "test",
+    "predicted": "equipment_id",
+    "score": 0.3561,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_id",
+    "header": "machine asset identifier",
+    "split": "test",
+    "predicted": "equipment_id",
+    "score": 0.4028,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_id",
+    "header": "equipment reference code",
+    "split": "test",
+    "predicted": "equipment_id",
+    "score": 0.3615,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_id",
+    "header": "asset tag number",
+    "split": "test",
+    "predicted": "equipment_id",
+    "score": 0.5674,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_id",
+    "header": "machine identifier code",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2468,
+    "correct_decision": false
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_id",
+    "header": "asset record reference",
+    "split": "test",
+    "predicted": "equipment_id",
+    "score": 0.2917,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_description",
+    "header": "equipment descriptive text",
+    "split": "test",
+    "predicted": "equipment_description",
+    "score": 0.5948,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_description",
+    "header": "asset narrative description",
+    "split": "test",
+    "predicted": "equipment_description",
+    "score": 0.6248,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_description",
+    "header": "plant equipment name",
+    "split": "test",
+    "predicted": "equipment_description",
+    "score": 0.4068,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_description",
+    "header": "machine descriptive name",
+    "split": "test",
+    "predicted": "equipment_description",
+    "score": 0.6385,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_description",
+    "header": "asset description text",
+    "split": "test",
+    "predicted": "equipment_description",
+    "score": 0.667,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "equipment_description",
+    "header": "equipment identity description",
+    "split": "test",
+    "predicted": "equipment_description",
+    "score": 0.6862,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_type",
+    "header": "equipment family category",
+    "split": "test",
+    "predicted": "asset_type",
+    "score": 0.7203,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_type",
+    "header": "asset machine category",
+    "split": "test",
+    "predicted": "asset_type",
+    "score": 0.6053,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_type",
+    "header": "type of equipment",
+    "split": "test",
+    "predicted": "asset_type",
+    "score": 0.3879,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_type",
+    "header": "machine equipment category",
+    "split": "test",
+    "predicted": "asset_type",
+    "score": 0.677,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_type",
+    "header": "equipment category type",
+    "split": "test",
+    "predicted": "asset_type",
+    "score": 0.7808,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_type",
+    "header": "asset type classification",
+    "split": "test",
+    "predicted": "asset_class",
+    "score": 0.5791,
+    "correct_decision": false
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_class",
+    "header": "equipment technical class",
+    "split": "test",
+    "predicted": "asset_class",
+    "score": 0.607,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_class",
+    "header": "asset subclass code",
+    "split": "test",
+    "predicted": "asset_class",
+    "score": 0.4304,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_class",
+    "header": "equipment class label",
+    "split": "test",
+    "predicted": "asset_class",
+    "score": 0.6558,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_class",
+    "header": "machine classification code",
+    "split": "test",
+    "predicted": "asset_class",
+    "score": 0.5263,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_class",
+    "header": "technical equipment classification",
+    "split": "test",
+    "predicted": "asset_class",
+    "score": 0.6948,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "asset_class",
+    "header": "asset class label",
+    "split": "test",
+    "predicted": "asset_class",
+    "score": 0.6441,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "functional_location",
+    "header": "plant functional area",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.2818,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "functional_location",
+    "header": "asset installation location",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.5946,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "functional_location",
+    "header": "site location path",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.5899,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "functional_location",
+    "header": "facility functional location",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.599,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "functional_location",
+    "header": "installed equipment location",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.6051,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "functional_location",
+    "header": "maintenance location code",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.4596,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "criticality_rating",
+    "header": "equipment criticality rating",
+    "split": "test",
+    "predicted": "criticality_rating",
+    "score": 0.617,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "criticality_rating",
+    "header": "asset criticality level",
+    "split": "test",
+    "predicted": "criticality_rating",
+    "score": 0.6748,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "criticality_rating",
+    "header": "criticality ranking code",
+    "split": "test",
+    "predicted": "criticality_rating",
+    "score": 0.6504,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "criticality_rating",
+    "header": "machine criticality score",
+    "split": "test",
+    "predicted": "criticality_rating",
+    "score": 0.5862,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "criticality_rating",
+    "header": "equipment importance rating",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2165,
+    "correct_decision": false
+  },
+  {
+    "dataset": "assets",
+    "target": "criticality_rating",
+    "header": "asset criticality grade",
+    "split": "test",
+    "predicted": "criticality_rating",
+    "score": 0.6712,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "manufacturer",
+    "header": "machine manufacturer name",
+    "split": "test",
+    "predicted": "manufacturer",
+    "score": 0.6197,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "manufacturer",
+    "header": "asset maker name",
+    "split": "test",
+    "predicted": "manufacturer",
+    "score": 0.5091,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "manufacturer",
+    "header": "equipment vendor name",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3881,
+    "correct_decision": false
+  },
+  {
+    "dataset": "assets",
+    "target": "manufacturer",
+    "header": "manufacturer company",
+    "split": "test",
+    "predicted": "manufacturer",
+    "score": 0.6277,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "manufacturer",
+    "header": "original manufacturer name",
+    "split": "test",
+    "predicted": "manufacturer",
+    "score": 0.6595,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "manufacturer",
+    "header": "equipment supplier name",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3576,
+    "correct_decision": false
+  },
+  {
+    "dataset": "assets",
+    "target": "model",
+    "header": "machine model designation",
+    "split": "test",
+    "predicted": "model",
+    "score": 0.5369,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "model",
+    "header": "asset model number",
+    "split": "test",
+    "predicted": "model",
+    "score": 0.5483,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "model",
+    "header": "manufacturer model code",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4553,
+    "correct_decision": false
+  },
+  {
+    "dataset": "assets",
+    "target": "model",
+    "header": "equipment model label",
+    "split": "test",
+    "predicted": "model",
+    "score": 0.6303,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "model",
+    "header": "oem model number",
+    "split": "test",
+    "predicted": "model",
+    "score": 0.5826,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "model",
+    "header": "model identification code",
+    "split": "test",
+    "predicted": "model",
+    "score": 0.524,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "status",
+    "header": "asset operating state",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.5678,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "status",
+    "header": "machine operational status",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.5465,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "status",
+    "header": "equipment service state",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.4174,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "status",
+    "header": "operating state code",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.427,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "status",
+    "header": "asset service status",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.533,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "status",
+    "header": "equipment operation status",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.6492,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "installation_date",
+    "header": "machine installation date",
+    "split": "test",
+    "predicted": "installation_date",
+    "score": 0.5967,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "installation_date",
+    "header": "equipment installed on",
+    "split": "test",
+    "predicted": "installation_date",
+    "score": 0.515,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "installation_date",
+    "header": "date of installation",
+    "split": "test",
+    "predicted": "installation_date",
+    "score": 0.5682,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "installation_date",
+    "header": "asset install timestamp",
+    "split": "test",
+    "predicted": "installation_date",
+    "score": 0.4524,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "installation_date",
+    "header": "plant installation date",
+    "split": "test",
+    "predicted": "installation_date",
+    "score": 0.5549,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "installation_date",
+    "header": "equipment installation timestamp",
+    "split": "test",
+    "predicted": "installation_date",
+    "score": 0.5151,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "commission_date",
+    "header": "machine commissioning date",
+    "split": "test",
+    "predicted": "commission_date",
+    "score": 0.6237,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "commission_date",
+    "header": "equipment commissioned on",
+    "split": "test",
+    "predicted": "commission_date",
+    "score": 0.5463,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "commission_date",
+    "header": "date of commissioning",
+    "split": "test",
+    "predicted": "commission_date",
+    "score": 0.5806,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "commission_date",
+    "header": "asset commission timestamp",
+    "split": "test",
+    "predicted": "commission_date",
+    "score": 0.5056,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "commission_date",
+    "header": "plant commissioning date",
+    "split": "test",
+    "predicted": "commission_date",
+    "score": 0.5819,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "commission_date",
+    "header": "equipment commissioning timestamp",
+    "split": "test",
+    "predicted": "commission_date",
+    "score": 0.5091,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "operating_hours",
+    "header": "cumulative operating time",
+    "split": "test",
+    "predicted": "operating_hours",
+    "score": 0.2757,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "operating_hours",
+    "header": "machine hour meter",
+    "split": "test",
+    "predicted": "operating_hours",
+    "score": 0.3293,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "operating_hours",
+    "header": "equipment runtime hours",
+    "split": "test",
+    "predicted": "operating_hours",
+    "score": 0.5216,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "operating_hours",
+    "header": "total running hours",
+    "split": "test",
+    "predicted": "operating_hours",
+    "score": 0.5072,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "operating_hours",
+    "header": "asset operating time",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.2523,
+    "correct_decision": false
+  },
+  {
+    "dataset": "assets",
+    "target": "operating_hours",
+    "header": "total hours operated",
+    "split": "test",
+    "predicted": "operating_hours",
+    "score": 0.4368,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "mtbf_hours",
+    "header": "mean time between breakdowns",
+    "split": "test",
+    "predicted": null,
+    "score": 0.1696,
+    "correct_decision": false
+  },
+  {
+    "dataset": "assets",
+    "target": "mtbf_hours",
+    "header": "manufacturer mtbf hours",
+    "split": "test",
+    "predicted": "manufacturer",
+    "score": 0.4726,
+    "correct_decision": false
+  },
+  {
+    "dataset": "assets",
+    "target": "mtbf_hours",
+    "header": "stated mean failure interval",
+    "split": "test",
+    "predicted": "mtbf_hours",
+    "score": 0.4565,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "mtbf_hours",
+    "header": "expected mtbf hours",
+    "split": "test",
+    "predicted": "mtbf_hours",
+    "score": 0.5865,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "mtbf_hours",
+    "header": "equipment mtbf estimate",
+    "split": "test",
+    "predicted": "mtbf_hours",
+    "score": 0.3855,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "mtbf_hours",
+    "header": "vendor failure interval",
+    "split": "test",
+    "predicted": "mtbf_hours",
+    "score": 0.4325,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "failure_count",
+    "header": "total failure events",
+    "split": "test",
+    "predicted": "failure_count",
+    "score": 0.5659,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "failure_count",
+    "header": "historical breakdown total",
+    "split": "test",
+    "predicted": "failure_count",
+    "score": 0.4052,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "failure_count",
+    "header": "number of breakdown events",
+    "split": "test",
+    "predicted": "failure_count",
+    "score": 0.3809,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "failure_count",
+    "header": "asset failure count",
+    "split": "test",
+    "predicted": "failure_count",
+    "score": 0.5472,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "failure_count",
+    "header": "cumulative failure count",
+    "split": "test",
+    "predicted": "failure_count",
+    "score": 0.4349,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": "failure_count",
+    "header": "recorded failure total",
+    "split": "test",
+    "predicted": "failure_count",
+    "score": 0.5571,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": null,
+    "header": "number",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3348,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": null,
+    "header": "date",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3339,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": null,
+    "header": "value",
+    "split": "test",
+    "predicted": null,
+    "score": 0.0686,
+    "correct_decision": true
+  },
+  {
+    "dataset": "assets",
+    "target": null,
+    "header": "notes",
+    "split": "test",
+    "predicted": null,
+    "score": 0.0718,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "work ticket ref",
+    "split": "test",
+    "predicted": "work_order_id",
+    "score": 0.4489,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "maintenance ticket identifier",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3685,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "workorder reference code",
+    "split": "test",
+    "predicted": "work_order_id",
+    "score": 0.502,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "repair order number",
+    "split": "test",
+    "predicted": "work_order_id",
+    "score": 0.4595,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "service ticket identifier",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2318,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "maintenance order reference",
+    "split": "test",
+    "predicted": "work_order_id",
+    "score": 0.6046,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "plant equipment reference",
+    "split": "test",
+    "predicted": "equipment_id",
+    "score": 0.4235,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "machine asset identifier",
+    "split": "test",
+    "predicted": "equipment_id",
+    "score": 0.528,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "equipment reference code",
+    "split": "test",
+    "predicted": "equipment_id",
+    "score": 0.4659,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "asset tag number",
+    "split": "test",
+    "predicted": "equipment_id",
+    "score": 0.5627,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "machine identifier code",
+    "split": "test",
+    "predicted": "equipment_id",
+    "score": 0.3328,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "asset record reference",
+    "split": "test",
+    "predicted": null,
+    "score": 0.367,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "service work category",
+    "split": "test",
+    "predicted": "maintenance_type",
+    "score": 0.3572,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "maintenance intervention category",
+    "split": "test",
+    "predicted": "maintenance_type",
+    "score": 0.5569,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "repair category code",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2964,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "work classification type",
+    "split": "test",
+    "predicted": "maintenance_type",
+    "score": 0.4867,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "type of maintenance work",
+    "split": "test",
+    "predicted": "maintenance_type",
+    "score": 0.5936,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "maintenance activity class",
+    "split": "test",
+    "predicted": "maintenance_type",
+    "score": 0.3954,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "repair job description",
+    "split": "test",
+    "predicted": "description",
+    "score": 0.7026,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "fault narrative text",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2187,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "maintenance activity description",
+    "split": "test",
+    "predicted": "description",
+    "score": 0.6226,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "work order narrative",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3496,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "service activity details",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2341,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "maintenance job summary",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3092,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "maintenance order state",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4165,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "work ticket state",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4814,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "job completion state",
+    "split": "test",
+    "predicted": null,
+    "score": 0.433,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "repair order status",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.6041,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "work progress status",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.6556,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "maintenance completion status",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.4728,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "maintenance priority code",
+    "split": "test",
+    "predicted": "priority",
+    "score": 0.4931,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "job urgency level",
+    "split": "test",
+    "predicted": "priority",
+    "score": 0.4079,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "service priority rating",
+    "split": "test",
+    "predicted": "priority",
+    "score": 0.4726,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "work order urgency",
+    "split": "test",
+    "predicted": null,
+    "score": 0.398,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "repair priority ranking",
+    "split": "test",
+    "predicted": "priority",
+    "score": 0.5298,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "priority of maintenance",
+    "split": "test",
+    "predicted": "priority",
+    "score": 0.5071,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "incident reported timestamp",
+    "split": "test",
+    "predicted": "start_date",
+    "score": 0.6189,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "maintenance ticket raised at",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3019,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "work reported on",
+    "split": "test",
+    "predicted": "start_date",
+    "score": 0.5465,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "job opened timestamp",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3755,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "reported time stamp",
+    "split": "test",
+    "predicted": "start_date",
+    "score": 0.6224,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "maintenance start timestamp",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4117,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "job finished timestamp",
+    "split": "test",
+    "predicted": "completion_date",
+    "score": 0.4442,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "repair completed time",
+    "split": "test",
+    "predicted": "completion_date",
+    "score": 0.3794,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "maintenance finished at",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3304,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "actual completion timestamp",
+    "split": "test",
+    "predicted": "completion_date",
+    "score": 0.6004,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "work completion time stamp",
+    "split": "test",
+    "predicted": "completion_date",
+    "score": 0.5082,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "ticket closed timestamp",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2959,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "breakdown mechanism code",
+    "split": "test",
+    "predicted": "failure_mode",
+    "score": 0.3928,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "failure classification code",
+    "split": "test",
+    "predicted": "failure_mode",
+    "score": 0.6052,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "fault category code",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4092,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "equipment failure mode",
+    "split": "test",
+    "predicted": "failure_mode",
+    "score": 0.5394,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "failure mechanism label",
+    "split": "test",
+    "predicted": "failure_mode",
+    "score": 0.5366,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "breakdown fault category",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2873,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "failure root cause code",
+    "split": "test",
+    "predicted": "root_cause",
+    "score": 0.7114,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "underlying fault cause",
+    "split": "test",
+    "predicted": "root_cause",
+    "score": 0.5416,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "cause of equipment failure",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4389,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "root cause category",
+    "split": "test",
+    "predicted": "root_cause",
+    "score": 0.6734,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "breakdown cause code",
+    "split": "test",
+    "predicted": "root_cause",
+    "score": 0.4821,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "diagnosed underlying cause",
+    "split": "test",
+    "predicted": "root_cause",
+    "score": 0.4721,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "remedy action taken",
+    "split": "test",
+    "predicted": "corrective_action",
+    "score": 0.6841,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "equipment restoration action",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3963,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "corrective repair steps",
+    "split": "test",
+    "predicted": "corrective_action",
+    "score": 0.3247,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "repair work performed",
+    "split": "test",
+    "predicted": "corrective_action",
+    "score": 0.3103,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "restoration work description",
+    "split": "test",
+    "predicted": "description",
+    "score": 0.5837,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "remedial action description",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5025,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "asset outage time",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3002,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "machine downtime mins",
+    "split": "test",
+    "predicted": "downtime_hours",
+    "score": 0.4144,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "duration unavailable",
+    "split": "test",
+    "predicted": "downtime_hours",
+    "score": 0.3503,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "equipment unavailability time",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3366,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "out of service duration",
+    "split": "test",
+    "predicted": null,
+    "score": 0.1879,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "breakdown downtime duration",
+    "split": "test",
+    "predicted": "downtime_hours",
+    "score": 0.4324,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "technician labour expense",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4787,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "work labour amount",
+    "split": "test",
+    "predicted": "cost_labor",
+    "score": 0.4249,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "maintenance labor amount",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3551,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "labour charges total",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4334,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "repair labour charge",
+    "split": "test",
+    "predicted": "cost_labor",
+    "score": 0.4143,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "craft labour cost",
+    "split": "test",
+    "predicted": "cost_labor",
+    "score": 0.6523,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "replacement materials expense",
+    "split": "test",
+    "predicted": "cost_materials",
+    "score": 0.4646,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "work parts amount",
+    "split": "test",
+    "predicted": "cost_materials",
+    "score": 0.3386,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "maintenance spares amount",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2927,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "materials charges total",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4313,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "repair parts charge",
+    "split": "test",
+    "predicted": "cost_materials",
+    "score": 0.3745,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "spare parts expense",
+    "split": "test",
+    "predicted": "cost_materials",
+    "score": 0.3922,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "total maintenance expense",
+    "split": "test",
+    "predicted": "cost_total",
+    "score": 0.5168,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "overall repair cost",
+    "split": "test",
+    "predicted": null,
+    "score": 0.31,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "work order total amount",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3759,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "total job charges",
+    "split": "test",
+    "predicted": "cost_total",
+    "score": 0.5459,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "all maintenance costs",
+    "split": "test",
+    "predicted": "maintenance_type",
+    "score": 0.4309,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "total intervention cost",
+    "split": "test",
+    "predicted": "cost_total",
+    "score": 0.5439,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "repair mechanic name",
+    "split": "test",
+    "predicted": "technician",
+    "score": 0.3094,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "maintenance technician assigned",
+    "split": "test",
+    "predicted": "technician",
+    "score": 0.5862,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "person performing repair",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2151,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "lead maintenance technician",
+    "split": "test",
+    "predicted": "technician",
+    "score": 0.6346,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "responsible craftsperson",
+    "split": "test",
+    "predicted": "technician",
+    "score": 0.2573,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "assigned repair specialist",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2218,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "plant functional area",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.2831,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "asset installation location",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.6716,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "site location path",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.6005,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "facility functional location",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.6065,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "installed equipment location",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.5365,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "maintenance location code",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4622,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "preventive maintenance task number",
+    "split": "test",
+    "predicted": "pm_task_id",
+    "score": 0.5757,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "pm schedule reference",
+    "split": "test",
+    "predicted": "pm_task_id",
+    "score": 0.5018,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "preventive task identifier",
+    "split": "test",
+    "predicted": "pm_task_id",
+    "score": 0.5692,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "linked preventive maintenance id",
+    "split": "test",
+    "predicted": "pm_task_id",
+    "score": 0.5237,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "pm work reference",
+    "split": "test",
+    "predicted": null,
+    "score": 0.475,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "preventative maintenance number",
+    "split": "test",
+    "predicted": "pm_task_id",
+    "score": 0.4165,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": null,
+    "header": "number",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3295,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": null,
+    "header": "date",
+    "split": "test",
+    "predicted": null,
+    "score": 0.312,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": null,
+    "header": "value",
+    "split": "test",
+    "predicted": null,
+    "score": 0,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": null,
+    "header": "notes",
+    "split": "test",
+    "predicted": null,
+    "score": 0.1548,
+    "correct_decision": true
+  }
+]

@@ -1,0 +1,80 @@
+# Executed MVP validation report
+
+Team 19 | 2026-11-21T13:34:52+00:00 | Python 3.12.14 on Windows
+
+## Outcome
+
+**52/52 functional and HTTP tests passed**, with 0 failures, 0 errors and 0 skips. **22 browser checks passed**, with no page/console errors. These are tests of the implemented standalone MVP, not reused client regression counts.
+
+## Data accuracy and independent numerical references
+
+The maintenance fixture has three completed CM/RM records with reviewed restore intervals of 2, 4 and 6 hours. Independent mean: (2 + 4 + 6) / 3 = **4 hours**. The PM and open records are excluded with explicit counts. Recorded downtime across all five imported rows is 2 + 4 + 6 + 1 + 0 = **13 hours**, and cost is 300 + 600 + 900 + 100 + 0 = **AUD1,900**. The unit fixture **120min = 2h** is checked directly, alongside equivalent hour/minute/second values and refusals for unknown/conflicting units.
+
+The quality fixture, after the asset register, produces exactly **3 valid, 4 rejected, 1 duplicate and 0 blank records out of 8 parsed**. The rejected records contain a negative duration, ambiguous date, unknown asset and unsupported unit. Exact duplicates are counted rather than inserted; conflicting identifiers are rejected rather than overwritten.
+
+Actual-work-start semantics produce a repair duration and leave restore MTTR unavailable. Missing costs/durations remain unavailable. Date tests include timezone offsets, invalid dates and microsecond ordering. Text limits are taken from the source template.
+
+## Model performance on held-out synthetic headers
+
+Training: **256** labelled headers. Development: **64**. Held-out test: **200** (192 field labels and 8 deliberately ambiguous headers). Normalised header strings do not overlap between splits within either dataset. Threshold selection uses development labels only. The test labels did not enter fitting or threshold selection. Labels were authored for the prototype, not independently adjudicated by the client.
+
+| Dataset | Held-out cases | Suggested | Correct | Wrong | Abstained | Precision | Coverage | Recall on field labels |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| assets | 88 | 78 | 75 | 3 | 10 | 96.2% | 88.6% | 89.3% |
+| work-orders | 112 | 72 | 70 | 2 | 40 | 97.2% | 64.3% | 64.8% |
+
+Precision is correct suggestions / all suggestions. Coverage is suggestions / all cases, including ambiguous cases. Recall uses the 192 non-ambiguous field labels. Both point estimates exceed the proposed 95% precision target, but this does not prove a 95% population guarantee. Approximate Wilson 95% intervals:
+- assets: 89.3%–98.7%.
+- work-orders: 90.4%–99.2%.
+
+There are **five wrong suggestions** and **fifty abstentions** across the 200 cases. Every field still requires explicit human approval. The score shown beside a suggestion is cosine similarity, not a calibrated probability. Correct abstentions on the eight deliberately ambiguous cases are reported separately; they are not counted as correct suggestions. The demonstration CSV headings are not the held-out performance benchmark.
+
+### Observed model errors
+
+| Dataset | Held-out header | Expected field | Suggested field |
+|---|---|---|---|
+| assets | asset type classification | asset_type | asset_class |
+| assets | asset operating time | operating_hours | status |
+| assets | manufacturer mtbf hours | mtbf_hours | manufacturer |
+| work-orders | restoration work description | corrective_action | description |
+| work-orders | all maintenance costs | cost_total | maintenance_type |
+
+## Reliability, consistency and performance
+
+- Exact replay of a commit returns the original import ID without duplicating rows. A concurrent two-request commit is tested.
+- Data, source, registry and audit event use one SQLite transaction. An injected failure after record insertion rolls back the entire import; retry then succeeds.
+- A changed workspace invalidates old validation, expired validation is refused, and posted browser rows are not trusted for persistence.
+- Raw values, conversions and provenance survive reopening the database. Mapping/unit changes alter lineage.
+- The trained model is reproducible from its training split. All 200 held-out cases were replayed **20 times** with identical predicted targets.
+- In-process CSV parse/contract/normalisation/analytics: **10,000 rows ×20 runs**, median **0.510s**, 95th-percentile **0.597s**. Every run retained 10,000 valid rows and the 2h arithmetic reference. **This excludes HTTP, SQLite commit, browser rendering and external services**; it is not an end-to-end service-level claim.
+- Individual model inference over 200 held-out headers: median **0.185ms**, 95th-percentile **0.268ms** in this local environment. No network model was called.
+
+## Browser verification
+
+The browser suite used an isolated Chrome profile and temporary database. It exercised the asset and maintenance journeys, review gates, keyboard focus, unit preview, confirmation gate, committed results, downloads, quality errors, history, untrusted HTML-like headers and the evidence view. Desktop: **1440×1000**; mobile: **390×844**. The mobile body has no horizontal overflow; the mapping grid intentionally scrolls within its container. These checks are automated usability/interaction evidence, not stakeholder UAT.
+
+## Refinements made during implementation
+
+1. Corrected an insert-placeholder mismatch found by the first transaction tests; reran the suite successfully.
+2. Used actual datetime comparison for fractional-second ordering, with a dedicated regression case.
+3. Bound model artifacts to the contract fingerprint and enforced source text-length limits.
+4. Preserved keyboard focus after mapping approval updates.
+5. Reset currency/date-meaning decisions for each new source.
+6. Corrected the file-picker display after UI rerender and prevented the review label from wrapping.
+
+Model thresholds were **not retuned against held-out errors**. Those errors remain visible and require review. Stakeholder feedback has not yet been received or fabricated.
+
+## Readiness and remaining work
+
+Ready for a supervised local demonstration with synthetic/de-identified data. Next: stakeholder task review; domain-adjudicated file labels; agreed real-data test corpus; client-owned authenticated staging; PostgreSQL/Blob, live model and access-control integration where approved; and performance/load/security testing in that environment. Production readiness, SOC 2 attestation, predictive maintenance benefit and universal algorithm correctness are not claimed.
+
+## Evidence files
+
+- evidence/functional-tests.txt — test names and actual runner output.
+- evidence/validation_report.json — counts, metrics, latency, consistency and implementation hashes.
+- evidence/held_out_predictions.json — every test label, prediction, score and disposition.
+- evidence/browser-tests.json — browser assertions and outcome.
+- evidence/screenshots/ — seven captured screens from the executed browser journey.
+- evidence/browser-normalised.csv — actual browser-downloaded canonical records.
+
+Model SHA-256: `2b8c76352599d5b1474ba6ea92238582272e56c8b5059a7c03115552e6c6c420`. Source template SHA-256: `af831054c188958015e82c50c553929e46ab493eef58009db370c0ad9ae8341f`. The original **926 reviewed files were checksum-verified unchanged**. The MVP is implemented in a separate directory. Original API compatibility, deployed state and stakeholder acceptance remain separately scoped.

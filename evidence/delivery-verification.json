@@ -1,0 +1,11 @@
+{
+  "original_source_files_verified": 926,
+  "original_source_changes": [],
+  "functional_tests_passed": 52,
+  "browser_checks_passed": 22,
+  "model_sha256": "2b8c76352599d5b1474ba6ea92238582272e56c8b5059a7c03115552e6c6c420",
+  "source_contract_sha256": "af831054c188958015e82c50c553929e46ab493eef58009db370c0ad9ae8341f",
+  "implementation_hashes_match_test_run": true,
+  "package_excludes_runtime_user_data": true,
+  "working_scope": "Standalone local ingestion MVP, not client deployment"
+}

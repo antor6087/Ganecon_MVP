@@ -1,0 +1,6 @@
+data/
+__pycache__/
+tests/__pycache__/
+.idea/
+.vscode/
+.venv/
