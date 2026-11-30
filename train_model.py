@@ -40,6 +40,12 @@ LABELS={
 'operating_hours':('operating hours|run hours|runtime hours|hours operated|running hours|cumulative hours|hour meter|service hours','machine running hours|equipment operating time','cumulative operating time|machine hour meter|equipment runtime hours|total running hours|asset operating time|total hours operated'),
 'mtbf_hours':('mtbf hours|mtbf|mean time between failures|vendor mtbf|expected mtbf|stated mtbf|failure interval hours|average failure interval','vendor stated mtbf|expected failure interval','mean time between breakdowns|manufacturer mtbf hours|stated mean failure interval|expected mtbf hours|equipment mtbf estimate|vendor failure interval'),
 'failure_count':('failure count|number of failures|failure total|breakdown count|failures recorded|historic failures|total breakdowns|failure events','historical failure count|recorded breakdown count','total failure events|historical breakdown total|number of breakdown events|asset failure count|cumulative failure count|recorded failure total'),
+},
+'job-plans':{
+'job_plan_id':('jp num|jpnum|job plan|job plan id|job plan number|plan number|job plan no|jp id','job plan reference|jp number','job plan code|maintenance job plan id|jp ref|plan identifier|job plan num|jp code'),
+'task_sequence':('task|task id|task number|task no|sequence|step|step number|task seq','task sequence number|step no','sequence number|task order|operation number|task step|seq no|job step'),
+'task_description':('description|task description|task details|instruction|task text|step description|work instruction|activity description','task instruction text|step details','task instructions|operation description|work step description|task narrative|instruction text|step text'),
+'job_plan_description':('job plan description|plan description|job plan title|jp description|plan title|job plan name','job plan summary|jp title','plan name|job plan heading|jp name|title of job plan|plan summary text|job plan label'),
 }}
 
 # Coverage extension (work orders, v1.1). Synthetic CMMS-export vocabulary (Maximo, SAP PM and

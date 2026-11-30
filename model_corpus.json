@@ -3072,6 +3072,378 @@
     "split": "test"
   },
   {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "jp num",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "jpnum",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "job plan",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "job plan id",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "job plan number",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "plan number",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "job plan no",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "jp id",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "job plan reference",
+    "split": "development"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "jp number",
+    "split": "development"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "job plan code",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "maintenance job plan id",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "jp ref",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "plan identifier",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "job plan num",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "jp code",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "task",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "task id",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "task number",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "task no",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "sequence",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "step",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "step number",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "task seq",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "task sequence number",
+    "split": "development"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "step no",
+    "split": "development"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "sequence number",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "task order",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "operation number",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "task step",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "seq no",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "job step",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "description",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "task description",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "task details",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "instruction",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "task text",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "step description",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "work instruction",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "activity description",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "task instruction text",
+    "split": "development"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "step details",
+    "split": "development"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "task instructions",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "operation description",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "work step description",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "task narrative",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "instruction text",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "step text",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "job plan description",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "plan description",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "job plan title",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "jp description",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "plan title",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "job plan name",
+    "split": "train"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "job plan summary",
+    "split": "development"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "jp title",
+    "split": "development"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "plan name",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "job plan heading",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "jp name",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "title of job plan",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "plan summary text",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "job plan label",
+    "split": "test"
+  },
+  {
     "dataset": "work-orders",
     "target": null,
     "header": "number",
@@ -3115,6 +3487,30 @@
   },
   {
     "dataset": "assets",
+    "target": null,
+    "header": "notes",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": null,
+    "header": "number",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": null,
+    "header": "date",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
+    "target": null,
+    "header": "value",
+    "split": "test"
+  },
+  {
+    "dataset": "job-plans",
     "target": null,
     "header": "notes",
     "split": "test"

@@ -20,6 +20,12 @@ UNITS={'h':1,'hr':1,'hrs':1,'hour':1,'hours':1,'min':1/60,'mins':1/60,'minute':1
 class Problem(Exception):
  def __init__(self,message,status=422,details=None):super().__init__(message);self.message=message;self.status=status;self.details=details or[]
 
+def key_fields(kind):
+ d=CONTRACT['datasets'][kind];return d.get('key_fields')or[d['key']]
+def record_key(kind,data):
+ parts=[data.get(f)for f in key_fields(kind)]
+ return None if any(v is None or v==''for v in parts)else'|'.join(str(v)for v in parts)
+
 def utcnow():return datetime.now(timezone.utc).isoformat(timespec='seconds')
 def finite_number(value):
  s=str(value).strip()
@@ -296,6 +302,9 @@ def calculate(rows,kind,policy):
   values=[r[field]for r in rows if r.get(field)is not None]
   return sum(values)if values else None
  if kind=='assets':return {'version':CALC_VERSION,'asset_count':len(rows),'operating_hours_total':observed_sum('operating_hours'),'definition':'Sum of declared cumulative operating hours for imported assets; not fleet utilisation or MTBF.'}
+ if kind=='job-plans':
+  tasks=Counter(r['job_plan_id']for r in rows);sizes=sorted(tasks.values())
+  return {'version':CALC_VERSION,'job_plans':len(tasks),'tasks':len(rows),'tasks_per_plan':{'min':sizes[0],'max':sizes[-1],'mean':sum(sizes)/len(sizes)}if sizes else None,'definition':'Counts of imported job-plan tasks in this file; no durations or costs are inferred.'}
  elapsed=[];excluded=Counter();by_asset=defaultdict(list)
  for r in rows:
   if r.get('maintenance_type')not in {'CM','RM'}:excluded['not_corrective']+=1;continue
@@ -348,10 +357,11 @@ def evaluate(kind,headers,rows,decisions,policy,existing,corrections=None,resolu
     if transform:transforms.append({'source':d['source'],'target':target,**transform})
     if warning:row_warnings.append((target,warning))
    except ValueError as e:row_errors.append((target,str(e)))
-  if not data.get(key):row_errors.append((key,'A natural-key identifier is required.'))
+  nk=record_key(kind,data)
+  if nk is None:row_errors.append((key,'A natural-key identifier is required.'if len(key_fields(kind))==1 else'A complete identifier is required: '+' + '.join(key_fields(kind))+'.'))
   elif re.fullmatch(r'(grand\s+|sub\s*)?totals?',str(data[key]).strip(),re.I):row_errors.append((key,'Looks like a report total/footer row, not a record. Remove it or correct the identifier.'))
   for target,c in fields.items():
-   if c['required']and not data.get(target)and target!=key:row_errors.append((target,'Required value is missing.'))
+   if c['required']and data.get(target)in(None,'')and target not in key_fields(kind):row_errors.append((target,'Required value is missing.'))
   if kind=='work-orders':
    if data.get('start_date')and data.get('completion_date')and datetime.fromisoformat(data['completion_date'].replace('Z','+00:00'))<datetime.fromisoformat(data['start_date'].replace('Z','+00:00')):row_errors.append(('completion_date','Completion must not precede the reviewed start time.'))
    eq=data.get('equipment_id')
@@ -364,11 +374,11 @@ def evaluate(kind,headers,rows,decisions,policy,existing,corrections=None,resolu
     data['cost_total']=data['cost_labor']+data['cost_materials'];transforms.append({'target':'cost_total','rule':'labor-plus-materials-1.0','converted':data['cost_total'],'basis':'Explicit components only; no ratio estimates.'})
   for target,msg in row_errors:issues.append({'record':raw['record'],'severity':'error','field':target,'message':msg})
   for target,msg in row_warnings:issues.append({'record':raw['record'],'severity':'warning','field':target,'message':msg})
-  items.append({'record':raw['record'],'status':'rejected'if row_errors else'accepted','data':data,'row_hash':fingerprint(data),'transforms':transforms,'raw':raw_map})
+  items.append({'record':raw['record'],'status':'rejected'if row_errors else'accepted','data':data,'row_hash':fingerprint(data),'transforms':transforms,'raw':raw_map,'key':nk})
  # Classify whole conflicting groups; never choose the first conflicting record silently.
  groups=defaultdict(list)
  for item in items:
-  if item['status']=='accepted':groups[item['data'][key]].append(item)
+  if item['status']=='accepted':groups[item['key']].append(item)
  for natural_key,group in groups.items():
   hashes={r['row_hash']for r in group};old=existing.get((kind,natural_key))
   if len(hashes)>1 or old is not None and any(h!=old['row_hash']for h in hashes):
@@ -424,7 +434,7 @@ class Store:
   return {(r['kind'],r['natural_key']):dict(r)for r in db.execute('SELECT kind,natural_key,row_hash,upload_id,data FROM records ORDER BY kind,natural_key')}
  def state_hash(self,db):return fingerprint([dict(r)for r in db.execute('SELECT kind,natural_key,row_hash,upload_id FROM records ORDER BY kind,natural_key')])
  def preview(self,kind,filename,text,xlsx_base64=None):
-  if not isinstance(kind,str)or kind not in CONTRACT['datasets']:raise Problem('Choose work-orders or assets.')
+  if not isinstance(kind,str)or kind not in CONTRACT['datasets']:raise Problem('Choose a supported dataset: '+', '.join(CONTRACT['datasets'])+'.')
   source={'source_format':'csv'}
   if xlsx_base64 is not None:text,source=xlsx_to_csv(xlsx_base64)
   headers,rows=parse_csv(text);identifier=str(uuid.uuid4());suggestions=[]
@@ -482,10 +492,10 @@ class Store:
    key=CONTRACT['datasets'][p['kind']]['key']
    for item in result['rows']:
     if item['status']=='accepted'and item.get('replaces'):
-     moved=db.execute('INSERT INTO record_history(kind,natural_key,row_hash,data,upload_id,source_record,raw,transforms,replaced_by,replaced_at) SELECT kind,natural_key,row_hash,data,upload_id,source_record,raw,transforms,?,? FROM records WHERE kind=? AND natural_key=? AND row_hash=?',(upload_id,committed_at,p['kind'],item['data'][key],item['replaces'])).rowcount
+     moved=db.execute('INSERT INTO record_history(kind,natural_key,row_hash,data,upload_id,source_record,raw,transforms,replaced_by,replaced_at) SELECT kind,natural_key,row_hash,data,upload_id,source_record,raw,transforms,?,? FROM records WHERE kind=? AND natural_key=? AND row_hash=?',(upload_id,committed_at,p['kind'],item['key'],item['replaces'])).rowcount
      if moved!=1:raise Problem('The record chosen for replacement changed. Validate again.',409)
-     db.execute('DELETE FROM records WHERE kind=? AND natural_key=?',(p['kind'],item['data'][key]))
-    if item['status']=='accepted':db.execute('INSERT INTO records VALUES(?,?,?,?,?,?,?,?)',(p['kind'],item['data'][key],item['row_hash'],json.dumps(item['data']),upload_id,item['record'],json.dumps(item['raw']),json.dumps(item['transforms'])))
+     db.execute('DELETE FROM records WHERE kind=? AND natural_key=?',(p['kind'],item['key']))
+    if item['status']=='accepted':db.execute('INSERT INTO records VALUES(?,?,?,?,?,?,?,?)',(p['kind'],item['key'],item['row_hash'],json.dumps(item['data']),upload_id,item['record'],json.dumps(item['raw']),json.dumps(item['transforms'])))
    if self.fault_hook:self.fault_hook('after-records')
    result['link_check']=self.link_report(db)
    db.execute('UPDATE uploads SET result=? WHERE id=?',(json.dumps(result,allow_nan=False),upload_id))

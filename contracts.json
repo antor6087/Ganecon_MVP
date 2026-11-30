@@ -334,6 +334,54 @@
           "source_line": 126
         }
       ]
+    },
+    "job-plans": {
+      "label": "Job plans",
+      "key": "job_plan_id",
+      "key_fields": [
+        "job_plan_id",
+        "task_sequence"
+      ],
+      "origin": "prototype",
+      "columns": [
+        {
+          "key": "job_plan_id",
+          "label": "Job Plan Number",
+          "type": "text",
+          "required": true,
+          "persisted": true,
+          "max_length": 100,
+          "description": "Job plan identifier (Maximo JPNUM). Part of the dedupe key with task_sequence."
+        },
+        {
+          "key": "task_sequence",
+          "label": "Task Sequence",
+          "type": "integer",
+          "required": true,
+          "persisted": true,
+          "max_length": 20,
+          "description": "Task number within the job plan, e.g. 10, 20, 30. Part of the dedupe key."
+        },
+        {
+          "key": "task_description",
+          "label": "Task Description",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 2000,
+          "description": "What the task instructs the crew to do."
+        },
+        {
+          "key": "job_plan_description",
+          "label": "Job Plan Description",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 500,
+          "description": "Title of the job plan the task belongs to."
+        }
+      ]
     }
-  }
+  },
+  "prototype_extensions": "Datasets marked \"origin\": \"prototype\" are not in the client template snapshot. Their fields were defined for this MVP from the column names of client export files reviewed with the project owner; confirm them against the client platform before production use."
 }
