@@ -3,7 +3,8 @@ from pathlib import Path
 from collections import Counter,defaultdict
 from contextlib import contextmanager
 from datetime import datetime,timezone,timedelta,date
-import csv,hashlib,io,json,math,re,sqlite3,time,uuid
+import base64,binascii,csv,hashlib,io,json,math,posixpath,re,sqlite3,time,uuid,zipfile
+import xml.etree.ElementTree as ET
 from mapping_model import Mapper,fingerprint
 
 ROOT=Path(__file__).resolve().parent
@@ -116,6 +117,73 @@ def reviewed_datetime(value,fmt,offset,with_time):
  try:dt=datetime(int(y),int(mo),int(d),hour,int(mm),int(ss or 0),int((frac or'0').ljust(6,'0')),tzinfo=zone)
  except ValueError:raise ValueError('Invalid calendar date/time.')
  return dt.astimezone(timezone.utc).isoformat().replace('+00:00','Z')
+
+XLSX_VERSION='xlsx-first-sheet-1.0'
+XLSX_NS={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main','r':'http://schemas.openxmlformats.org/officeDocument/2006/relationships','pr':'http://schemas.openxmlformats.org/package/2006/relationships'}
+BUILTIN_DATE_FORMATS={14,15,16,17,18,19,20,21,22,45,46,47}
+
+def _xml(archive,name):
+ data=archive.read(name)
+ if b'<!DOCTYPE'in data or b'<!ENTITY'in data:raise Problem('Excel file contains XML entity declarations, which are refused.')
+ return ET.fromstring(data)
+
+def xlsx_to_csv(payload):
+ """Convert the first worksheet of an .xlsx file to CSV text. Cached formula values are used; formulas are not run.
+ Date-formatted cells become ISO text without a timezone, so the reviewer still declares the UTC offset."""
+ if not isinstance(payload,str):raise Problem('Excel content must be base64 text.')
+ try:raw=base64.b64decode(payload,validate=True)
+ except (binascii.Error,ValueError):raise Problem('Excel content is not valid base64.')
+ if len(raw)>MAX_BYTES:raise Problem('Excel file exceeds the 2 MB prototype limit.',413)
+ try:archive=zipfile.ZipFile(io.BytesIO(raw))
+ except zipfile.BadZipFile:raise Problem('Not a valid .xlsx workbook. Legacy .xls files are not supported; save as .xlsx or CSV.')
+ with archive:
+  if sum(i.file_size for i in archive.infolist())>40*1024*1024:raise Problem('Excel workbook expands beyond the 40 MB prototype limit.',413)
+  names=set(archive.namelist())
+  if 'xl/workbook.xml'not in names:raise Problem('Not a valid .xlsx workbook (missing xl/workbook.xml).')
+  try:
+   book=_xml(archive,'xl/workbook.xml');sheets=book.findall('m:sheets/m:sheet',XLSX_NS)
+   if not sheets:raise Problem('Excel workbook has no worksheets.')
+   first=sheets[0];sheet_name=first.get('name');rel_id=first.get('{%s}id'%XLSX_NS['r'])
+   rels=_xml(archive,'xl/_rels/workbook.xml.rels');target=next((r.get('Target')for r in rels.findall('pr:Relationship',XLSX_NS)if r.get('Id')==rel_id),None)
+   if not target:raise Problem('Excel workbook does not link its first worksheet.')
+   path=target.lstrip('/')if target.startswith('/')else posixpath.normpath(posixpath.join('xl',target))
+   if path not in names:raise Problem('Excel worksheet part is missing.')
+   date1904=(book.find('m:workbookPr',XLSX_NS)is not None and book.find('m:workbookPr',XLSX_NS).get('date1904')in('1','true'))
+   shared=[]
+   if 'xl/sharedStrings.xml'in names:
+    shared=[''.join(t.text or''for t in si.iter('{%s}t'%XLSX_NS['m']))for si in _xml(archive,'xl/sharedStrings.xml').findall('m:si',XLSX_NS)]
+   date_styles=set()
+   if 'xl/styles.xml'in names:
+    styles=_xml(archive,'xl/styles.xml');custom={int(f.get('numFmtId')):f.get('formatCode','')for f in styles.findall('m:numFmts/m:numFmt',XLSX_NS)}
+    for i,xf in enumerate(styles.findall('m:cellXfs/m:xf',XLSX_NS)):
+     fmt=int(xf.get('numFmtId','0'));code=re.sub(r'"[^"]*"|\[[^\]]*\]|\\.','',custom.get(fmt,'')).lower()
+     if fmt in BUILTIN_DATE_FORMATS or fmt in custom and re.search(r'[dy]|m{3,}|h',code):date_styles.add(i)
+   grid={};width=0
+   for row in _xml(archive,path).iter('{%s}row'%XLSX_NS['m']):
+    for cell in row.findall('m:c',XLSX_NS):
+     ref=cell.get('r','');m=re.fullmatch(r'([A-Z]{1,3})(\d+)',ref)
+     if not m:raise Problem('Excel cell without a cell reference is not supported.')
+     col=0
+     for ch in m[1]:col=col*26+ord(ch)-64
+     r=int(m[2]);kind=cell.get('t','n');v=cell.find('m:v',XLSX_NS);value=v.text if v is not None and v.text is not None else''
+     if kind=='s':value=shared[int(value)]if value else''
+     elif kind=='inlineStr':value=''.join(t.text or''for t in cell.iter('{%s}t'%XLSX_NS['m']))
+     elif kind=='b':value='TRUE'if value=='1'else'FALSE'if value else''
+     elif kind=='n'and value:
+      number=float(value)
+      if int(cell.get('s','0'))in date_styles:
+       moment=(datetime(1904,1,1)if date1904 else datetime(1899,12,30))+timedelta(days=number)
+       moment=moment.replace(microsecond=0)+timedelta(seconds=round(moment.microsecond/1e6))
+       value=moment.date().isoformat()if number==int(number)else moment.isoformat()
+      else:value=str(int(number))if number.is_integer()and abs(number)<1e15 else repr(number)
+     if r>MAX_ROWS+1 or col>MAX_COLUMNS:raise Problem('Excel sheet exceeds the 20,000-record or 64-column prototype limit.',413)
+     if value!='':grid[(r,col)]=value;width=max(width,col)
+  except (ET.ParseError,KeyError,ValueError,IndexError,OverflowError)as e:
+   raise Problem('Excel workbook could not be read: '+type(e).__name__)
+ if not grid:raise Problem('The first Excel worksheet is empty.')
+ last=max(r for r,_ in grid);out=io.StringIO(newline='');writer=csv.writer(out,lineterminator='\n')
+ for r in range(min(r for r,_ in grid),last+1):writer.writerow([grid.get((r,c),'')for c in range(1,width+1)])
+ return out.getvalue(),{'source_format':'xlsx','converter':XLSX_VERSION,'sheet':sheet_name,'source_sha256':hashlib.sha256(raw).hexdigest(),'note':'First worksheet only. Cached formula results are used; formulas are not evaluated. Date cells become ISO text without a timezone.'}
 
 def parse_csv(text):
  if not isinstance(text,str)or not text.strip():raise Problem('Choose a non-empty UTF-8 CSV file.')
@@ -340,8 +408,10 @@ class Store:
  def state(self,db):
   return {(r['kind'],r['natural_key']):dict(r)for r in db.execute('SELECT kind,natural_key,row_hash,upload_id,data FROM records ORDER BY kind,natural_key')}
  def state_hash(self,db):return fingerprint([dict(r)for r in db.execute('SELECT kind,natural_key,row_hash,upload_id FROM records ORDER BY kind,natural_key')])
- def preview(self,kind,filename,text):
+ def preview(self,kind,filename,text,xlsx_base64=None):
   if not isinstance(kind,str)or kind not in CONTRACT['datasets']:raise Problem('Choose work-orders or assets.')
+  source={'source_format':'csv'}
+  if xlsx_base64 is not None:text,source=xlsx_to_csv(xlsx_base64)
   headers,rows=parse_csv(text);identifier=str(uuid.uuid4());suggestions=[]
   allowed={f['key']for f in CONTRACT['datasets'][kind]['columns']}
   for i,header in enumerate(headers):
@@ -349,7 +419,7 @@ class Store:
    if suggestion['target']not in allowed:suggestion['target']=None
    suggestions.append({'source':header,'samples':[r['values'][i]for r in rows if not r['blank']][:3],**suggestion})
   filename=str(filename or'upload.csv').replace('\\','/').rsplit('/',1)[-1][:120]
-  payload={'id':identifier,'kind':kind,'filename':filename,'text':text,'headers':headers,'rows':rows,'content_sha256':hashlib.sha256(text.encode('utf-8')).hexdigest(),'suggestions':suggestions}
+  payload={'id':identifier,'kind':kind,'filename':filename,'text':text,'headers':headers,'rows':rows,'content_sha256':hashlib.sha256(text.encode('utf-8')).hexdigest(),'suggestions':suggestions,'source':source}
   with self.connect()as db:
    db.execute('DELETE FROM previews WHERE created < ?',(time.time()-3600,));db.execute('DELETE FROM validations WHERE created < ? AND committed IS NULL',(time.time()-3600,))
    db.execute('INSERT INTO previews VALUES(?,?,?)',(identifier,time.time(),json.dumps(payload)))
@@ -372,7 +442,7 @@ class Store:
    corrections,resolutions=check_review_edits(p['headers'],p['rows'],request.get('corrections'),request.get('resolutions'))
    result=evaluate(p['kind'],p['headers'],p['rows'],decisions,policy,self.state(db),corrections,resolutions);state_hash=self.state_hash(db)
    identifier=str(uuid.uuid4());mapping_version='map-'+fingerprint({'mapping':decisions,'policy':policy})[:16]
-   provenance={'scope':'single-user-local-prototype','content_sha256':p['content_sha256'],'schema_version':SCHEMA_VERSION,'source_contract_sha256':CONTRACT['source_sha256'],'mapping_version':mapping_version,'mapping':decisions,'unit_rule_version':UNIT_VERSION,'calculation_version':CALC_VERSION,'model_version':self.mapper.metadata['version'],'model_sha256':self.mapper.hash,'reviewer':reviewer,'reviewed_at':utcnow(),'policy':policy,'review_edits_version':REVIEW_VERSION,'corrections':corrections,'conflict_decisions':resolutions,'asset_dataset_upload_ids':sorted({r['upload_id']for (kind,key),r in self.state(db).items()if kind=='assets'})}
+   provenance={'scope':'single-user-local-prototype','content_sha256':p['content_sha256'],'source':p.get('source',{'source_format':'csv'}),'schema_version':SCHEMA_VERSION,'source_contract_sha256':CONTRACT['source_sha256'],'mapping_version':mapping_version,'mapping':decisions,'unit_rule_version':UNIT_VERSION,'calculation_version':CALC_VERSION,'model_version':self.mapper.metadata['version'],'model_sha256':self.mapper.hash,'reviewer':reviewer,'reviewed_at':utcnow(),'policy':policy,'review_edits_version':REVIEW_VERSION,'corrections':corrections,'conflict_decisions':resolutions,'asset_dataset_upload_ids':sorted({r['upload_id']for (kind,key),r in self.state(db).items()if kind=='assets'})}
    result.update({'validation_id':identifier,'preview_id':p['id'],'kind':p['kind'],'filename':p['filename'],'provenance':provenance,'expires_in_seconds':900})
    saved={'mapping':decisions,'policy':policy,'reviewer':reviewer,'corrections':corrections,'resolutions':resolutions}
    db.execute('INSERT INTO validations VALUES(?,?,?,?,?,?,NULL)',(identifier,p['id'],time.time(),json.dumps(saved),state_hash,json.dumps(result,allow_nan=False)))

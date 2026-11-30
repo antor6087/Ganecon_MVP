@@ -67,7 +67,7 @@ def make_handler(store):
     except (ValueError,UnicodeDecodeError):raise Problem('Invalid UTF-8 JSON.',400)
     if not isinstance(body,dict):raise Problem('A JSON object is required.',400)
     path=urlparse(self.path).path
-    if path=='/api/preview':return self.send(200,store.preview(body.get('kind'),body.get('filename'),body.get('text')))
+    if path=='/api/preview':return self.send(200,store.preview(body.get('kind'),body.get('filename'),body.get('text'),body.get('xlsx_base64')))
     if path=='/api/validate':return self.send(200,store.validate(body))
     if path=='/api/commit':
      if not isinstance(body.get('validation_id'),str):raise Problem('Validation ID is required.',400)

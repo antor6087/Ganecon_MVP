@@ -1,3 +1,8 @@
+test_1904_date_system (test_excel.ExcelCase.test_1904_date_system) ... ok
+test_bad_workbooks_refused (test_excel.ExcelCase.test_bad_workbooks_refused) ... ok
+test_csv_path_unchanged (test_excel.ExcelCase.test_csv_path_unchanged) ... ok
+test_excel_import_still_needs_reviewed_timezone (test_excel.ExcelCase.test_excel_import_still_needs_reviewed_timezone) ... ok
+test_first_sheet_converted_with_dates_numbers_and_gaps (test_excel.ExcelCase.test_first_sheet_converted_with_dates_numbers_and_gaps) ... ok
 test_dates_follow_declared_order (test_formats.FormatCase.test_dates_follow_declared_order) ... ok
 test_dates_still_refuse_guesses (test_formats.FormatCase.test_dates_still_refuse_guesses) ... ok
 test_declared_formats_import_with_recorded_conversions (test_formats.FormatCase.test_declared_formats_import_with_recorded_conversions) ... ok
@@ -80,6 +85,6 @@ test_reviewer_keeps_one_conflicting_record (test_review.ReviewCase.test_reviewer
 test_unresolved_conflict_goes_to_review_queue (test_review.ReviewCase.test_unresolved_conflict_goes_to_review_queue) ... ok
 
 ----------------------------------------------------------------------
-Ran 80 tests in 3.408s
+Ran 85 tests in 2.452s
 
 OK

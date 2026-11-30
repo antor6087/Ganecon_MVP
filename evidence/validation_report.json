@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-11-30T13:03:17+00:00",
+  "executed_at": "2026-11-30T13:06:30+00:00",
   "environment": {
     "python": "3.13.5",
     "os": "Windows",
@@ -15,12 +15,12 @@
     "export-test": 54
   },
   "functional_tests": {
-    "run": 80,
-    "passed": 80,
+    "run": 85,
+    "passed": 85,
     "failed": 0,
     "errors": 0,
     "skipped": 0,
-    "seconds": 3.408262700000705,
+    "seconds": 2.451917099999264,
     "successful": true
   },
   "model_metrics": {
@@ -81,8 +81,8 @@
   },
   "model_inference_latency_ms": {
     "n": 254,
-    "median": 0.1457999997001025,
-    "p95": 0.19880000036209822
+    "median": 0.10119999933522195,
+    "p95": 0.13810000018565916
   },
   "consistency": {
     "model_replays": 20,
@@ -93,30 +93,30 @@
     "scope": "CSV parse, reviewed-contract check and normalisation/analytics in process; excludes HTTP, SQLite commit and UI",
     "rows_per_run": 10000,
     "runs": 20,
-    "median_seconds": 0.2869837500002177,
-    "p95_seconds": 0.4380671999988408,
+    "median_seconds": 0.288592549999521,
+    "p95_seconds": 0.32329549999849405,
     "all_row_and_arithmetic_checks_passed": true,
     "timings_seconds": [
-      0.4380671999988408,
-      0.48956569999973,
-      0.2812506999998732,
-      0.2782893999992666,
-      0.301300999999512,
-      0.28154369999901974,
-      0.29210670000065875,
-      0.27357450000090466,
-      0.2986609999989014,
-      0.2754740000000311,
-      0.2989058999992267,
-      0.28186079999977665,
-      0.27930039999955625,
-      0.2951340999989043,
-      0.28002960000048915,
-      0.29640159999871685,
-      0.27994399999988673,
-      0.3038813000002847,
-      0.2700670000012906,
-      0.29574350000075356
+      0.2666668000001664,
+      0.2846463000005315,
+      0.2626170000003185,
+      0.2776856000000407,
+      0.32329549999849405,
+      0.3011907000000065,
+      0.33726299999943876,
+      0.28395350000027975,
+      0.28914960000111023,
+      0.2890315999993618,
+      0.30961089999982505,
+      0.27435220000006666,
+      0.27998029999980645,
+      0.29332160000012664,
+      0.2784379999993689,
+      0.3135000000002037,
+      0.2800580999992235,
+      0.30646340000021155,
+      0.2881534999996802,
+      0.3073343999985809
     ]
   },
   "sample_reference_answers": {
@@ -144,20 +144,21 @@
     "No future-failure prediction or statistical lifetime estimator is implemented."
   ],
   "implementation_file_hashes": {
-    "app.py": "d36b27571d4d54f1eb1f595cbf2b4c9e25e275e08832f380f722626a39fd8e19",
-    "core.py": "5545ee519636e167cf0d23829586098474282ff9fd988831d1248bc741993169",
+    "app.py": "28ecf74303cb575546dde3289638f9d67f2ed9da6902fa67c913f28c92309838",
+    "core.py": "56d153f90d851b7303d29084ae01d49a009f90f546a3c59854d3ffef9a628617",
     "mapping_model.py": "86fd9eeb310b942dabc89d74b5a330e7ef6c7ef35b27b4d024cdd20a8e186819",
     "contracts.json": "19778781f40e76155bcacf85e05ca7075da64e9b3b92ac52ca455be62227fb0c",
     "model.json": "b02439586dc33c699ac49f334fd29d2124ee85d0adb4c26af446e9e9b9d734fb",
     "train_model.py": "939f73c2e8a4d2183714d2e86424a10f3358c3d77918198c9eb69b014a84eda9",
     "model_corpus.json": "011d0ecad966c8ab5ac85e2dd144a40ed4818e26a97a55a92466d73b1076f4b9",
     "static/index.html": "9d777c0bde13f3d58bddd1e3a13649718e2062ef8e4202314dd3f38fff0f63ed",
-    "static/app.js": "76e40d3f987c003c10000666ee7c188da167adc4024f0a8d33dd941ad8d35eac",
+    "static/app.js": "6439012ae7e479d1e5bf9b89f42ff9dddc5fa258db857e74fbc751b157f4e9a8",
     "static/style.css": "0a7121b124ff7c5bb8c7f86fe1e934ad60086970843467e7e7e2391a1082af74",
     "tests/test_mvp.py": "d2a37669e946e2825969c8b1055feecdc2ad9aa8ebf2bb31b4fede4144cd2253",
     "tests/test_formats.py": "ca157b59a70bf5196242fc814274a863a47c41b23bc0d4242fcb37dddd8ce911",
     "tests/test_review.py": "4acf1aa3bc21c569aa978beb680fb0de73b66fae2fee8bb987841e97e927c46b",
     "tests/test_links.py": "3d18d110643a2a4a26a5a21c8a4fb226788a9bf9a4e72f5d05229ebc8dff0a21",
-    "tests/test_model_coverage.py": "1cf0f9304ef5dff0b8d38e51f1d49f2cdae3fbd86b2c3652886954341514d686"
+    "tests/test_model_coverage.py": "1cf0f9304ef5dff0b8d38e51f1d49f2cdae3fbd86b2c3652886954341514d686",
+    "tests/test_excel.py": "bf60b4636d211180d61fd0174466f5977f2c8924eff4ed46b0f7d0fbae71ca93"
   }
 }

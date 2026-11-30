@@ -81,7 +81,7 @@ Model SHA-256: `2b8c76352599d5b1474ba6ea92238582272e56c8b5059a7c03115552e6c6c420
 
 ## Update 2026-12-01: improvements after the first report
 
-All figures above describe the 2026-11-21 build. The current build adds four improvements; `python tests/run_validation.py` regenerates `evidence/validation_report.json` for it. On 2026-12-01 it ran **80/80 functional and HTTP tests** with no failures. The browser checks were not re-run.
+All figures above describe the 2026-11-21 build. The current build adds five improvements; `python tests/run_validation.py` regenerates `evidence/validation_report.json` for it. On 2026-12-01 it ran **85/85 functional and HTTP tests** with no failures. The browser checks were not re-run.
 
 1. **Reviewer-declared formats** (`tests/test_formats.py`). Costs such as `$1,200` and `AUD 1,200.50` and dates in day/month/year, month/day/year or year/month/day order are accepted only when the reviewer declares that format, plus a UTC offset for local times. Two-digit years, date-only timestamps, European decimal commas and mismatched currency symbols remain refused. Defaults keep the original strict behaviour.
 2. **Conflict review queue and cell corrections** (`tests/test_review.py`). Conflicting records are listed for review. The reviewer can keep one incoming record, keep the existing record, or correct the identifier. A replaced record is archived in `record_history`. Corrections keep the original value in the evidence.
@@ -96,3 +96,5 @@ All figures above describe the 2026-11-21 build. The current build adds four imp
 | Export-style held-out, v1.1 | 54 | 51 | 50 | 1 | 98.0% | 94.4% |
 
 Asset results are unchanged. Caveat: the extra aliases and the export-style set were written by the same author who had seen the original held-out headers. They are synthetic, so these gains are indicative, not independent evidence. Work-order development precision is 88.4%, below the 95% target.
+
+5. **Excel upload** (`tests/test_excel.py`). The first worksheet of an `.xlsx` file is converted with the standard library. Workbooks with XML entity declarations, oversized expansion, invalid structure or legacy `.xls` format are refused.

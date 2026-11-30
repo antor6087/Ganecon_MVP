@@ -27,6 +27,14 @@ Then open http://127.0.0.1:8765. Use another port if 8765 belongs to a different
 
 To test manual mapping, change a target or choose a source file with unfamiliar headings. All mapped and ignored columns need explicit review. A conflicting target or missing required field prevents validation. Changing units invalidates the previous approval for that column.
 
+## Improvements since the first report (2026-12-01)
+
+1. **Reviewer-declared formats.** In *Record the review decisions*, the reviewer can declare a cost format (`$1,200`, `AUD 1,200.50`), a source date order (day/month/year, month/day/year or year/month/day, including `5 Jan 2026`) and a UTC offset for local times. Nothing is guessed: by default the original strict rules apply. Every conversion keeps the original value.
+2. **Conflict review queue and cell corrections.** Records that share an identifier but differ are listed side by side. The reviewer can keep one incoming record, keep the existing record, or correct the identifier. Rejected cells can be corrected and validated again. A replaced record is archived in the `record_history` table. Edits and decisions are saved in the provenance.
+3. **Asset link re-check.** After every import, all stored work orders are checked against the current asset register, whichever dataset came first. Results appear on the result page, in history, in the sidebar and at `/api/links`.
+4. **Wider mapping-model coverage.** Synthetic CMMS-export work-order aliases were added (see MODEL_CARD.md and the update in VALIDATION.md).
+5. **Excel upload.** `.xlsx` files are read with the standard library. Only the first worksheet is used, and formulas are not evaluated. Date cells become ISO text without a timezone, so the reviewer still declares the offset.
+
 ## Actual implementation
 
 - `contracts.json`: read-only snapshot of 18 work-order and 14 asset fields from the client server-side ingestion template, including requiredness and text limits.
@@ -52,7 +60,7 @@ The trained model is included. Rebuild it with `python train_model.py`; this fit
 
 - This is an isolated, single-user proof of concept. It has no production authentication, tenant isolation, encrypted SQLite store, client PostgreSQL/Blob adapter, queue service or SOC 2 attestation. Local origin/host checks and browser controls are prototype protections, not a security certification.
 - Use synthetic or de-identified data. Local imports persist until the owner manages the data folder; no automatic production retention policy is implemented.
-- CSV only; asset and work-order datasets only. XLSX, PM schedules, job plans, CMMS connectors and live Azure OpenAI benchmarking remain future work.
+- CSV and .xlsx (first worksheet only; legacy .xls is refused); asset and work-order datasets only. PM schedules, job plans, CMMS connectors and live Azure OpenAI benchmarking remain future work, because their client field contracts are not in `contracts.json`.
 - The selected ML model is a local, inspectable alternative to the previously proposed Azure mapping adapter, allowing a real credential-free demonstration. It does not validate Azure model performance or predict future equipment failures.
 - The synthetic header benchmark has five wrong suggestions and fifty abstentions. Human confirmation is mandatory even for a high score. Domain-adjudicated customer-file evaluation remains pending.
 - Missing data stays unavailable; it is not turned into zero or inferred failure evidence. Unknown work types/statuses are labelled and excluded from completed corrective-work analysis. Start-date semantics must be reviewed before a restore/repair measure is named.
