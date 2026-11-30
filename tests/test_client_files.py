@@ -30,6 +30,21 @@ class ClientFileCase(unittest.TestCase):
   self.assertEqual(fixed['rows'][0]['data']['description'],'Identify any RCD ’s ‘Sign Off’ – Capital')
   self.assertEqual(fixed['rows'][1]['data']['description'],'Café École')
   self.assertTrue(any(t['rule'].endswith('macroman-repair')and t['original'].startswith('IdentifyÊ')for t in fixed['rows'][0]['transforms']))
+ def test_date_only_values_read_as_midnight_when_declared(self):
+  text='Ticket Number,Work Type,Completion Status,Reported Date,Actual Finish\nW1,CM,COMP,20/03/2025,22/03/2025\nW2,CM,COMP,1/06/2026,1/06/2026\nW3,CM,COMP,1/06/2026 08:00,1/06/2026 10:30\n'
+  mapping={'Ticket Number':'work_order_id','Work Type':'maintenance_type','Completion Status':'status','Reported Date':'start_date','Actual Finish':'completion_date'}
+  strict=review(self.store,'work-orders',text,mapping=mapping,policy={'time_origin':'reported','date_format':'DMY','utc_offset':'+10:00'})
+  self.assertEqual(strict['ledger']['rejected'],2)
+  v=review(self.store,'work-orders',text,mapping=mapping,policy={'time_origin':'reported','date_format':'DMY','utc_offset':'+10:00','date_only':'midnight'})
+  self.assertEqual(v['ledger']['accepted'],3);self.assertEqual(v['rows'][0]['data']['start_date'],'2025-03-19T14:00:00Z')
+  a=v['analytics'];self.assertEqual(a['excluded'],{'non_positive_interval':1});self.assertEqual(a['qualifying_records'],2);self.assertTrue(a['precision'].startswith('day'))
+ def test_date_only_needs_offset_and_known_choice(self):
+  from core import Problem
+  for policy in [{'time_origin':'reported','date_only':'midnight'},{'time_origin':'reported','utc_offset':'Z','date_only':'noon'}]:
+   with self.subTest(policy=policy),self.assertRaises(Problem):review(self.store,'work-orders','Ticket Number\nW1\n',mapping={'Ticket Number':'work_order_id'},policy=policy)
+ def test_iso_date_only_with_declaration(self):
+  v=review(self.store,'work-orders','Ticket Number,Reported Date\nW1,2026-01-05\n',mapping={'Ticket Number':'work_order_id','Reported Date':'start_date'},policy={'time_origin':'reported','utc_offset':'Z','date_only':'midnight'})
+  self.assertEqual(v['rows'][0]['data']['start_date'],'2026-01-05T00:00:00Z')
  def test_unknown_text_repair_refused(self):
   from core import Problem
   with self.assertRaises(Problem):review(self.store,'work-orders','Ticket Number\nW1\n',mapping={'Ticket Number':'work_order_id'},policy={'time_origin':'reported','text_repair':'guess'})

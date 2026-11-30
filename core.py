@@ -56,6 +56,7 @@ def timestamp(value):
 FORMAT_VERSION='reviewed-format-1.0'
 DATE_FORMATS={'iso','DMY','MDY','YMD'}
 TEXT_REPAIRS={'none','macroman'}
+DATE_ONLY={'refuse','midnight'}
 # Mac Roman punctuation bytes that were later read as Latin-1/Windows-1252. Only punctuation is
 # repaired; accented letters are left alone because they can be genuine.
 MACROMAN_REPAIR={'\u00ca':' ','\u00d5':'\u2019','\u00d4':'\u2018','\u00d2':'\u201c','\u00d3':'\u201d','\u00d0':'\u2013','\u00d1':'\u2014','\u00a5':'\u2022'}
@@ -81,7 +82,7 @@ def cost_amount(value,fmt='plain',currency=''):
  if s==amount:return out,None
  return out,{'rule':FORMAT_VERSION+':cost-grouped','original':value,'converted':out,'currency':currency}
 
-def reviewed_datetime(value,fmt,offset,with_time):
+def reviewed_datetime(value,fmt,offset,with_time,date_only=False):
  """Parse a date written in the reviewer-declared order. Two-digit years and unspecified local times are refused."""
  s=str(value).strip()
  m=re.fullmatch(r'(\d{4})-(\d{1,2})-(\d{1,2})'+TIME_RE,s)
@@ -110,7 +111,9 @@ def reviewed_datetime(value,fmt,offset,with_time):
   if hh is not None or tz:raise ValueError('This is a date-only field; remove the time of day.')
   try:return date(int(y),int(mo),int(d)).isoformat()
   except ValueError:raise ValueError('Invalid calendar date.')
- if hh is None:raise ValueError('A time of day is required; date-only values are refused for timestamps.')
+ if hh is None and tz:raise ValueError('A timezone without a time of day is not a valid timestamp.')
+ if hh is None and not date_only:raise ValueError('A time of day is required. If the source has dates only, declare "dates have no time" in review settings.')
+ if hh is None:hh,mm='0','0'
  hour=int(hh)
  if ampm:
   if not 1<=hour<=12:raise ValueError('12-hour times must use hours 1–12.')
@@ -223,10 +226,11 @@ def normalise(field,value,kind,unit,policy=None):
   if typ=='integer'and not out.is_integer():raise ValueError('An integer is required.')
   return int(out)if typ=='integer'else out,None,None
  if typ=='timestamp':
+  date_only=policy.get('date_only')=='midnight'
   if date_fmt=='iso'and not offset:
    out=timestamp(s);return out,{'rule':'strict-iso-to-utc-1.0','original':value,'converted':out},None
-  if date_fmt=='iso'and not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:'+OFFSET_RE+')?',s):raise ValueError('Use ISO 8601, e.g. 2026-01-01T08:00:00, or declare the source date format in review settings.')
-  out=reviewed_datetime(s,date_fmt,offset,True);return out,{'rule':FORMAT_VERSION+':timestamp','date_format':date_fmt,'utc_offset':offset or None,'original':value,'converted':out},None
+  if date_fmt=='iso'and not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:'+OFFSET_RE+')?',s)and not(date_only and re.fullmatch(r'\d{4}-\d{2}-\d{2}',s)):raise ValueError('Use ISO 8601, e.g. 2026-01-01T08:00:00, or declare the source date format in review settings.')
+  out=reviewed_datetime(s,date_fmt,offset,True,date_only);return out,{'rule':FORMAT_VERSION+':timestamp','date_format':date_fmt,'utc_offset':offset or None,'date_only_as_midnight':date_only or None,'original':value,'converted':out},None
  if typ=='date':
   if date_fmt!='iso':
    out=reviewed_datetime(s,date_fmt,offset,False);return out,{'rule':FORMAT_VERSION+':date','date_format':date_fmt,'original':value,'converted':out},None
@@ -279,6 +283,8 @@ def validate_mapping(kind,headers,decisions,policy):
  if COST_FIELDS&targets and policy.get('currency')not in ('AUD','USD','EUR','GBP'):errors.append('Declare one currency for all cost fields: AUD, USD, EUR or GBP.')
  if policy.get('date_format','iso')not in DATE_FORMATS:errors.append('Choose a supported source date format: ISO, day/month/year, month/day/year or year/month/day.')
  if policy.get('utc_offset')and not re.fullmatch(OFFSET_RE,str(policy['utc_offset'])):errors.append('Declare the UTC offset as Z or ±HH:MM, e.g. +10:00.')
+ if policy.get('date_only','refuse')not in DATE_ONLY:errors.append('Choose how to treat dates without a time: refuse, or read as midnight local time.')
+ if policy.get('date_only')=='midnight'and not policy.get('utc_offset'):errors.append('Dates read as midnight need a declared UTC offset.')
  if policy.get('text_repair','none')not in TEXT_REPAIRS:errors.append('Choose a supported text repair: none or Mac export characters.')
  if policy.get('cost_format','plain')not in COST_FORMATS:errors.append('Choose a supported cost format: plain numbers or grouped/currency-symbol amounts.')
  if errors:raise Problem('Mapping review is incomplete.',details=errors)
@@ -298,7 +304,7 @@ def calculate(rows,kind,policy):
   if hours<=0:excluded['non_positive_interval']+=1;continue
   elapsed.append(hours);by_asset[r.get('equipment_id')or'(unassigned)'].append(hours)
  n=len(elapsed);origin=policy.get('time_origin');mean=sum(elapsed)/n if n else None
- return {'version':CALC_VERSION,'time_origin':origin,'measure':'Mean restore time (MTTR)'if origin=='reported'else'Mean repair duration'if origin=='actual_start'else'Unavailable — date meaning not reviewed','definition':'Mean completion_date minus reviewed start_date, over completed CM/RM records. Restore time requires start_date to mean reported time.','mean_restore_hours':mean if origin=='reported'else None,'mean_repair_hours':mean if origin=='actual_start'else None,'qualifying_records':n,'excluded':dict(excluded),'by_equipment':[{'equipment_id':k,'records':len(v),'mean_hours':sum(v)/len(v)}for k,v in sorted(by_asset.items())],'downtime_hours_total':observed_sum('downtime_hours'),'downtime_rows':sum(r.get('downtime_hours')is not None for r in rows),'cost_total':observed_sum('cost_total'),'cost_rows':sum(r.get('cost_total')is not None for r in rows),'currency':policy.get('currency')or None,'warning':'Small synthetic/local population; this arithmetic summary is not a predictive model, calibrated confidence score or validated estimate of future performance.'}
+ return {'version':CALC_VERSION,'time_origin':origin,'measure':'Mean restore time (MTTR)'if origin=='reported'else'Mean repair duration'if origin=='actual_start'else'Unavailable — date meaning not reviewed','definition':'Mean completion_date minus reviewed start_date, over completed CM/RM records. Restore time requires start_date to mean reported time.','mean_restore_hours':mean if origin=='reported'else None,'mean_repair_hours':mean if origin=='actual_start'else None,'qualifying_records':n,'excluded':dict(excluded),'by_equipment':[{'equipment_id':k,'records':len(v),'mean_hours':sum(v)/len(v)}for k,v in sorted(by_asset.items())],'downtime_hours_total':observed_sum('downtime_hours'),'downtime_rows':sum(r.get('downtime_hours')is not None for r in rows),'cost_total':observed_sum('cost_total'),'cost_rows':sum(r.get('cost_total')is not None for r in rows),'currency':policy.get('currency')or None,'precision':'day (dates without times were read as midnight; same-day jobs show 0 h and are excluded as non-positive)'if policy.get('date_only')=='midnight'else'as supplied','warning':('Dates without times were read as midnight local time, so intervals are accurate only to the day and same-day jobs are excluded. 'if policy.get('date_only')=='midnight'else'')+'Small synthetic/local population; this arithmetic summary is not a predictive model, calibrated confidence score or validated estimate of future performance.'}
 
 REVIEW_VERSION='reviewer-edits-1.0'
 
@@ -439,7 +445,7 @@ class Store:
  def validate(self,request):
   policy=request.get('policy')or{}
   if not isinstance(policy,dict):raise Problem('Invalid review policy.')
-  policy={'currency':policy.get('currency',''),'time_origin':policy.get('time_origin',''),'date_format':policy.get('date_format')or'iso','utc_offset':policy.get('utc_offset')or'','cost_format':policy.get('cost_format')or'plain','text_repair':policy.get('text_repair')or'none'}
+  policy={'currency':policy.get('currency',''),'time_origin':policy.get('time_origin',''),'date_format':policy.get('date_format')or'iso','utc_offset':policy.get('utc_offset')or'','cost_format':policy.get('cost_format')or'plain','text_repair':policy.get('text_repair')or'none','date_only':policy.get('date_only')or'refuse'}
   if not all(isinstance(v,str)for v in policy.values()):raise Problem('Invalid review policy.')
   if not isinstance(request.get('reviewer'),str):raise Problem('Reviewer must be a name or team identifier.')
   if not isinstance(request.get('preview_id'),str):raise Problem('Upload preview ID is required.')
