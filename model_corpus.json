@@ -3118,5 +3118,1511 @@
     "target": null,
     "header": "notes",
     "split": "test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "aufnr",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "order number",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "wo number",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "wo id",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "work order no",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "job number",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "job id",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "service request number",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "job card number",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "maintenance order number",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "job card ref",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "order no",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "equnr",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "asset id",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "asset tag",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "equipment no",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "equipment code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "machine number",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "asset code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "unit id",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "tag number",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "plant item number",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "unit number",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "equipment identifier",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "order type",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "wo type",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "job type",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "work order type",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "activity type",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "maintenance activity type",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "task type",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "work category",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "job category",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "order category",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "short text",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "long description",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "job description",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "task description",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "problem description",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "work requested",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "job details",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "wo description",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "request description",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "problem summary",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "wo status",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "order status",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "system status",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "user status",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "current status",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "job state",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "status code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "job status code",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "work order state",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "prio",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "wo priority",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "order priority",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "priority rank",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "urgency code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "priority class",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "job urgency",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "priority category",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "reported on",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "date reported",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "created date",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "created on",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "request date",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "notification date",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "malfunction start",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "breakdown start",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "date raised",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "opened at",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "request created at",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "notification created",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "end time",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "finish time",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "finish date",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "closed date",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "date completed",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "completed on",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "actual end",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "end date",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "malfunction end",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "resolved at",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "close time",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "date closed",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "job end time",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "work end date",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "damage code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "problem type",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "failure type",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "symptom",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "symptom code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "malfunction type",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "object part code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "damage type",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "failure symptom",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "root cause description",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "cause details",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "cause narrative",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "cause",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "reason code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "cause of failure",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "failure reason",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "rca",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "root cause analysis",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "cause text",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "failure reason code",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "cause description",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "action description",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "remedy description",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "corrective action text",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "remedy",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "repair done",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "resolution",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "fix applied",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "activity performed",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "work done",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "action code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "remedy text",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "resolution notes",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "fix description",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "down time",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "downtime hrs",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "breakdown duration",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "outage time",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "machine down time",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "hours down",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "stoppage duration",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "lost production hours",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "stoppage time",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "downtime duration",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "labour",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "labor",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "labor costs",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "internal labour cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "man hour cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "personnel cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "actual labor cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "labour hours cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "labour total",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "workforce cost",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "parts cost total",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "material total",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "materials",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "parts",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "material costs",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "spare parts",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "inventory cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "actual material cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "stock items cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "consumables cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "parts total",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "material charges",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "actual cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "total actual cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "wo cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "overall cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "grand total",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "total spend",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "order total cost",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "sum of costs",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "actual total",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "order cost",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "completed by",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "carried out by",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "assigned to",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "performed by",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "worker",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "tech",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "engineer",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "crew",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "responsible person",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "labor code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "assigned engineer",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "done by",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "tplnr",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "func loc",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "floc",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "area",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "location code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "building",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "plant section",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "location description",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "site location",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "plant area",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "plan number",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "maintenance plan id",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "pm id",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "pm plan",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "maintenance plan",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "pm code",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "schedule id",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "task list",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "job plan",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "maintenance item",
+    "split": "train"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "maintenance plan number",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "pm plan id",
+    "split": "development"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "WorkOrderNum",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "WO_Num",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "JobRefNo",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "AssetNo",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "Equip_ID",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "MachineTagNo",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "WOType",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "Maint_Type",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "WorkTypeCode",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "ProblemDesc",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "Job_Description_Text",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "WorkDetails",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "WOStatus",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "Status_Code_Current",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "JobStatusDesc",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "Priority_Cd",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "WO_Prio",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "UrgencyLevel",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "ReportDateTime",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "Reported_DateTime",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "CreatedOnDate",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "CompletionDateTime",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "Actual_Finish_Date",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "ClosedOnDate",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "FailureCodeDesc",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "ProblemCd",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "SymptomType",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "Cause_Cd",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "Root_Cause_Desc",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "FailureCauseText",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "RemedyDesc",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "Action_Taken_Text",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "RepairActionCode",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "Downtime_Hours_Lost",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "Total_Downtime",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "DownTimeMinutes",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "LabourCostAmt",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "Labor_Cost_Actual",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "ActualLabourCost",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "MaterialCostAmt",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "Parts_Cost_Actual",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "SparesCostTotal",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "Total_Cost_Amt",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "WO_Total_Cost",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "ActualTotalCost",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "AssignedTech",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "Lead_Craft",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "Technician_Full_Name",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "FuncLocation",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "Location_Code_Path",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "Site_Area_Name",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "PM_Ref_No",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "PM_Schedule_No",
+    "split": "export-test"
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "MaintPlanID",
+    "split": "export-test"
   }
 ]

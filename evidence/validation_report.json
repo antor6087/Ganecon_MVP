@@ -1,25 +1,26 @@
 {
-  "executed_at": "2026-11-21T13:34:52+00:00",
+  "executed_at": "2026-11-30T13:03:17+00:00",
   "environment": {
-    "python": "3.12.14",
+    "python": "3.13.5",
     "os": "Windows",
     "machine": "AMD64"
   },
   "scope": "Local synthetic tests only. Authenticated staging, live Azure inference, field data and stakeholder acceptance were not tested.",
-  "model_sha256": "2b8c76352599d5b1474ba6ea92238582272e56c8b5059a7c03115552e6c6c420",
-  "corpus_sha256": "fa379411dd82f6fae220a5b8f554c6a321eda48791e1dfa17025b0cb268808ab",
+  "model_sha256": "b02439586dc33c699ac49f334fd29d2124ee85d0adb4c26af446e9e9b9d734fb",
+  "corpus_sha256": "741e3df22b8ac0fa62e5c7eb857b1f397d2faa8d0ad094edee6611a9f5c1cb7f",
   "split_counts": {
-    "train": 256,
-    "development": 64,
-    "test": 200
+    "train": 417,
+    "development": 100,
+    "test": 200,
+    "export-test": 54
   },
   "functional_tests": {
-    "run": 52,
-    "passed": 52,
+    "run": 80,
+    "passed": 80,
     "failed": 0,
     "errors": 0,
     "skipped": 0,
-    "seconds": 3.1496622000122443,
+    "seconds": 3.408262700000705,
     "successful": true
   },
   "model_metrics": {
@@ -44,60 +45,78 @@
     "work-orders": {
       "cases": 112,
       "non_ambiguous_cases": 108,
-      "suggestions": 72,
-      "correct_suggestions": 70,
+      "suggestions": 95,
+      "correct_suggestions": 93,
       "incorrect_suggestions": 2,
-      "abstentions": 40,
+      "abstentions": 17,
       "correct_ambiguous_abstentions": 4,
-      "precision": 0.9722222222222222,
+      "precision": 0.9789473684210527,
       "precision_wilson_95": [
-        0.9042564183109327,
-        0.9923491385338594
+        0.9264573686165072,
+        0.9942076145484762
       ],
-      "coverage": 0.6428571428571429,
-      "recall_non_ambiguous": 0.6481481481481481,
-      "overall_correct_decisions": 74,
+      "coverage": 0.8482142857142857,
+      "recall_non_ambiguous": 0.8611111111111112,
+      "overall_correct_decisions": 97,
+      "proposed_95_percent_precision_gate_met": true
+    },
+    "work-orders (export-style headers)": {
+      "cases": 54,
+      "non_ambiguous_cases": 54,
+      "suggestions": 51,
+      "correct_suggestions": 50,
+      "incorrect_suggestions": 1,
+      "abstentions": 3,
+      "correct_ambiguous_abstentions": 0,
+      "precision": 0.9803921568627451,
+      "precision_wilson_95": [
+        0.8969519232441061,
+        0.9965303967465577
+      ],
+      "coverage": 0.9444444444444444,
+      "recall_non_ambiguous": 0.9259259259259259,
+      "overall_correct_decisions": 50,
       "proposed_95_percent_precision_gate_met": true
     }
   },
   "model_inference_latency_ms": {
-    "n": 200,
-    "median": 0.18540001474320889,
-    "p95": 0.2677000011317432
+    "n": 254,
+    "median": 0.1457999997001025,
+    "p95": 0.19880000036209822
   },
   "consistency": {
     "model_replays": 20,
-    "held_out_cases_per_replay": 200,
+    "held_out_cases_per_replay": 254,
     "identical": true
   },
   "performance": {
     "scope": "CSV parse, reviewed-contract check and normalisation/analytics in process; excludes HTTP, SQLite commit and UI",
     "rows_per_run": 10000,
     "runs": 20,
-    "median_seconds": 0.5100837999780197,
-    "p95_seconds": 0.5969725000322796,
+    "median_seconds": 0.2869837500002177,
+    "p95_seconds": 0.4380671999988408,
     "all_row_and_arithmetic_checks_passed": true,
     "timings_seconds": [
-      0.4699938999838196,
-      0.5035956000210717,
-      0.5016176999779418,
-      0.48314820002997294,
-      0.5014941000263207,
-      0.525333600002341,
-      0.5131524999742396,
-      0.5743953000055626,
-      0.5233751000487246,
-      0.5427414999576285,
-      0.5969725000322796,
-      0.4977381000062451,
-      0.49713790003443137,
-      0.5400705999927595,
-      0.5070150999817997,
-      0.6335809999727644,
-      0.5341735000256449,
-      0.5188315999694169,
-      0.4993007000302896,
-      0.49592880002455786
+      0.4380671999988408,
+      0.48956569999973,
+      0.2812506999998732,
+      0.2782893999992666,
+      0.301300999999512,
+      0.28154369999901974,
+      0.29210670000065875,
+      0.27357450000090466,
+      0.2986609999989014,
+      0.2754740000000311,
+      0.2989058999992267,
+      0.28186079999977665,
+      0.27930039999955625,
+      0.2951340999989043,
+      0.28002960000048915,
+      0.29640159999871685,
+      0.27994399999988673,
+      0.3038813000002847,
+      0.2700670000012906,
+      0.29574350000075356
     ]
   },
   "sample_reference_answers": {
@@ -125,16 +144,20 @@
     "No future-failure prediction or statistical lifetime estimator is implemented."
   ],
   "implementation_file_hashes": {
-    "app.py": "463dccf0c9882e7eefa5e27b8ee116ce6531de6f6ad821708ae2fb71c7c8a0d8",
-    "core.py": "3d8d12657e6ed89268c5da4c2e578774e70bff29556e7a4e3a6d353a2b741505",
+    "app.py": "d36b27571d4d54f1eb1f595cbf2b4c9e25e275e08832f380f722626a39fd8e19",
+    "core.py": "5545ee519636e167cf0d23829586098474282ff9fd988831d1248bc741993169",
     "mapping_model.py": "86fd9eeb310b942dabc89d74b5a330e7ef6c7ef35b27b4d024cdd20a8e186819",
     "contracts.json": "19778781f40e76155bcacf85e05ca7075da64e9b3b92ac52ca455be62227fb0c",
-    "model.json": "2b8c76352599d5b1474ba6ea92238582272e56c8b5059a7c03115552e6c6c420",
-    "train_model.py": "49952c5e1e9f87252f62c7679f0e666dc2448e5dc447797e26e2db60a229d2ad",
-    "model_corpus.json": "3facbd4a1b520273e74745bca53e0d60a413f1b1f81ee065da1bb2115bc8bdd8",
+    "model.json": "b02439586dc33c699ac49f334fd29d2124ee85d0adb4c26af446e9e9b9d734fb",
+    "train_model.py": "939f73c2e8a4d2183714d2e86424a10f3358c3d77918198c9eb69b014a84eda9",
+    "model_corpus.json": "011d0ecad966c8ab5ac85e2dd144a40ed4818e26a97a55a92466d73b1076f4b9",
     "static/index.html": "9d777c0bde13f3d58bddd1e3a13649718e2062ef8e4202314dd3f38fff0f63ed",
-    "static/app.js": "4a37f1b7dad1bff9fbfbb934ef2d7ed2a0fc9eb91576bc8c1a98a4afbe9cd2d6",
-    "static/style.css": "c83c9b501abf49abdf4532a3485beb7cd9b6e8a6cea8578100cea4057be9a7dd",
-    "tests/test_mvp.py": "d2a37669e946e2825969c8b1055feecdc2ad9aa8ebf2bb31b4fede4144cd2253"
+    "static/app.js": "76e40d3f987c003c10000666ee7c188da167adc4024f0a8d33dd941ad8d35eac",
+    "static/style.css": "0a7121b124ff7c5bb8c7f86fe1e934ad60086970843467e7e7e2391a1082af74",
+    "tests/test_mvp.py": "d2a37669e946e2825969c8b1055feecdc2ad9aa8ebf2bb31b4fede4144cd2253",
+    "tests/test_formats.py": "ca157b59a70bf5196242fc814274a863a47c41b23bc0d4242fcb37dddd8ce911",
+    "tests/test_review.py": "4acf1aa3bc21c569aa978beb680fb0de73b66fae2fee8bb987841e97e927c46b",
+    "tests/test_links.py": "3d18d110643a2a4a26a5a21c8a4fb226788a9bf9a4e72f5d05229ebc8dff0a21",
+    "tests/test_model_coverage.py": "1cf0f9304ef5dff0b8d38e51f1d49f2cdae3fbd86b2c3652886954341514d686"
   }
 }

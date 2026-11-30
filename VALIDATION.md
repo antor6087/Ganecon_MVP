@@ -78,3 +78,21 @@ Ready for a supervised local demonstration with synthetic/de-identified data. Ne
 - evidence/browser-normalised.csv — actual browser-downloaded canonical records.
 
 Model SHA-256: `2b8c76352599d5b1474ba6ea92238582272e56c8b5059a7c03115552e6c6c420`. Source template SHA-256: `af831054c188958015e82c50c553929e46ab493eef58009db370c0ad9ae8341f`. The original **926 reviewed files were checksum-verified unchanged**. The MVP is implemented in a separate directory. Original API compatibility, deployed state and stakeholder acceptance remain separately scoped.
+
+## Update 2026-12-01: improvements after the first report
+
+All figures above describe the 2026-11-21 build. The current build adds four improvements; `python tests/run_validation.py` regenerates `evidence/validation_report.json` for it. On 2026-12-01 it ran **80/80 functional and HTTP tests** with no failures. The browser checks were not re-run.
+
+1. **Reviewer-declared formats** (`tests/test_formats.py`). Costs such as `$1,200` and `AUD 1,200.50` and dates in day/month/year, month/day/year or year/month/day order are accepted only when the reviewer declares that format, plus a UTC offset for local times. Two-digit years, date-only timestamps, European decimal commas and mismatched currency symbols remain refused. Defaults keep the original strict behaviour.
+2. **Conflict review queue and cell corrections** (`tests/test_review.py`). Conflicting records are listed for review. The reviewer can keep one incoming record, keep the existing record, or correct the identifier. A replaced record is archived in `record_history`. Corrections keep the original value in the evidence.
+3. **Asset link re-check** (`tests/test_links.py`). After every import, all stored work orders are compared with the current asset register, whichever dataset arrived first.
+4. **Mapping-model coverage** (`tests/test_model_coverage.py`). 161 synthetic work-order training aliases and 36 development aliases were added, and the threshold grid was extended to 0.12/0.15. The original held-out headers were not changed.
+
+| Work-order evaluation | Cases | Suggested | Correct | Wrong | Precision | Coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| Original held-out, v1.0 | 112 | 72 | 70 | 2 | 97.2% | 64.3% |
+| Original held-out, v1.1 | 112 | 95 | 93 | 2 | 97.9% | 84.8% |
+| Export-style held-out, v1.0 | 54 | 44 | 42 | 2 | 95.5% | 81.5% |
+| Export-style held-out, v1.1 | 54 | 51 | 50 | 1 | 98.0% | 94.4% |
+
+Asset results are unchanged. Caveat: the extra aliases and the export-style set were written by the same author who had seen the original held-out headers. They are synthetic, so these gains are indicative, not independent evidence. Work-order development precision is 88.4%, below the 95% target.

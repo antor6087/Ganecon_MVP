@@ -797,7 +797,7 @@
     "header": "work ticket ref",
     "split": "test",
     "predicted": "work_order_id",
-    "score": 0.4489,
+    "score": 0.2606,
     "correct_decision": true
   },
   {
@@ -806,7 +806,7 @@
     "header": "maintenance ticket identifier",
     "split": "test",
     "predicted": null,
-    "score": 0.3685,
+    "score": 0.2476,
     "correct_decision": false
   },
   {
@@ -815,7 +815,7 @@
     "header": "workorder reference code",
     "split": "test",
     "predicted": "work_order_id",
-    "score": 0.502,
+    "score": 0.3199,
     "correct_decision": true
   },
   {
@@ -824,7 +824,7 @@
     "header": "repair order number",
     "split": "test",
     "predicted": "work_order_id",
-    "score": 0.4595,
+    "score": 0.5724,
     "correct_decision": true
   },
   {
@@ -832,9 +832,9 @@
     "target": "work_order_id",
     "header": "service ticket identifier",
     "split": "test",
-    "predicted": null,
-    "score": 0.2318,
-    "correct_decision": false
+    "predicted": "work_order_id",
+    "score": 0.1788,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -842,7 +842,7 @@
     "header": "maintenance order reference",
     "split": "test",
     "predicted": "work_order_id",
-    "score": 0.6046,
+    "score": 0.439,
     "correct_decision": true
   },
   {
@@ -851,7 +851,7 @@
     "header": "plant equipment reference",
     "split": "test",
     "predicted": "equipment_id",
-    "score": 0.4235,
+    "score": 0.3829,
     "correct_decision": true
   },
   {
@@ -860,7 +860,7 @@
     "header": "machine asset identifier",
     "split": "test",
     "predicted": "equipment_id",
-    "score": 0.528,
+    "score": 0.4869,
     "correct_decision": true
   },
   {
@@ -869,7 +869,7 @@
     "header": "equipment reference code",
     "split": "test",
     "predicted": "equipment_id",
-    "score": 0.4659,
+    "score": 0.4299,
     "correct_decision": true
   },
   {
@@ -878,7 +878,7 @@
     "header": "asset tag number",
     "split": "test",
     "predicted": "equipment_id",
-    "score": 0.5627,
+    "score": 0.5998,
     "correct_decision": true
   },
   {
@@ -887,7 +887,7 @@
     "header": "machine identifier code",
     "split": "test",
     "predicted": "equipment_id",
-    "score": 0.3328,
+    "score": 0.2891,
     "correct_decision": true
   },
   {
@@ -895,9 +895,9 @@
     "target": "equipment_id",
     "header": "asset record reference",
     "split": "test",
-    "predicted": null,
-    "score": 0.367,
-    "correct_decision": false
+    "predicted": "equipment_id",
+    "score": 0.3261,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -905,7 +905,7 @@
     "header": "service work category",
     "split": "test",
     "predicted": "maintenance_type",
-    "score": 0.3572,
+    "score": 0.2986,
     "correct_decision": true
   },
   {
@@ -914,7 +914,7 @@
     "header": "maintenance intervention category",
     "split": "test",
     "predicted": "maintenance_type",
-    "score": 0.5569,
+    "score": 0.386,
     "correct_decision": true
   },
   {
@@ -923,7 +923,7 @@
     "header": "repair category code",
     "split": "test",
     "predicted": null,
-    "score": 0.2964,
+    "score": 0.2435,
     "correct_decision": false
   },
   {
@@ -932,7 +932,7 @@
     "header": "work classification type",
     "split": "test",
     "predicted": "maintenance_type",
-    "score": 0.4867,
+    "score": 0.4561,
     "correct_decision": true
   },
   {
@@ -941,7 +941,7 @@
     "header": "type of maintenance work",
     "split": "test",
     "predicted": "maintenance_type",
-    "score": 0.5936,
+    "score": 0.4499,
     "correct_decision": true
   },
   {
@@ -950,7 +950,7 @@
     "header": "maintenance activity class",
     "split": "test",
     "predicted": "maintenance_type",
-    "score": 0.3954,
+    "score": 0.326,
     "correct_decision": true
   },
   {
@@ -959,7 +959,7 @@
     "header": "repair job description",
     "split": "test",
     "predicted": "description",
-    "score": 0.7026,
+    "score": 0.6879,
     "correct_decision": true
   },
   {
@@ -968,7 +968,7 @@
     "header": "fault narrative text",
     "split": "test",
     "predicted": null,
-    "score": 0.2187,
+    "score": 0.1406,
     "correct_decision": false
   },
   {
@@ -977,7 +977,7 @@
     "header": "maintenance activity description",
     "split": "test",
     "predicted": "description",
-    "score": 0.6226,
+    "score": 0.4986,
     "correct_decision": true
   },
   {
@@ -985,8 +985,8 @@
     "target": "description",
     "header": "work order narrative",
     "split": "test",
-    "predicted": null,
-    "score": 0.3496,
+    "predicted": "work_order_id",
+    "score": 0.312,
     "correct_decision": false
   },
   {
@@ -995,7 +995,7 @@
     "header": "service activity details",
     "split": "test",
     "predicted": null,
-    "score": 0.2341,
+    "score": 0.1729,
     "correct_decision": false
   },
   {
@@ -1004,7 +1004,7 @@
     "header": "maintenance job summary",
     "split": "test",
     "predicted": null,
-    "score": 0.3092,
+    "score": 0.2265,
     "correct_decision": false
   },
   {
@@ -1012,27 +1012,27 @@
     "target": "status",
     "header": "maintenance order state",
     "split": "test",
-    "predicted": null,
-    "score": 0.4165,
-    "correct_decision": false
+    "predicted": "status",
+    "score": 0.3734,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
     "target": "status",
     "header": "work ticket state",
     "split": "test",
-    "predicted": null,
-    "score": 0.4814,
-    "correct_decision": false
+    "predicted": "status",
+    "score": 0.3701,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
     "target": "status",
     "header": "job completion state",
     "split": "test",
-    "predicted": null,
-    "score": 0.433,
-    "correct_decision": false
+    "predicted": "status",
+    "score": 0.3582,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1040,7 +1040,7 @@
     "header": "repair order status",
     "split": "test",
     "predicted": "status",
-    "score": 0.6041,
+    "score": 0.6042,
     "correct_decision": true
   },
   {
@@ -1049,7 +1049,7 @@
     "header": "work progress status",
     "split": "test",
     "predicted": "status",
-    "score": 0.6556,
+    "score": 0.6196,
     "correct_decision": true
   },
   {
@@ -1058,7 +1058,7 @@
     "header": "maintenance completion status",
     "split": "test",
     "predicted": "status",
-    "score": 0.4728,
+    "score": 0.4434,
     "correct_decision": true
   },
   {
@@ -1067,7 +1067,7 @@
     "header": "maintenance priority code",
     "split": "test",
     "predicted": "priority",
-    "score": 0.4931,
+    "score": 0.5363,
     "correct_decision": true
   },
   {
@@ -1076,7 +1076,7 @@
     "header": "job urgency level",
     "split": "test",
     "predicted": "priority",
-    "score": 0.4079,
+    "score": 0.308,
     "correct_decision": true
   },
   {
@@ -1085,7 +1085,7 @@
     "header": "service priority rating",
     "split": "test",
     "predicted": "priority",
-    "score": 0.4726,
+    "score": 0.4637,
     "correct_decision": true
   },
   {
@@ -1094,7 +1094,7 @@
     "header": "work order urgency",
     "split": "test",
     "predicted": null,
-    "score": 0.398,
+    "score": 0.3326,
     "correct_decision": false
   },
   {
@@ -1103,7 +1103,7 @@
     "header": "repair priority ranking",
     "split": "test",
     "predicted": "priority",
-    "score": 0.5298,
+    "score": 0.5156,
     "correct_decision": true
   },
   {
@@ -1112,7 +1112,7 @@
     "header": "priority of maintenance",
     "split": "test",
     "predicted": "priority",
-    "score": 0.5071,
+    "score": 0.4729,
     "correct_decision": true
   },
   {
@@ -1121,7 +1121,7 @@
     "header": "incident reported timestamp",
     "split": "test",
     "predicted": "start_date",
-    "score": 0.6189,
+    "score": 0.4927,
     "correct_decision": true
   },
   {
@@ -1130,7 +1130,7 @@
     "header": "maintenance ticket raised at",
     "split": "test",
     "predicted": null,
-    "score": 0.3019,
+    "score": 0.1783,
     "correct_decision": false
   },
   {
@@ -1139,7 +1139,7 @@
     "header": "work reported on",
     "split": "test",
     "predicted": "start_date",
-    "score": 0.5465,
+    "score": 0.4796,
     "correct_decision": true
   },
   {
@@ -1147,9 +1147,9 @@
     "target": "start_date",
     "header": "job opened timestamp",
     "split": "test",
-    "predicted": null,
-    "score": 0.3755,
-    "correct_decision": false
+    "predicted": "start_date",
+    "score": 0.2882,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1157,7 +1157,7 @@
     "header": "reported time stamp",
     "split": "test",
     "predicted": "start_date",
-    "score": 0.6224,
+    "score": 0.5174,
     "correct_decision": true
   },
   {
@@ -1165,9 +1165,9 @@
     "target": "start_date",
     "header": "maintenance start timestamp",
     "split": "test",
-    "predicted": null,
-    "score": 0.4117,
-    "correct_decision": false
+    "predicted": "start_date",
+    "score": 0.3057,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1175,7 +1175,7 @@
     "header": "job finished timestamp",
     "split": "test",
     "predicted": "completion_date",
-    "score": 0.4442,
+    "score": 0.3304,
     "correct_decision": true
   },
   {
@@ -1184,7 +1184,7 @@
     "header": "repair completed time",
     "split": "test",
     "predicted": "completion_date",
-    "score": 0.3794,
+    "score": 0.4083,
     "correct_decision": true
   },
   {
@@ -1193,7 +1193,7 @@
     "header": "maintenance finished at",
     "split": "test",
     "predicted": null,
-    "score": 0.3304,
+    "score": 0.2405,
     "correct_decision": false
   },
   {
@@ -1202,7 +1202,7 @@
     "header": "actual completion timestamp",
     "split": "test",
     "predicted": "completion_date",
-    "score": 0.6004,
+    "score": 0.4337,
     "correct_decision": true
   },
   {
@@ -1211,7 +1211,7 @@
     "header": "work completion time stamp",
     "split": "test",
     "predicted": "completion_date",
-    "score": 0.5082,
+    "score": 0.3931,
     "correct_decision": true
   },
   {
@@ -1219,9 +1219,9 @@
     "target": "completion_date",
     "header": "ticket closed timestamp",
     "split": "test",
-    "predicted": null,
-    "score": 0.2959,
-    "correct_decision": false
+    "predicted": "completion_date",
+    "score": 0.2953,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1229,7 +1229,7 @@
     "header": "breakdown mechanism code",
     "split": "test",
     "predicted": "failure_mode",
-    "score": 0.3928,
+    "score": 0.3257,
     "correct_decision": true
   },
   {
@@ -1238,7 +1238,7 @@
     "header": "failure classification code",
     "split": "test",
     "predicted": "failure_mode",
-    "score": 0.6052,
+    "score": 0.5084,
     "correct_decision": true
   },
   {
@@ -1246,9 +1246,9 @@
     "target": "failure_mode",
     "header": "fault category code",
     "split": "test",
-    "predicted": null,
-    "score": 0.4092,
-    "correct_decision": false
+    "predicted": "failure_mode",
+    "score": 0.3325,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1256,7 +1256,7 @@
     "header": "equipment failure mode",
     "split": "test",
     "predicted": "failure_mode",
-    "score": 0.5394,
+    "score": 0.4337,
     "correct_decision": true
   },
   {
@@ -1265,7 +1265,7 @@
     "header": "failure mechanism label",
     "split": "test",
     "predicted": "failure_mode",
-    "score": 0.5366,
+    "score": 0.4322,
     "correct_decision": true
   },
   {
@@ -1273,9 +1273,9 @@
     "target": "failure_mode",
     "header": "breakdown fault category",
     "split": "test",
-    "predicted": null,
-    "score": 0.2873,
-    "correct_decision": false
+    "predicted": "failure_mode",
+    "score": 0.2002,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1283,7 +1283,7 @@
     "header": "failure root cause code",
     "split": "test",
     "predicted": "root_cause",
-    "score": 0.7114,
+    "score": 0.6871,
     "correct_decision": true
   },
   {
@@ -1292,7 +1292,7 @@
     "header": "underlying fault cause",
     "split": "test",
     "predicted": "root_cause",
-    "score": 0.5416,
+    "score": 0.4221,
     "correct_decision": true
   },
   {
@@ -1300,9 +1300,9 @@
     "target": "root_cause",
     "header": "cause of equipment failure",
     "split": "test",
-    "predicted": null,
-    "score": 0.4389,
-    "correct_decision": false
+    "predicted": "root_cause",
+    "score": 0.4422,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1310,7 +1310,7 @@
     "header": "root cause category",
     "split": "test",
     "predicted": "root_cause",
-    "score": 0.6734,
+    "score": 0.5972,
     "correct_decision": true
   },
   {
@@ -1319,7 +1319,7 @@
     "header": "breakdown cause code",
     "split": "test",
     "predicted": "root_cause",
-    "score": 0.4821,
+    "score": 0.4631,
     "correct_decision": true
   },
   {
@@ -1328,7 +1328,7 @@
     "header": "diagnosed underlying cause",
     "split": "test",
     "predicted": "root_cause",
-    "score": 0.4721,
+    "score": 0.3886,
     "correct_decision": true
   },
   {
@@ -1337,7 +1337,7 @@
     "header": "remedy action taken",
     "split": "test",
     "predicted": "corrective_action",
-    "score": 0.6841,
+    "score": 0.62,
     "correct_decision": true
   },
   {
@@ -1346,7 +1346,7 @@
     "header": "equipment restoration action",
     "split": "test",
     "predicted": null,
-    "score": 0.3963,
+    "score": 0.3173,
     "correct_decision": false
   },
   {
@@ -1355,7 +1355,7 @@
     "header": "corrective repair steps",
     "split": "test",
     "predicted": "corrective_action",
-    "score": 0.3247,
+    "score": 0.2947,
     "correct_decision": true
   },
   {
@@ -1364,7 +1364,7 @@
     "header": "repair work performed",
     "split": "test",
     "predicted": "corrective_action",
-    "score": 0.3103,
+    "score": 0.2792,
     "correct_decision": true
   },
   {
@@ -1373,7 +1373,7 @@
     "header": "restoration work description",
     "split": "test",
     "predicted": "description",
-    "score": 0.5837,
+    "score": 0.5623,
     "correct_decision": false
   },
   {
@@ -1381,18 +1381,18 @@
     "target": "corrective_action",
     "header": "remedial action description",
     "split": "test",
-    "predicted": null,
-    "score": 0.5025,
-    "correct_decision": false
+    "predicted": "corrective_action",
+    "score": 0.5395,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
     "target": "downtime_hours",
     "header": "asset outage time",
     "split": "test",
-    "predicted": null,
-    "score": 0.3002,
-    "correct_decision": false
+    "predicted": "downtime_hours",
+    "score": 0.3571,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1400,7 +1400,7 @@
     "header": "machine downtime mins",
     "split": "test",
     "predicted": "downtime_hours",
-    "score": 0.4144,
+    "score": 0.433,
     "correct_decision": true
   },
   {
@@ -1409,7 +1409,7 @@
     "header": "duration unavailable",
     "split": "test",
     "predicted": "downtime_hours",
-    "score": 0.3503,
+    "score": 0.3091,
     "correct_decision": true
   },
   {
@@ -1418,7 +1418,7 @@
     "header": "equipment unavailability time",
     "split": "test",
     "predicted": null,
-    "score": 0.3366,
+    "score": 0.304,
     "correct_decision": false
   },
   {
@@ -1426,9 +1426,9 @@
     "target": "downtime_hours",
     "header": "out of service duration",
     "split": "test",
-    "predicted": null,
-    "score": 0.1879,
-    "correct_decision": false
+    "predicted": "downtime_hours",
+    "score": 0.1887,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1436,7 +1436,7 @@
     "header": "breakdown downtime duration",
     "split": "test",
     "predicted": "downtime_hours",
-    "score": 0.4324,
+    "score": 0.5663,
     "correct_decision": true
   },
   {
@@ -1445,7 +1445,7 @@
     "header": "technician labour expense",
     "split": "test",
     "predicted": null,
-    "score": 0.4787,
+    "score": 0.3857,
     "correct_decision": false
   },
   {
@@ -1454,7 +1454,7 @@
     "header": "work labour amount",
     "split": "test",
     "predicted": "cost_labor",
-    "score": 0.4249,
+    "score": 0.3675,
     "correct_decision": true
   },
   {
@@ -1462,18 +1462,18 @@
     "target": "cost_labor",
     "header": "maintenance labor amount",
     "split": "test",
-    "predicted": null,
-    "score": 0.3551,
-    "correct_decision": false
+    "predicted": "cost_labor",
+    "score": 0.3165,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
     "target": "cost_labor",
     "header": "labour charges total",
     "split": "test",
-    "predicted": null,
-    "score": 0.4334,
-    "correct_decision": false
+    "predicted": "cost_labor",
+    "score": 0.4261,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1481,7 +1481,7 @@
     "header": "repair labour charge",
     "split": "test",
     "predicted": "cost_labor",
-    "score": 0.4143,
+    "score": 0.3767,
     "correct_decision": true
   },
   {
@@ -1490,7 +1490,7 @@
     "header": "craft labour cost",
     "split": "test",
     "predicted": "cost_labor",
-    "score": 0.6523,
+    "score": 0.5994,
     "correct_decision": true
   },
   {
@@ -1499,7 +1499,7 @@
     "header": "replacement materials expense",
     "split": "test",
     "predicted": "cost_materials",
-    "score": 0.4646,
+    "score": 0.3534,
     "correct_decision": true
   },
   {
@@ -1508,7 +1508,7 @@
     "header": "work parts amount",
     "split": "test",
     "predicted": "cost_materials",
-    "score": 0.3386,
+    "score": 0.2827,
     "correct_decision": true
   },
   {
@@ -1517,7 +1517,7 @@
     "header": "maintenance spares amount",
     "split": "test",
     "predicted": null,
-    "score": 0.2927,
+    "score": 0.1953,
     "correct_decision": false
   },
   {
@@ -1525,9 +1525,9 @@
     "target": "cost_materials",
     "header": "materials charges total",
     "split": "test",
-    "predicted": null,
-    "score": 0.4313,
-    "correct_decision": false
+    "predicted": "cost_materials",
+    "score": 0.4602,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1535,7 +1535,7 @@
     "header": "repair parts charge",
     "split": "test",
     "predicted": "cost_materials",
-    "score": 0.3745,
+    "score": 0.2987,
     "correct_decision": true
   },
   {
@@ -1544,7 +1544,7 @@
     "header": "spare parts expense",
     "split": "test",
     "predicted": "cost_materials",
-    "score": 0.3922,
+    "score": 0.3365,
     "correct_decision": true
   },
   {
@@ -1553,7 +1553,7 @@
     "header": "total maintenance expense",
     "split": "test",
     "predicted": "cost_total",
-    "score": 0.5168,
+    "score": 0.3863,
     "correct_decision": true
   },
   {
@@ -1561,18 +1561,18 @@
     "target": "cost_total",
     "header": "overall repair cost",
     "split": "test",
-    "predicted": null,
-    "score": 0.31,
-    "correct_decision": false
+    "predicted": "cost_total",
+    "score": 0.2884,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
     "target": "cost_total",
     "header": "work order total amount",
     "split": "test",
-    "predicted": null,
-    "score": 0.3759,
-    "correct_decision": false
+    "predicted": "cost_total",
+    "score": 0.3459,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1580,7 +1580,7 @@
     "header": "total job charges",
     "split": "test",
     "predicted": "cost_total",
-    "score": 0.5459,
+    "score": 0.4503,
     "correct_decision": true
   },
   {
@@ -1588,8 +1588,8 @@
     "target": "cost_total",
     "header": "all maintenance costs",
     "split": "test",
-    "predicted": "maintenance_type",
-    "score": 0.4309,
+    "predicted": null,
+    "score": 0.2277,
     "correct_decision": false
   },
   {
@@ -1598,7 +1598,7 @@
     "header": "total intervention cost",
     "split": "test",
     "predicted": "cost_total",
-    "score": 0.5439,
+    "score": 0.5046,
     "correct_decision": true
   },
   {
@@ -1607,7 +1607,7 @@
     "header": "repair mechanic name",
     "split": "test",
     "predicted": "technician",
-    "score": 0.3094,
+    "score": 0.2346,
     "correct_decision": true
   },
   {
@@ -1616,7 +1616,7 @@
     "header": "maintenance technician assigned",
     "split": "test",
     "predicted": "technician",
-    "score": 0.5862,
+    "score": 0.5284,
     "correct_decision": true
   },
   {
@@ -1624,9 +1624,9 @@
     "target": "technician",
     "header": "person performing repair",
     "split": "test",
-    "predicted": null,
-    "score": 0.2151,
-    "correct_decision": false
+    "predicted": "technician",
+    "score": 0.2312,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1634,7 +1634,7 @@
     "header": "lead maintenance technician",
     "split": "test",
     "predicted": "technician",
-    "score": 0.6346,
+    "score": 0.4938,
     "correct_decision": true
   },
   {
@@ -1643,7 +1643,7 @@
     "header": "responsible craftsperson",
     "split": "test",
     "predicted": "technician",
-    "score": 0.2573,
+    "score": 0.2631,
     "correct_decision": true
   },
   {
@@ -1651,9 +1651,9 @@
     "target": "technician",
     "header": "assigned repair specialist",
     "split": "test",
-    "predicted": null,
-    "score": 0.2218,
-    "correct_decision": false
+    "predicted": "technician",
+    "score": 0.24,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1661,7 +1661,7 @@
     "header": "plant functional area",
     "split": "test",
     "predicted": "functional_location",
-    "score": 0.2831,
+    "score": 0.3189,
     "correct_decision": true
   },
   {
@@ -1670,7 +1670,7 @@
     "header": "asset installation location",
     "split": "test",
     "predicted": "functional_location",
-    "score": 0.6716,
+    "score": 0.6014,
     "correct_decision": true
   },
   {
@@ -1679,7 +1679,7 @@
     "header": "site location path",
     "split": "test",
     "predicted": "functional_location",
-    "score": 0.6005,
+    "score": 0.5286,
     "correct_decision": true
   },
   {
@@ -1688,7 +1688,7 @@
     "header": "facility functional location",
     "split": "test",
     "predicted": "functional_location",
-    "score": 0.6065,
+    "score": 0.5367,
     "correct_decision": true
   },
   {
@@ -1697,7 +1697,7 @@
     "header": "installed equipment location",
     "split": "test",
     "predicted": "functional_location",
-    "score": 0.5365,
+    "score": 0.4721,
     "correct_decision": true
   },
   {
@@ -1705,9 +1705,9 @@
     "target": "functional_location",
     "header": "maintenance location code",
     "split": "test",
-    "predicted": null,
-    "score": 0.4622,
-    "correct_decision": false
+    "predicted": "functional_location",
+    "score": 0.4993,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1715,7 +1715,7 @@
     "header": "preventive maintenance task number",
     "split": "test",
     "predicted": "pm_task_id",
-    "score": 0.5757,
+    "score": 0.4973,
     "correct_decision": true
   },
   {
@@ -1724,7 +1724,7 @@
     "header": "pm schedule reference",
     "split": "test",
     "predicted": "pm_task_id",
-    "score": 0.5018,
+    "score": 0.4326,
     "correct_decision": true
   },
   {
@@ -1733,7 +1733,7 @@
     "header": "preventive task identifier",
     "split": "test",
     "predicted": "pm_task_id",
-    "score": 0.5692,
+    "score": 0.339,
     "correct_decision": true
   },
   {
@@ -1742,7 +1742,7 @@
     "header": "linked preventive maintenance id",
     "split": "test",
     "predicted": "pm_task_id",
-    "score": 0.5237,
+    "score": 0.4985,
     "correct_decision": true
   },
   {
@@ -1750,9 +1750,9 @@
     "target": "pm_task_id",
     "header": "pm work reference",
     "split": "test",
-    "predicted": null,
-    "score": 0.475,
-    "correct_decision": false
+    "predicted": "pm_task_id",
+    "score": 0.3475,
+    "correct_decision": true
   },
   {
     "dataset": "work-orders",
@@ -1760,7 +1760,7 @@
     "header": "preventative maintenance number",
     "split": "test",
     "predicted": "pm_task_id",
-    "score": 0.4165,
+    "score": 0.4033,
     "correct_decision": true
   },
   {
@@ -1769,7 +1769,7 @@
     "header": "number",
     "split": "test",
     "predicted": null,
-    "score": 0.3295,
+    "score": 0.5662,
     "correct_decision": true
   },
   {
@@ -1778,7 +1778,7 @@
     "header": "date",
     "split": "test",
     "predicted": null,
-    "score": 0.312,
+    "score": 0.4073,
     "correct_decision": true
   },
   {
@@ -1796,7 +1796,493 @@
     "header": "notes",
     "split": "test",
     "predicted": null,
-    "score": 0.1548,
+    "score": 0.0765,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "WorkOrderNum",
+    "split": "export-test",
+    "predicted": "work_order_id",
+    "score": 0.5278,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "WO_Num",
+    "split": "export-test",
+    "predicted": "work_order_id",
+    "score": 0.2641,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "work_order_id",
+    "header": "JobRefNo",
+    "split": "export-test",
+    "predicted": "work_order_id",
+    "score": 0.2361,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "AssetNo",
+    "split": "export-test",
+    "predicted": "equipment_id",
+    "score": 0.402,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "Equip_ID",
+    "split": "export-test",
+    "predicted": "equipment_id",
+    "score": 0.3917,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "equipment_id",
+    "header": "MachineTagNo",
+    "split": "export-test",
+    "predicted": "equipment_id",
+    "score": 0.3567,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "WOType",
+    "split": "export-test",
+    "predicted": "maintenance_type",
+    "score": 0.5304,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "Maint_Type",
+    "split": "export-test",
+    "predicted": "maintenance_type",
+    "score": 0.6381,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "maintenance_type",
+    "header": "WorkTypeCode",
+    "split": "export-test",
+    "predicted": "maintenance_type",
+    "score": 0.5108,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "ProblemDesc",
+    "split": "export-test",
+    "predicted": null,
+    "score": 0.2332,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "Job_Description_Text",
+    "split": "export-test",
+    "predicted": "description",
+    "score": 0.6426,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "description",
+    "header": "WorkDetails",
+    "split": "export-test",
+    "predicted": "description",
+    "score": 0.2896,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "WOStatus",
+    "split": "export-test",
+    "predicted": "status",
+    "score": 0.6412,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "Status_Code_Current",
+    "split": "export-test",
+    "predicted": "status",
+    "score": 0.4429,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "status",
+    "header": "JobStatusDesc",
+    "split": "export-test",
+    "predicted": "status",
+    "score": 0.5872,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "Priority_Cd",
+    "split": "export-test",
+    "predicted": "priority",
+    "score": 0.777,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "WO_Prio",
+    "split": "export-test",
+    "predicted": "priority",
+    "score": 0.2834,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "priority",
+    "header": "UrgencyLevel",
+    "split": "export-test",
+    "predicted": "priority",
+    "score": 0.3243,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "ReportDateTime",
+    "split": "export-test",
+    "predicted": "start_date",
+    "score": 0.5014,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "Reported_DateTime",
+    "split": "export-test",
+    "predicted": "start_date",
+    "score": 0.6483,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "start_date",
+    "header": "CreatedOnDate",
+    "split": "export-test",
+    "predicted": "start_date",
+    "score": 0.4803,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "CompletionDateTime",
+    "split": "export-test",
+    "predicted": "completion_date",
+    "score": 0.55,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "Actual_Finish_Date",
+    "split": "export-test",
+    "predicted": "completion_date",
+    "score": 0.4939,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "completion_date",
+    "header": "ClosedOnDate",
+    "split": "export-test",
+    "predicted": "completion_date",
+    "score": 0.4307,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "FailureCodeDesc",
+    "split": "export-test",
+    "predicted": "failure_mode",
+    "score": 0.6439,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "ProblemCd",
+    "split": "export-test",
+    "predicted": "failure_mode",
+    "score": 0.2558,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "failure_mode",
+    "header": "SymptomType",
+    "split": "export-test",
+    "predicted": null,
+    "score": 0.3652,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "Cause_Cd",
+    "split": "export-test",
+    "predicted": "root_cause",
+    "score": 0.7577,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "Root_Cause_Desc",
+    "split": "export-test",
+    "predicted": "root_cause",
+    "score": 0.6521,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "root_cause",
+    "header": "FailureCauseText",
+    "split": "export-test",
+    "predicted": "root_cause",
+    "score": 0.5492,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "RemedyDesc",
+    "split": "export-test",
+    "predicted": "corrective_action",
+    "score": 0.4985,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "Action_Taken_Text",
+    "split": "export-test",
+    "predicted": "corrective_action",
+    "score": 0.3947,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "corrective_action",
+    "header": "RepairActionCode",
+    "split": "export-test",
+    "predicted": "corrective_action",
+    "score": 0.5377,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "Downtime_Hours_Lost",
+    "split": "export-test",
+    "predicted": "downtime_hours",
+    "score": 0.6068,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "Total_Downtime",
+    "split": "export-test",
+    "predicted": "downtime_hours",
+    "score": 0.4568,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "downtime_hours",
+    "header": "DownTimeMinutes",
+    "split": "export-test",
+    "predicted": "downtime_hours",
+    "score": 0.4257,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "LabourCostAmt",
+    "split": "export-test",
+    "predicted": "cost_labor",
+    "score": 0.7305,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "Labor_Cost_Actual",
+    "split": "export-test",
+    "predicted": "cost_labor",
+    "score": 0.6049,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_labor",
+    "header": "ActualLabourCost",
+    "split": "export-test",
+    "predicted": "cost_labor",
+    "score": 0.6164,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "MaterialCostAmt",
+    "split": "export-test",
+    "predicted": "cost_materials",
+    "score": 0.6747,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "Parts_Cost_Actual",
+    "split": "export-test",
+    "predicted": "cost_materials",
+    "score": 0.518,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_materials",
+    "header": "SparesCostTotal",
+    "split": "export-test",
+    "predicted": "cost_total",
+    "score": 0.4463,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "Total_Cost_Amt",
+    "split": "export-test",
+    "predicted": "cost_total",
+    "score": 0.7695,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "WO_Total_Cost",
+    "split": "export-test",
+    "predicted": "cost_total",
+    "score": 0.7164,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "cost_total",
+    "header": "ActualTotalCost",
+    "split": "export-test",
+    "predicted": "cost_total",
+    "score": 0.6952,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "AssignedTech",
+    "split": "export-test",
+    "predicted": "technician",
+    "score": 0.3913,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "Lead_Craft",
+    "split": "export-test",
+    "predicted": null,
+    "score": 0.1128,
+    "correct_decision": false
+  },
+  {
+    "dataset": "work-orders",
+    "target": "technician",
+    "header": "Technician_Full_Name",
+    "split": "export-test",
+    "predicted": "technician",
+    "score": 0.5258,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "FuncLocation",
+    "split": "export-test",
+    "predicted": "functional_location",
+    "score": 0.6235,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "Location_Code_Path",
+    "split": "export-test",
+    "predicted": "functional_location",
+    "score": 0.5442,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "functional_location",
+    "header": "Site_Area_Name",
+    "split": "export-test",
+    "predicted": "functional_location",
+    "score": 0.1582,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "PM_Ref_No",
+    "split": "export-test",
+    "predicted": "pm_task_id",
+    "score": 0.3143,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "PM_Schedule_No",
+    "split": "export-test",
+    "predicted": "pm_task_id",
+    "score": 0.3473,
+    "correct_decision": true
+  },
+  {
+    "dataset": "work-orders",
+    "target": "pm_task_id",
+    "header": "MaintPlanID",
+    "split": "export-test",
+    "predicted": "pm_task_id",
+    "score": 0.4482,
     "correct_decision": true
   }
 ]

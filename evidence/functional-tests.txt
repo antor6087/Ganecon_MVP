@@ -1,3 +1,22 @@
+test_dates_follow_declared_order (test_formats.FormatCase.test_dates_follow_declared_order) ... ok
+test_dates_still_refuse_guesses (test_formats.FormatCase.test_dates_still_refuse_guesses) ... ok
+test_declared_formats_import_with_recorded_conversions (test_formats.FormatCase.test_declared_formats_import_with_recorded_conversions) ... ok
+test_default_policy_keeps_strict_behaviour (test_formats.FormatCase.test_default_policy_keeps_strict_behaviour) ... ok
+test_format_change_changes_lineage (test_formats.FormatCase.test_format_change_changes_lineage) ... ok
+test_grouped_costs_need_declared_format (test_formats.FormatCase.test_grouped_costs_need_declared_format) ... ok
+test_grouped_costs_still_refuse_ambiguity (test_formats.FormatCase.test_grouped_costs_still_refuse_ambiguity) ... ok
+test_invalid_format_decisions_refused (test_formats.FormatCase.test_invalid_format_decisions_refused) ... ok
+test_offset_allows_iso_local_times (test_formats.FormatCase.test_offset_allows_iso_local_times) ... ok
+test_assets_first_then_work_orders_all_linked (test_links.LinkCase.test_assets_first_then_work_orders_all_linked) ... ok
+test_empty_workspace_report (test_links.LinkCase.test_empty_workspace_report) ... ok
+test_later_asset_import_resolves_orphan (test_links.LinkCase.test_later_asset_import_resolves_orphan) ... ok
+test_link_check_is_saved_with_the_import_result (test_links.LinkCase.test_link_check_is_saved_with_the_import_result) ... ok
+test_work_orders_first_then_assets_flags_unknown_equipment (test_links.LinkCase.test_work_orders_first_then_assets_flags_unknown_equipment) ... ok
+test_common_cmms_codes (test_model_coverage.CoverageCase.test_common_cmms_codes) ... ok
+test_export_set_is_disjoint_from_training_and_development (test_model_coverage.CoverageCase.test_export_set_is_disjoint_from_training_and_development) ... ok
+test_export_style_held_out_headers (test_model_coverage.CoverageCase.test_export_style_held_out_headers) ... ok
+test_generic_headers_still_abstain (test_model_coverage.CoverageCase.test_generic_headers_still_abstain) ... ok
+test_original_held_out_coverage_improved_without_losing_precision (test_model_coverage.CoverageCase.test_original_held_out_coverage_improved_without_losing_precision) ... ok
 test_actual_start_is_not_mislabelled_restore_mttr (test_mvp.CoreCase.test_actual_start_is_not_mislabelled_restore_mttr) ... ok
 test_ambiguous_header_requires_manual_review (test_mvp.CoreCase.test_ambiguous_header_requires_manual_review) ... ok
 test_ambiguous_or_invalid_dates_refused (test_mvp.CoreCase.test_ambiguous_or_invalid_dates_refused) ... ok
@@ -50,8 +69,17 @@ test_http_preview_validate_commit_full_path (test_mvp.HttpCase.test_http_preview
 test_invalid_json_shape_refused (test_mvp.HttpCase.test_invalid_json_shape_refused) ... ok
 test_missing_custom_header_refused (test_mvp.HttpCase.test_missing_custom_header_refused) ... ok
 test_security_headers_and_model_meta (test_mvp.HttpCase.test_security_headers_and_model_meta) ... ok
+test_asset_conflicts_use_the_same_queue (test_review.ReviewCase.test_asset_conflicts_use_the_same_queue) ... ok
+test_cell_correction_fixes_rejected_row_and_keeps_original (test_review.ReviewCase.test_cell_correction_fixes_rejected_row_and_keeps_original) ... ok
+test_commit_uses_saved_edits_not_browser_rows (test_review.ReviewCase.test_commit_uses_saved_edits_not_browser_rows) ... ok
+test_correcting_identifier_resolves_conflict (test_review.ReviewCase.test_correcting_identifier_resolves_conflict) ... ok
+test_invalid_edits_refused (test_review.ReviewCase.test_invalid_edits_refused) ... ok
+test_replacing_existing_record_archives_previous_version (test_review.ReviewCase.test_replacing_existing_record_archives_previous_version) ... ok
+test_reviewer_keeps_existing_record (test_review.ReviewCase.test_reviewer_keeps_existing_record) ... ok
+test_reviewer_keeps_one_conflicting_record (test_review.ReviewCase.test_reviewer_keeps_one_conflicting_record) ... ok
+test_unresolved_conflict_goes_to_review_queue (test_review.ReviewCase.test_unresolved_conflict_goes_to_review_queue) ... ok
 
 ----------------------------------------------------------------------
-Ran 52 tests in 3.150s
+Ran 80 tests in 3.408s
 
 OK

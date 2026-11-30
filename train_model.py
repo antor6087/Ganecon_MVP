@@ -42,6 +42,40 @@ LABELS={
 'failure_count':('failure count|number of failures|failure total|breakdown count|failures recorded|historic failures|total breakdowns|failure events','historical failure count|recorded breakdown count','total failure events|historical breakdown total|number of breakdown events|asset failure count|cumulative failure count|recorded failure total'),
 }}
 
+# Coverage extension (work orders, v1.1). Synthetic CMMS-export vocabulary (Maximo, SAP PM and
+# generic spreadsheet styles), authored without real client data. Each tuple: extra training
+# aliases; extra development aliases. The original held-out test headers above are unchanged.
+EXTRA_WORK_ORDERS={
+'work_order_id':('aufnr|order number|wo number|wo id|work order no|job number|job id|service request number|job card number|maintenance order number','job card ref|order no'),
+'equipment_id':('equnr|asset id|asset tag|equipment no|equipment code|machine number|asset code|unit id|tag number|plant item number','unit number|equipment identifier'),
+'maintenance_type':('order type|wo type|job type|work order type|activity type|maintenance activity type|task type|work category','job category|order category'),
+'description':('short text|long description|job description|task description|problem description|work requested|job details|wo description','request description|problem summary'),
+'status':('wo status|order status|system status|user status|current status|job state|status code','job status code|work order state'),
+'priority':('prio|wo priority|order priority|priority rank|urgency code|priority class','job urgency|priority category'),
+'start_date':('reported on|date reported|created date|created on|request date|notification date|malfunction start|breakdown start|date raised|opened at','request created at|notification created'),
+'completion_date':('end time|finish time|finish date|closed date|date completed|completed on|actual end|end date|malfunction end|resolved at|close time|date closed','job end time|work end date'),
+'failure_mode':('damage code|problem type|failure type|symptom|symptom code|malfunction type|object part code','damage type|failure symptom'),
+'root_cause':('root cause description|cause details|cause narrative|cause|reason code|cause of failure|failure reason|rca|root cause analysis|cause text','failure reason code|cause description'),
+'corrective_action':('action description|remedy description|corrective action text|remedy|repair done|resolution|fix applied|activity performed|work done|action code|remedy text','resolution notes|fix description'),
+'downtime_hours':('down time|downtime hrs|breakdown duration|outage time|machine down time|hours down|stoppage duration|lost production hours','stoppage time|downtime duration'),
+'cost_labor':('labour|labor|labor costs|internal labour cost|man hour cost|personnel cost|actual labor cost|labour hours cost','labour total|workforce cost'),
+'cost_materials':('parts cost total|material total|materials|parts|material costs|spare parts|inventory cost|actual material cost|stock items cost|consumables cost','parts total|material charges'),
+'cost_total':('actual cost|total actual cost|wo cost|overall cost|grand total|total spend|order total cost|sum of costs','actual total|order cost'),
+'technician':('completed by|carried out by|assigned to|performed by|worker|tech|engineer|crew|responsible person|labor code','assigned engineer|done by'),
+'functional_location':('tplnr|func loc|floc|area|location code|building|plant section|location description','site location|plant area'),
+'pm_task_id':('plan number|maintenance plan id|pm id|pm plan|maintenance plan|pm code|schedule id|task list|job plan|maintenance item','maintenance plan number|pm plan id'),
+}
+# A second, export-style held-out set written as headers appear in real exports (CamelCase,
+# underscores, abbreviations). Used only for evaluation, never for fitting or thresholds.
+EXPORT_TEST_WORK_ORDERS={
+'work_order_id':'WorkOrderNum|WO_Num|JobRefNo','equipment_id':'AssetNo|Equip_ID|MachineTagNo','maintenance_type':'WOType|Maint_Type|WorkTypeCode',
+'description':'ProblemDesc|Job_Description_Text|WorkDetails','status':'WOStatus|Status_Code_Current|JobStatusDesc','priority':'Priority_Cd|WO_Prio|UrgencyLevel',
+'start_date':'ReportDateTime|Reported_DateTime|CreatedOnDate','completion_date':'CompletionDateTime|Actual_Finish_Date|ClosedOnDate','failure_mode':'FailureCodeDesc|ProblemCd|SymptomType',
+'root_cause':'Cause_Cd|Root_Cause_Desc|FailureCauseText','corrective_action':'RemedyDesc|Action_Taken_Text|RepairActionCode','downtime_hours':'Downtime_Hours_Lost|Total_Downtime|DownTimeMinutes',
+'cost_labor':'LabourCostAmt|Labor_Cost_Actual|ActualLabourCost','cost_materials':'MaterialCostAmt|Parts_Cost_Actual|SparesCostTotal','cost_total':'Total_Cost_Amt|WO_Total_Cost|ActualTotalCost',
+'technician':'AssignedTech|Lead_Craft|Technician_Full_Name','functional_location':'FuncLocation|Location_Code_Path|Site_Area_Name','pm_task_id':'PM_Ref_No|PM_Schedule_No|MaintPlanID',
+}
+
 def corpus():
  rows=[]
  for dataset,fields in LABELS.items():
@@ -51,9 +85,16 @@ def corpus():
  # Genuine ambiguous/unrelated headers have an independent expected abstention.
  for dataset in LABELS:
   for header in ['number','date','value','notes']:rows.append({'dataset':dataset,'target':None,'header':header,'split':'test'})
+ for target,(train,development)in EXTRA_WORK_ORDERS.items():
+  for split,group in (('train',train),('development',development)):
+   for header in group.split('|'):rows.append({'dataset':'work-orders','target':target,'header':header,'split':split})
+ for target,group in EXPORT_TEST_WORK_ORDERS.items():
+  for header in group.split('|'):rows.append({'dataset':'work-orders','target':target,'header':header,'split':'export-test'})
  for dataset in LABELS:
-  sets={split:{canonical(r['header'])for r in rows if r['dataset']==dataset and r['split']==split}for split in ['train','development','test']}
-  assert not(sets['train']&sets['test']or sets['train']&sets['development']or sets['development']&sets['test']),(dataset,'header leakage')
+  sets={split:{canonical(r['header'])for r in rows if r['dataset']==dataset and r['split']==split}for split in ['train','development','test','export-test']}
+  pairs=[(a,b)for i,a in enumerate(sets)for b in list(sets)[i+1:]]
+  leaks={(a,b):sets[a]&sets[b]for a,b in pairs if sets[a]&sets[b]}
+  assert not leaks,(dataset,'header leakage',leaks)
  return rows
 
 def train():
@@ -63,7 +104,7 @@ def train():
   allowed={c['key']for c in contracts['datasets'][dataset]['columns']};assert allowed==set(LABELS[dataset])
   subset=[r for r in rows if r['dataset']==dataset and r['split']=='train'];dev=[r for r in rows if r['dataset']==dataset and r['split']=='development'];model=fit(subset)
   candidates=[]
-  for threshold in [.18,.24,.30,.36,.42,.48,.54]:
+  for threshold in [.12,.15,.18,.24,.30,.36,.42,.48,.54]:
    for margin in [.02,.04,.06,.08,.12]:
     predictions=[predict(model,r['header'],threshold,margin)['target']for r in dev]
     accepted=sum(p is not None for p in predictions);correct=sum(p==r['target']for p,r in zip(predictions,dev))
