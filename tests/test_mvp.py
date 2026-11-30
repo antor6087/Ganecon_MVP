@@ -50,7 +50,7 @@ class CoreCase(unittest.TestCase):
   for value in ['ID,id\n1,2','id,name\n1,2,3','id,\n1,2','id\n"unclosed']:
    with self.subTest(value=value),self.assertRaises(Problem):parse_csv(value)
  def test_csv_limits(self):
-  with self.assertRaises(Problem):parse_csv('id\n'+'a'*5001)
+  with self.assertRaises(Problem):parse_csv('id\n'+'a'*15001)
   with self.assertRaises(Problem):parse_csv(','.join('f'+str(i)for i in range(65))+'\n'+','.join('x'for _ in range(65)))
  def test_unreviewed_mapping_refused(self):
   p=self.store.preview('assets','a','tag\nA\n')

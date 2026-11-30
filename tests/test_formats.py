@@ -54,4 +54,11 @@ class FormatCase(unittest.TestCase):
   a=review(self.store,'work-orders',text,mapping=MAP,policy=base);b=review(self.store,'work-orders',text,mapping=MAP,policy=base|{'cost_format':'grouped'})
   self.assertNotEqual(a['provenance']['mapping_version'],b['provenance']['mapping_version'])
 
+class CellLimitCase(unittest.TestCase):
+ def test_cells_up_to_15000_characters_accepted(self):
+  from core import parse_csv,MAX_CELL
+  self.assertEqual(MAX_CELL,15000);self.assertEqual(len(parse_csv('id,notes\nA,'+'x'*15000)[1][0]['values'][1]),15000)
+  with self.assertRaises(Problem)as e:parse_csv('id,notes\nA,'+'x'*15001)
+  self.assertIn('15,000',e.exception.message)
+
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -12,7 +12,7 @@ CONTRACT=json.loads((ROOT/'contracts.json').read_text(encoding='utf-8'))
 SCHEMA_VERSION=CONTRACT['version']+'-'+fingerprint(CONTRACT)[:12]
 UNIT_VERSION='explicit-duration-1.0'
 CALC_VERSION='reviewed-time-summary-1.0'
-MAX_BYTES=2*1024*1024;MAX_ROWS=20000;MAX_COLUMNS=64
+MAX_BYTES=2*1024*1024;MAX_ROWS=20000;MAX_COLUMNS=64;MAX_CELL=15000
 DURATION_FIELDS={'downtime_hours','operating_hours','mtbf_hours'}
 COST_FIELDS={'cost_labor','cost_materials','cost_total'}
 UNITS={'h':1,'hr':1,'hrs':1,'hour':1,'hours':1,'min':1/60,'mins':1/60,'minute':1/60,'minutes':1/60,'s':1/3600,'sec':1/3600,'secs':1/3600,'second':1/3600,'seconds':1/3600}
@@ -199,7 +199,7 @@ def parse_csv(text):
   for i,values in enumerate(reader,2):
    if len(rows)>=MAX_ROWS:raise Problem('CSV exceeds the 20,000-record prototype limit.',413)
    if values and len(values)!=len(headers):raise Problem(f'CSV record {i} has {len(values)} values; expected {len(headers)}. Check quoting and separators.')
-   if any(len(v)>5000 for v in values):raise Problem(f'CSV record {i} contains a cell longer than 5,000 characters.')
+   if any(len(v)>MAX_CELL for v in values):raise Problem(f'CSV record {i} contains a cell longer than {MAX_CELL:,} characters.')
    rows.append({'record':i,'values':values,'blank':not values or all(not v.strip()for v in values)})
   if not any(not r['blank']for r in rows):raise Problem('CSV contains no data records.')
  except (csv.Error,StopIteration)as e:raise Problem('CSV could not be parsed: '+str(e))
@@ -209,7 +209,7 @@ def normalise(field,value,kind,unit,policy=None):
  if not value.strip():return None,None,None
  policy=policy or{};key=field['key'];typ=field['type'];warning=None;transform=None;s=value.strip()
  date_fmt=policy.get('date_format')or'iso';offset=policy.get('utc_offset')or''
- if len(s)>(field.get('max_length')or 5000):raise ValueError('Value exceeds the canonical field length limit.')
+ if len(s)>(field.get('max_length')or MAX_CELL):raise ValueError('Value exceeds the canonical field length limit.')
  if key in DURATION_FIELDS:
   out,transform=duration_hours(value,unit);return out,transform,None
  if key in COST_FIELDS:
@@ -305,7 +305,7 @@ def check_review_edits(headers,rows,corrections,resolutions):
   if not isinstance(c,dict)or type(c.get('record'))is not int or not isinstance(c.get('source'),str)or not isinstance(c.get('value'),str):raise Problem('Each correction needs a record number, source column and text value.')
   if c['record']not in records:raise Problem(f"Correction refers to record {c['record']}, which is not a data record in this file.")
   if c['source']not in headers:raise Problem(f"Correction refers to unknown column {c['source']}.")
-  if len(c['value'])>5000:raise Problem('A corrected value is longer than 5,000 characters.')
+  if len(c['value'])>MAX_CELL:raise Problem(f'A corrected value is longer than {MAX_CELL:,} characters.')
   if (c['record'],c['source'])in seen:raise Problem(f"Record {c['record']} column {c['source']} is corrected twice.")
   seen.add((c['record'],c['source']));clean.append({'record':c['record'],'source':c['source'],'value':c['value']})
  keys=set();decided=[]
