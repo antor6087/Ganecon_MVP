@@ -50,6 +50,73 @@ def timestamp(value):
  except ValueError:raise ValueError('Invalid calendar date/time.')
  return dt.astimezone(timezone.utc).isoformat().replace('+00:00','Z')
 
+# Reviewed source formats. Nothing here is guessed from the data: the reviewer
+# declares the format once per import and every conversion is recorded.
+FORMAT_VERSION='reviewed-format-1.0'
+DATE_FORMATS={'iso','DMY','MDY','YMD'}
+COST_FORMATS={'plain','grouped'}
+CURRENCY_SYMBOLS={'AUD':('$','A$','AU$'),'USD':('$','US$'),'EUR':('€',),'GBP':('£',)}
+MONTHS={name:i for i,names in enumerate([('jan','january'),('feb','february'),('mar','march'),('apr','april'),('may',),('jun','june'),('jul','july'),('aug','august'),('sep','sept','september'),('oct','october'),('nov','november'),('dec','december')],1)for name in names}
+OFFSET_RE=r'Z|[+-](?:0\d|1[0-4]):[0-5]\d'
+TIME_RE=r'(?:(?:[ T]|,\s*)(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d{1,6}))?)?(?:\s*([AaPp][Mm]))?)?\s*('+OFFSET_RE+r')?'
+
+def cost_amount(value,fmt='plain',currency=''):
+ """Plain numbers by default; '$1,200.50'-style values only after the reviewer declares the grouped format."""
+ s=str(value).strip()
+ if fmt=='plain':return finite_number(s),None
+ if fmt!='grouped':raise ValueError('Unsupported cost format decision.')
+ m=re.fullmatch(r'(?:([A-Z]{3})\s*)?([A-Z]{0,2}\$|€|£)?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)\s*([A-Z]{3})?',s)
+ if not m:raise ValueError('Use a non-negative amount such as 1200, 1,200.50 or $1,200. Negative, bracketed, European-decimal or text amounts are refused.')
+ prefix,symbol,amount,suffix=m.groups()
+ if prefix and suffix:raise ValueError('Give the currency code once.')
+ code=prefix or suffix
+ if code and code!=currency:raise ValueError(f'Cell currency {code} conflicts with the reviewed currency {currency}.')
+ if symbol and symbol not in CURRENCY_SYMBOLS.get(currency,()):raise ValueError(f'Currency symbol {symbol} does not match the reviewed currency {currency}.')
+ out=finite_number(amount.replace(',',''))
+ if s==amount:return out,None
+ return out,{'rule':FORMAT_VERSION+':cost-grouped','original':value,'converted':out,'currency':currency}
+
+def reviewed_datetime(value,fmt,offset,with_time):
+ """Parse a date written in the reviewer-declared order. Two-digit years and unspecified local times are refused."""
+ s=str(value).strip()
+ m=re.fullmatch(r'(\d{4})-(\d{1,2})-(\d{1,2})'+TIME_RE,s)
+ if m:y,mo,d=m[1],m[2],m[3]
+ else:
+  m=re.fullmatch(r'(\d{1,4})([/.-])(\d{1,2})\2(\d{1,4})'+TIME_RE,s)
+  if m:
+   a,b,c=m[1],m[3],m[4]
+   if fmt=='DMY':d,mo,y=a,b,c
+   elif fmt=='MDY':mo,d,y=a,b,c
+   else:y,mo,d=a,b,c
+   if fmt=='iso':raise ValueError('Ambiguous local date. Declare the source date format (day/month or month/day) in review settings.')
+   if len(y)!=4 or len(d)>2:raise ValueError(f'Value does not match the reviewed {fmt} date order or uses a two-digit year.')
+  else:
+   if fmt=='iso':raise ValueError('Use an unambiguous ISO date, or declare the source date format in review settings.')
+   m=re.fullmatch(r'(\d{1,2})[ -]([A-Za-z]{3,9})\.?[ -](\d{4})'+TIME_RE,s)
+   if m:d,month,y=m[1],m[2],m[3]
+   else:
+    m=re.fullmatch(r'([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})'+TIME_RE,s)
+    if not m:raise ValueError(f'Value is not a date in the reviewed {fmt} format.')
+    month,d,y=m[1],m[2],m[3]
+   if month.lower()not in MONTHS:raise ValueError('Unknown month name: '+month)
+   mo=MONTHS[month.lower()]
+ hh,mm,ss,frac,ampm,tz=m.groups()[-6:]
+ if not with_time:
+  if hh is not None or tz:raise ValueError('This is a date-only field; remove the time of day.')
+  try:return date(int(y),int(mo),int(d)).isoformat()
+  except ValueError:raise ValueError('Invalid calendar date.')
+ if hh is None:raise ValueError('A time of day is required; date-only values are refused for timestamps.')
+ hour=int(hh)
+ if ampm:
+  if not 1<=hour<=12:raise ValueError('12-hour times must use hours 1–12.')
+  hour=hour%12+(12 if ampm.lower()=='pm'else 0)
+ tz=tz or offset
+ if not tz:raise ValueError('Local time has no timezone. Declare the source UTC offset in review settings.')
+ zone=timezone.utc if tz=='Z'else timezone((1 if tz[0]=='+'else-1)*timedelta(hours=int(tz[1:3]),minutes=int(tz[4:6])))
+ try:dt=datetime(int(y),int(mo),int(d),hour,int(mm),int(ss or 0),int((frac or'0').ljust(6,'0')),tzinfo=zone)
+ except ValueError:raise ValueError('Invalid calendar date/time.')
+ return dt.astimezone(timezone.utc).isoformat().replace('+00:00','Z')
+
 def parse_csv(text):
  if not isinstance(text,str)or not text.strip():raise Problem('Choose a non-empty UTF-8 CSV file.')
  if len(text.encode('utf-8'))>MAX_BYTES:raise Problem('CSV exceeds the 2 MB prototype limit.',413)
@@ -70,19 +137,27 @@ def parse_csv(text):
  except (csv.Error,StopIteration)as e:raise Problem('CSV could not be parsed: '+str(e))
  return headers,rows
 
-def normalise(field,value,kind,unit):
+def normalise(field,value,kind,unit,policy=None):
  if not value.strip():return None,None,None
- key=field['key'];typ=field['type'];warning=None;transform=None;s=value.strip()
+ policy=policy or{};key=field['key'];typ=field['type'];warning=None;transform=None;s=value.strip()
+ date_fmt=policy.get('date_format')or'iso';offset=policy.get('utc_offset')or''
  if len(s)>(field.get('max_length')or 5000):raise ValueError('Value exceeds the canonical field length limit.')
  if key in DURATION_FIELDS:
   out,transform=duration_hours(value,unit);return out,transform,None
+ if key in COST_FIELDS:
+  return (*cost_amount(s,policy.get('cost_format')or'plain',policy.get('currency')or''),None)
  if typ in {'number','integer'}:
   out=finite_number(s)
   if typ=='integer'and not out.is_integer():raise ValueError('An integer is required.')
   return int(out)if typ=='integer'else out,None,None
  if typ=='timestamp':
-  out=timestamp(s);return out,{'rule':'strict-iso-to-utc-1.0','original':value,'converted':out},None
+  if date_fmt=='iso'and not offset:
+   out=timestamp(s);return out,{'rule':'strict-iso-to-utc-1.0','original':value,'converted':out},None
+  if date_fmt=='iso'and not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:'+OFFSET_RE+')?',s):raise ValueError('Use ISO 8601, e.g. 2026-01-01T08:00:00, or declare the source date format in review settings.')
+  out=reviewed_datetime(s,date_fmt,offset,True);return out,{'rule':FORMAT_VERSION+':timestamp','date_format':date_fmt,'utc_offset':offset or None,'original':value,'converted':out},None
  if typ=='date':
+  if date_fmt!='iso':
+   out=reviewed_datetime(s,date_fmt,offset,False);return out,{'rule':FORMAT_VERSION+':date','date_format':date_fmt,'original':value,'converted':out},None
   if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',s):raise ValueError('Use an unambiguous ISO date: YYYY-MM-DD.')
   try:out=date.fromisoformat(s).isoformat()
   except ValueError:raise ValueError('Invalid calendar date.')
@@ -128,6 +203,9 @@ def validate_mapping(kind,headers,decisions,policy):
   if c['required']and c['key']not in targets:errors.append('Required field is not mapped: '+c['key'])
  if kind=='work-orders'and 'start_date'in targets and policy.get('time_origin')not in ('reported','actual_start'):errors.append('Confirm what start_date represents: reported time or actual work start.')
  if COST_FIELDS&targets and policy.get('currency')not in ('AUD','USD','EUR','GBP'):errors.append('Declare one currency for all cost fields: AUD, USD, EUR or GBP.')
+ if policy.get('date_format','iso')not in DATE_FORMATS:errors.append('Choose a supported source date format: ISO, day/month/year, month/day/year or year/month/day.')
+ if policy.get('utc_offset')and not re.fullmatch(OFFSET_RE,str(policy['utc_offset'])):errors.append('Declare the UTC offset as Z or ±HH:MM, e.g. +10:00.')
+ if policy.get('cost_format','plain')not in COST_FORMATS:errors.append('Choose a supported cost format: plain numbers or grouped/currency-symbol amounts.')
  if errors:raise Problem('Mapping review is incomplete.',details=errors)
  return sorted(normal,key=lambda x:headers.index(x['source']))
 
@@ -156,7 +234,7 @@ def evaluate(kind,headers,rows,decisions,policy,existing):
    if not d['target']:continue
    target=d['target'];value=raw['values'][index[d['source']]]
    try:
-    out,transform,warning=normalise(fields[target],value,kind,d['unit']);data[target]=out
+    out,transform,warning=normalise(fields[target],value,kind,d['unit'],policy);data[target]=out
     if transform:transforms.append({'source':d['source'],'target':target,**transform})
     if warning:row_warnings.append((target,warning))
    except ValueError as e:row_errors.append((target,str(e)))
@@ -243,7 +321,8 @@ class Store:
  def validate(self,request):
   policy=request.get('policy')or{}
   if not isinstance(policy,dict):raise Problem('Invalid review policy.')
-  policy={'currency':policy.get('currency',''),'time_origin':policy.get('time_origin','')}
+  policy={'currency':policy.get('currency',''),'time_origin':policy.get('time_origin',''),'date_format':policy.get('date_format')or'iso','utc_offset':policy.get('utc_offset')or'','cost_format':policy.get('cost_format')or'plain'}
+  if not all(isinstance(v,str)for v in policy.values()):raise Problem('Invalid review policy.')
   if not isinstance(request.get('reviewer'),str):raise Problem('Reviewer must be a name or team identifier.')
   if not isinstance(request.get('preview_id'),str):raise Problem('Upload preview ID is required.')
   reviewer=request['reviewer'].strip()
