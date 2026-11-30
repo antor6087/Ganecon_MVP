@@ -237,7 +237,7 @@ def normalise(field,value,kind,unit,policy=None):
   return out,{'rule':'explicit-work-type-1.0','original':value,'converted':out},warning
  if typ=='status':
   if kind=='work-orders':
-   done={'COMP','CLOSE','FINCOMP','COMPLETED','CLOSED'};opened={'INPRG','WAPPR','WMATL','PENDING','OPEN','IN PROGRESS'}
+   done={'COMP','CLOSE','FINCOMP','COMPLETED','CLOSED'};opened={'INPRG','WAPPR','WMATL','PENDING','OPEN','IN PROGRESS','APPR','WSCH','WPLAN','HOLD','SCHEDULED'}
    out='COMPLETED'if s.upper()in done else'OPEN'if s.upper()in opened else'UNKNOWN'
    if out=='UNKNOWN':warning='Unrecognised completion status; excluded from completed-work analysis.'
   else:out=s.upper()
@@ -335,6 +335,7 @@ def evaluate(kind,headers,rows,decisions,policy,existing,corrections=None,resolu
     if warning:row_warnings.append((target,warning))
    except ValueError as e:row_errors.append((target,str(e)))
   if not data.get(key):row_errors.append((key,'A natural-key identifier is required.'))
+  elif re.fullmatch(r'(grand\s+|sub\s*)?totals?',str(data[key]).strip(),re.I):row_errors.append((key,'Looks like a report total/footer row, not a record. Remove it or correct the identifier.'))
   for target,c in fields.items():
    if c['required']and not data.get(target)and target!=key:row_errors.append((target,'Required value is missing.'))
   if kind=='work-orders':
