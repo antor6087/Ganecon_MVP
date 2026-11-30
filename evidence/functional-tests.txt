@@ -1,8 +1,18 @@
+test_criticality_non_means_not_assessed (test_client_files.ClientFileCase.test_criticality_non_means_not_assessed) ... ok
+test_date_only_needs_offset_and_known_choice (test_client_files.ClientFileCase.test_date_only_needs_offset_and_known_choice) ... ok
+test_date_only_values_read_as_midnight_when_declared (test_client_files.ClientFileCase.test_date_only_values_read_as_midnight_when_declared) ... ok
+test_identifiers_containing_total_still_allowed (test_client_files.ClientFileCase.test_identifiers_containing_total_still_allowed) ... ok
+test_iso_date_only_with_declaration (test_client_files.ClientFileCase.test_iso_date_only_with_declaration) ... ok
+test_mac_export_characters_repaired_only_when_declared (test_client_files.ClientFileCase.test_mac_export_characters_repaired_only_when_declared) ... ok
+test_maximo_open_statuses_recognised (test_client_files.ClientFileCase.test_maximo_open_statuses_recognised) ... ok
+test_report_total_rows_refused (test_client_files.ClientFileCase.test_report_total_rows_refused) ... ok
+test_unknown_text_repair_refused (test_client_files.ClientFileCase.test_unknown_text_repair_refused) ... ok
 test_1904_date_system (test_excel.ExcelCase.test_1904_date_system) ... ok
 test_bad_workbooks_refused (test_excel.ExcelCase.test_bad_workbooks_refused) ... ok
 test_csv_path_unchanged (test_excel.ExcelCase.test_csv_path_unchanged) ... ok
 test_excel_import_still_needs_reviewed_timezone (test_excel.ExcelCase.test_excel_import_still_needs_reviewed_timezone) ... ok
 test_first_sheet_converted_with_dates_numbers_and_gaps (test_excel.ExcelCase.test_first_sheet_converted_with_dates_numbers_and_gaps) ... ok
+test_cells_up_to_15000_characters_accepted (test_formats.CellLimitCase.test_cells_up_to_15000_characters_accepted) ... ok
 test_dates_follow_declared_order (test_formats.FormatCase.test_dates_follow_declared_order) ... ok
 test_dates_still_refuse_guesses (test_formats.FormatCase.test_dates_still_refuse_guesses) ... ok
 test_declared_formats_import_with_recorded_conversions (test_formats.FormatCase.test_declared_formats_import_with_recorded_conversions) ... ok
@@ -12,6 +22,11 @@ test_grouped_costs_need_declared_format (test_formats.FormatCase.test_grouped_co
 test_grouped_costs_still_refuse_ambiguity (test_formats.FormatCase.test_grouped_costs_still_refuse_ambiguity) ... ok
 test_invalid_format_decisions_refused (test_formats.FormatCase.test_invalid_format_decisions_refused) ... ok
 test_offset_allows_iso_local_times (test_formats.FormatCase.test_offset_allows_iso_local_times) ... ok
+test_contract_marks_prototype_origin_and_composite_key (test_job_plans.JobPlanCase.test_contract_marks_prototype_origin_and_composite_key) ... ok
+test_missing_or_bad_sequence_rejected (test_job_plans.JobPlanCase.test_missing_or_bad_sequence_rejected) ... ok
+test_model_suggests_job_plan_fields (test_job_plans.JobPlanCase.test_model_suggests_job_plan_fields) ... ok
+test_reimport_is_duplicate_and_changed_task_goes_to_review (test_job_plans.JobPlanCase.test_reimport_is_duplicate_and_changed_task_goes_to_review) ... ok
+test_tasks_import_with_composite_key (test_job_plans.JobPlanCase.test_tasks_import_with_composite_key) ... ok
 test_assets_first_then_work_orders_all_linked (test_links.LinkCase.test_assets_first_then_work_orders_all_linked) ... ok
 test_empty_workspace_report (test_links.LinkCase.test_empty_workspace_report) ... ok
 test_later_asset_import_resolves_orphan (test_links.LinkCase.test_later_asset_import_resolves_orphan) ... ok
@@ -74,6 +89,13 @@ test_http_preview_validate_commit_full_path (test_mvp.HttpCase.test_http_preview
 test_invalid_json_shape_refused (test_mvp.HttpCase.test_invalid_json_shape_refused) ... ok
 test_missing_custom_header_refused (test_mvp.HttpCase.test_missing_custom_header_refused) ... ok
 test_security_headers_and_model_meta (test_mvp.HttpCase.test_security_headers_and_model_meta) ... ok
+test_bad_frequency_rejected (test_pm_schedules.PmCase.test_bad_frequency_rejected) ... ok
+test_cost_mismatch_warns (test_pm_schedules.PmCase.test_cost_mismatch_warns) ... ok
+test_frequency_comes_from_interval_and_unit_not_supplied_per_year (test_pm_schedules.PmCase.test_frequency_comes_from_interval_and_unit_not_supplied_per_year) ... ok
+test_links_to_assets_and_job_plans (test_pm_schedules.PmCase.test_links_to_assets_and_job_plans) ... ok
+test_model_suggests_export_columns (test_pm_schedules.PmCase.test_model_suggests_export_columns) ... ok
+test_per_year_column_cannot_be_mapped (test_pm_schedules.PmCase.test_per_year_column_cannot_be_mapped) ... ok
+test_same_pm_with_two_job_plans_is_two_records (test_pm_schedules.PmCase.test_same_pm_with_two_job_plans_is_two_records) ... ok
 test_asset_conflicts_use_the_same_queue (test_review.ReviewCase.test_asset_conflicts_use_the_same_queue) ... ok
 test_cell_correction_fixes_rejected_row_and_keeps_original (test_review.ReviewCase.test_cell_correction_fixes_rejected_row_and_keeps_original) ... ok
 test_commit_uses_saved_edits_not_browser_rows (test_review.ReviewCase.test_commit_uses_saved_edits_not_browser_rows) ... ok
@@ -85,6 +107,6 @@ test_reviewer_keeps_one_conflicting_record (test_review.ReviewCase.test_reviewer
 test_unresolved_conflict_goes_to_review_queue (test_review.ReviewCase.test_unresolved_conflict_goes_to_review_queue) ... ok
 
 ----------------------------------------------------------------------
-Ran 85 tests in 2.452s
+Ran 107 tests in 3.409s
 
 OK

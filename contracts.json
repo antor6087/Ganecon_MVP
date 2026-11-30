@@ -381,6 +381,171 @@
           "description": "Title of the job plan the task belongs to."
         }
       ]
+    },
+    "pm-schedules": {
+      "label": "PM schedules",
+      "key": "pm_task_id",
+      "key_fields": [
+        "pm_task_id",
+        "job_plan_id"
+      ],
+      "origin": "prototype",
+      "columns": [
+        {
+          "key": "pm_task_id",
+          "label": "PM Number",
+          "type": "text",
+          "required": true,
+          "persisted": true,
+          "max_length": 100,
+          "description": "Preventive maintenance schedule identifier (Maximo PMNUM). Part of the dedupe key with job_plan_id, because one PM can use several job plans."
+        },
+        {
+          "key": "job_plan_id",
+          "label": "Job Plan Number",
+          "type": "text",
+          "required": true,
+          "persisted": true,
+          "max_length": 100,
+          "description": "Job plan the PM generates work from. Links to the job plans dataset."
+        },
+        {
+          "key": "pm_task_description",
+          "label": "PM Description",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 500,
+          "description": "Title of the PM schedule."
+        },
+        {
+          "key": "job_plan_description",
+          "label": "Job Plan Description",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 500,
+          "description": "Title of the linked job plan."
+        },
+        {
+          "key": "equipment_id",
+          "label": "Asset Number",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 100,
+          "description": "Equipment the PM is for. Links to the asset register."
+        },
+        {
+          "key": "frequency",
+          "label": "Frequency",
+          "type": "number",
+          "required": true,
+          "persisted": true,
+          "max_length": 50,
+          "description": "How many frequency units between executions, e.g. 26 with WEEKS means every 26 weeks."
+        },
+        {
+          "key": "frequency_unit",
+          "label": "Frequency Unit",
+          "type": "frequency_unit",
+          "required": true,
+          "persisted": true,
+          "max_length": 20,
+          "description": "DAYS, WEEKS, MONTHS or YEARS."
+        },
+        {
+          "key": "executions_per_year",
+          "label": "Executions per Year",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Calculated from frequency and frequency_unit. Not mapped from the source, because a supplied per-year column can disagree.",
+          "derived": true
+        },
+        {
+          "key": "estimated_hours",
+          "label": "Estimated Hours",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Planned labour hours per execution. Bare numbers need a reviewed unit."
+        },
+        {
+          "key": "assigned_craft",
+          "label": "Assigned Craft",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 100,
+          "description": "Trade or contractor group assigned."
+        },
+        {
+          "key": "cost_per_execution",
+          "label": "Cost per Execution",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Planned cost of one execution. Derived from labour + parts + service when not supplied."
+        },
+        {
+          "key": "labor_cost",
+          "label": "Labour Cost",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Planned labour cost per execution."
+        },
+        {
+          "key": "parts_cost",
+          "label": "Parts Cost",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Planned parts cost per execution."
+        },
+        {
+          "key": "service_cost",
+          "label": "Service Cost",
+          "type": "number",
+          "required": false,
+          "persisted": true,
+          "max_length": null,
+          "description": "Planned contractor/service cost per execution."
+        },
+        {
+          "key": "status",
+          "label": "PM Status",
+          "type": "status",
+          "required": false,
+          "persisted": true,
+          "max_length": 50,
+          "description": "PM schedule status, e.g. ACTIVE."
+        },
+        {
+          "key": "functional_location",
+          "label": "Functional Location",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 200,
+          "description": "Location identifier."
+        },
+        {
+          "key": "functional_location_description",
+          "label": "Functional Location Description",
+          "type": "text",
+          "required": false,
+          "persisted": true,
+          "max_length": 500,
+          "description": "Location name."
+        }
+      ]
     }
   },
   "prototype_extensions": "Datasets marked \"origin\": \"prototype\" are not in the client template snapshot. Their fields were defined for this MVP from the column names of client export files reviewed with the project owner; confirm them against the client platform before production use."

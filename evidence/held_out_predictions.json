@@ -792,6 +792,1212 @@
     "correct_decision": true
   },
   {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "job plan code",
+    "split": "test",
+    "predicted": "job_plan_id",
+    "score": 0.7222,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "maintenance job plan id",
+    "split": "test",
+    "predicted": "job_plan_id",
+    "score": 0.6546,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "jp ref",
+    "split": "test",
+    "predicted": "job_plan_id",
+    "score": 0.2824,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "plan identifier",
+    "split": "test",
+    "predicted": "job_plan_id",
+    "score": 0.4026,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "job plan num",
+    "split": "test",
+    "predicted": "job_plan_id",
+    "score": 0.7347,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_id",
+    "header": "jp code",
+    "split": "test",
+    "predicted": "job_plan_id",
+    "score": 0.2824,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "sequence number",
+    "split": "test",
+    "predicted": "task_sequence",
+    "score": 0.3945,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "task order",
+    "split": "test",
+    "predicted": "task_sequence",
+    "score": 0.6905,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "operation number",
+    "split": "test",
+    "predicted": "job_plan_id",
+    "score": 0.3736,
+    "correct_decision": false
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "task step",
+    "split": "test",
+    "predicted": "task_sequence",
+    "score": 0.6668,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "seq no",
+    "split": "test",
+    "predicted": "task_sequence",
+    "score": 0.2398,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_sequence",
+    "header": "job step",
+    "split": "test",
+    "predicted": null,
+    "score": 0.266,
+    "correct_decision": false
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "task instructions",
+    "split": "test",
+    "predicted": "task_description",
+    "score": 0.4814,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "operation description",
+    "split": "test",
+    "predicted": "task_description",
+    "score": 0.6837,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "work step description",
+    "split": "test",
+    "predicted": "task_description",
+    "score": 0.5729,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "task narrative",
+    "split": "test",
+    "predicted": "task_sequence",
+    "score": 0.5896,
+    "correct_decision": false
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "instruction text",
+    "split": "test",
+    "predicted": "task_description",
+    "score": 0.4483,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "task_description",
+    "header": "step text",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2325,
+    "correct_decision": false
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "plan name",
+    "split": "test",
+    "predicted": "job_plan_description",
+    "score": 0.4072,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "job plan heading",
+    "split": "test",
+    "predicted": "job_plan_id",
+    "score": 0.7222,
+    "correct_decision": false
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "jp name",
+    "split": "test",
+    "predicted": "job_plan_description",
+    "score": 0.2144,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "title of job plan",
+    "split": "test",
+    "predicted": "job_plan_description",
+    "score": 0.5656,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "plan summary text",
+    "split": "test",
+    "predicted": "job_plan_description",
+    "score": 0.2492,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": "job_plan_description",
+    "header": "job plan label",
+    "split": "test",
+    "predicted": "job_plan_id",
+    "score": 0.7222,
+    "correct_decision": false
+  },
+  {
+    "dataset": "job-plans",
+    "target": null,
+    "header": "number",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3226,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": null,
+    "header": "date",
+    "split": "test",
+    "predicted": null,
+    "score": 0,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": null,
+    "header": "value",
+    "split": "test",
+    "predicted": null,
+    "score": 0,
+    "correct_decision": true
+  },
+  {
+    "dataset": "job-plans",
+    "target": null,
+    "header": "notes",
+    "split": "test",
+    "predicted": null,
+    "score": 0,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_id",
+    "header": "pm identifier",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5009,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_id",
+    "header": "pm num",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4205,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_id",
+    "header": "maintenance schedule id",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3522,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_id",
+    "header": "pm task number",
+    "split": "test",
+    "predicted": "pm_task_id",
+    "score": 0.5435,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_id",
+    "header": "preventive schedule reference",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3177,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_id",
+    "header": "pm ref",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4507,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_id",
+    "header": "jp number",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4448,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_id",
+    "header": "job plan code",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5442,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_id",
+    "header": "associated job plan",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5169,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_id",
+    "header": "jp ref",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2363,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_id",
+    "header": "job plan num",
+    "split": "test",
+    "predicted": "job_plan_id",
+    "score": 0.766,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_id",
+    "header": "plan id",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4829,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_description",
+    "header": "pm task title",
+    "split": "test",
+    "predicted": "pm_task_description",
+    "score": 0.541,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_description",
+    "header": "schedule name",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3387,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_description",
+    "header": "pm text",
+    "split": "test",
+    "predicted": null,
+    "score": 0.488,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_description",
+    "header": "description of pm",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4548,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_description",
+    "header": "preventive schedule title",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4108,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "pm_task_description",
+    "header": "pm label",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4497,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_description",
+    "header": "jp name",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2344,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_description",
+    "header": "plan name",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4574,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_description",
+    "header": "title of job plan",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4739,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_description",
+    "header": "job plan heading",
+    "split": "test",
+    "predicted": null,
+    "score": 0.7232,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_description",
+    "header": "plan summary",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5013,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "job_plan_description",
+    "header": "job plan label",
+    "split": "test",
+    "predicted": null,
+    "score": 0.6827,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "equipment_id",
+    "header": "asset reference",
+    "split": "test",
+    "predicted": null,
+    "score": 0.309,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "equipment_id",
+    "header": "machine identifier",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2016,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "equipment_id",
+    "header": "equipment code",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4399,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "equipment_id",
+    "header": "asset no",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5106,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "equipment_id",
+    "header": "unit id",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3604,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "equipment_id",
+    "header": "equipment ref",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5102,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency",
+    "header": "interval value",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4056,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency",
+    "header": "freq value",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3799,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency",
+    "header": "schedule frequency",
+    "split": "test",
+    "predicted": "frequency",
+    "score": 0.581,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency",
+    "header": "repeat interval",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4242,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency",
+    "header": "pm interval",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4091,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency",
+    "header": "cycle length",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2287,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency_unit",
+    "header": "freq units",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4968,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency_unit",
+    "header": "interval period",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2991,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency_unit",
+    "header": "schedule unit",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4294,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency_unit",
+    "header": "unit of interval",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4482,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency_unit",
+    "header": "frequency uom",
+    "split": "test",
+    "predicted": "frequency",
+    "score": 0.6121,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "frequency_unit",
+    "header": "time unit",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5202,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "executions_per_year",
+    "header": "count per year",
+    "split": "test",
+    "predicted": "executions_per_year",
+    "score": 0.6189,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "executions_per_year",
+    "header": "yearly executions",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5093,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "executions_per_year",
+    "header": "executions annually",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4577,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "executions_per_year",
+    "header": "annual frequency count",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3745,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "executions_per_year",
+    "header": "times a year",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5228,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "executions_per_year",
+    "header": "occurrences annually",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3155,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "estimated_hours",
+    "header": "est duration",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3428,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "estimated_hours",
+    "header": "estimated work hours",
+    "split": "test",
+    "predicted": "estimated_hours",
+    "score": 0.6634,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "estimated_hours",
+    "header": "planned labor hours",
+    "split": "test",
+    "predicted": "estimated_hours",
+    "score": 0.6188,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "estimated_hours",
+    "header": "hours estimate",
+    "split": "test",
+    "predicted": "estimated_hours",
+    "score": 0.5918,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "estimated_hours",
+    "header": "est labour hours",
+    "split": "test",
+    "predicted": "estimated_hours",
+    "score": 0.6045,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "estimated_hours",
+    "header": "duration hours",
+    "split": "test",
+    "predicted": "estimated_hours",
+    "score": 0.6332,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "assigned_craft",
+    "header": "assigned work group",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4189,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "assigned_craft",
+    "header": "labour craft",
+    "split": "test",
+    "predicted": "labor_cost",
+    "score": 0.5424,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "assigned_craft",
+    "header": "craft type",
+    "split": "test",
+    "predicted": "assigned_craft",
+    "score": 0.5673,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "assigned_craft",
+    "header": "trade code",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3716,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "assigned_craft",
+    "header": "responsible craft",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5224,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "assigned_craft",
+    "header": "assigned crew",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4649,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "cost_per_execution",
+    "header": "cost per pm",
+    "split": "test",
+    "predicted": "cost_per_execution",
+    "score": 0.7079,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "cost_per_execution",
+    "header": "pm total cost",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4026,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "cost_per_execution",
+    "header": "cost per service",
+    "split": "test",
+    "predicted": null,
+    "score": 0.523,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "cost_per_execution",
+    "header": "unit execution cost",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4367,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "cost_per_execution",
+    "header": "planned cost per pm",
+    "split": "test",
+    "predicted": "cost_per_execution",
+    "score": 0.636,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "cost_per_execution",
+    "header": "occurrence cost",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3269,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "labor_cost",
+    "header": "labour costs",
+    "split": "test",
+    "predicted": "labor_cost",
+    "score": 0.6486,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "labor_cost",
+    "header": "planned labor cost",
+    "split": "test",
+    "predicted": null,
+    "score": 0.465,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "labor_cost",
+    "header": "labor amount",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5028,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "labor_cost",
+    "header": "labour expense",
+    "split": "test",
+    "predicted": "labor_cost",
+    "score": 0.5527,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "labor_cost",
+    "header": "technician labour cost",
+    "split": "test",
+    "predicted": "labor_cost",
+    "score": 0.5614,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "labor_cost",
+    "header": "craft labour cost",
+    "split": "test",
+    "predicted": "labor_cost",
+    "score": 0.6056,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "parts_cost",
+    "header": "parts costs",
+    "split": "test",
+    "predicted": "parts_cost",
+    "score": 0.5517,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "parts_cost",
+    "header": "planned material cost",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5092,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "parts_cost",
+    "header": "spares amount",
+    "split": "test",
+    "predicted": null,
+    "score": 0.1816,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "parts_cost",
+    "header": "materials expense",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5388,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "parts_cost",
+    "header": "parts amount",
+    "split": "test",
+    "predicted": null,
+    "score": 0.295,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "parts_cost",
+    "header": "material charges",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4326,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "service_cost",
+    "header": "service costs",
+    "split": "test",
+    "predicted": "service_cost",
+    "score": 0.5416,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "service_cost",
+    "header": "contractor charges",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3403,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "service_cost",
+    "header": "external services cost",
+    "split": "test",
+    "predicted": "service_cost",
+    "score": 0.6356,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "service_cost",
+    "header": "vendor charges",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2657,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "service_cost",
+    "header": "subcontractor cost",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4816,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "service_cost",
+    "header": "outside services cost",
+    "split": "test",
+    "predicted": "service_cost",
+    "score": 0.68,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "status",
+    "header": "status of pm",
+    "split": "test",
+    "predicted": null,
+    "score": 0.4973,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "status",
+    "header": "pm active flag",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2934,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "status",
+    "header": "schedule active status",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.6651,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "status",
+    "header": "pm status code",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.5473,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "status",
+    "header": "current pm status",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.5667,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "status",
+    "header": "schedule record status",
+    "split": "test",
+    "predicted": "status",
+    "score": 0.626,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location",
+    "header": "location number",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5341,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location",
+    "header": "functional loc",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3737,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location",
+    "header": "site code",
+    "split": "test",
+    "predicted": null,
+    "score": 0.1862,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location",
+    "header": "location identifier",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.6614,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location",
+    "header": "plant location",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.6815,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location",
+    "header": "location ref",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.6928,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location_description",
+    "header": "location desc",
+    "split": "test",
+    "predicted": null,
+    "score": 0.6573,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location_description",
+    "header": "site description",
+    "split": "test",
+    "predicted": "functional_location_description",
+    "score": 0.578,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location_description",
+    "header": "name of location",
+    "split": "test",
+    "predicted": null,
+    "score": 0.5264,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location_description",
+    "header": "functional location text",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.6258,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location_description",
+    "header": "floc name",
+    "split": "test",
+    "predicted": null,
+    "score": 0.3862,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": "functional_location_description",
+    "header": "location label",
+    "split": "test",
+    "predicted": "functional_location",
+    "score": 0.7078,
+    "correct_decision": false
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": null,
+    "header": "number",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2979,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": null,
+    "header": "date",
+    "split": "test",
+    "predicted": null,
+    "score": 0.2171,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": null,
+    "header": "value",
+    "split": "test",
+    "predicted": null,
+    "score": 0.1909,
+    "correct_decision": true
+  },
+  {
+    "dataset": "pm-schedules",
+    "target": null,
+    "header": "notes",
+    "split": "test",
+    "predicted": null,
+    "score": 0.0604,
+    "correct_decision": true
+  },
+  {
     "dataset": "work-orders",
     "target": "work_order_id",
     "header": "work ticket ref",

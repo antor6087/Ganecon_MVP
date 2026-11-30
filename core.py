@@ -13,8 +13,10 @@ SCHEMA_VERSION=CONTRACT['version']+'-'+fingerprint(CONTRACT)[:12]
 UNIT_VERSION='explicit-duration-1.0'
 CALC_VERSION='reviewed-time-summary-1.0'
 MAX_BYTES=2*1024*1024;MAX_ROWS=20000;MAX_COLUMNS=64;MAX_CELL=15000
-DURATION_FIELDS={'downtime_hours','operating_hours','mtbf_hours'}
-COST_FIELDS={'cost_labor','cost_materials','cost_total'}
+DURATION_FIELDS={'downtime_hours','operating_hours','mtbf_hours','estimated_hours'}
+COST_FIELDS={'cost_labor','cost_materials','cost_total','cost_per_execution','labor_cost','parts_cost','service_cost'}
+FREQUENCY_UNITS={'DAY':'DAYS','DAYS':'DAYS','D':'DAYS','WEEK':'WEEKS','WEEKS':'WEEKS','W':'WEEKS','WK':'WEEKS','WKS':'WEEKS','MONTH':'MONTHS','MONTHS':'MONTHS','M':'MONTHS','MTH':'MONTHS','MTHS':'MONTHS','YEAR':'YEARS','YEARS':'YEARS','Y':'YEARS','YR':'YEARS','YRS':'YEARS'}
+PER_YEAR={'DAYS':365.25,'WEEKS':365.25/7,'MONTHS':12,'YEARS':1}
 UNITS={'h':1,'hr':1,'hrs':1,'hour':1,'hours':1,'min':1/60,'mins':1/60,'minute':1/60,'minutes':1/60,'s':1/3600,'sec':1/3600,'secs':1/3600,'second':1/3600,'seconds':1/3600}
 
 class Problem(Exception):
@@ -256,6 +258,9 @@ def normalise(field,value,kind,unit,policy=None):
    if out=='UNKNOWN':warning='Unrecognised completion status; excluded from completed-work analysis.'
   else:out=s.upper()
   return out,{'rule':'status-vocabulary-1.0','original':value,'converted':out},warning
+ if typ=='frequency_unit':
+  if s.upper()not in FREQUENCY_UNITS:raise ValueError('Supported frequency units are days, weeks, months or years.')
+  out=FREQUENCY_UNITS[s.upper()];return out,({'rule':'frequency-unit-1.0','original':value,'converted':out}if out!=s else None),None
  if typ=='criticality':
   labels={'CRITICAL':5,'HIGH':4,'MEDIUM':3,'LOW':2,'VERY LOW':1,'A':5,'B':4,'C':3,'D':2,'E':1}
   if s.upper()in {'NON','NOT ASSESSED','UNASSESSED'}:return None,{'rule':'criticality-1-to-5-1.0','original':value,'converted':None,'meaning':'not assessed'},'Criticality not assessed; stored with no rating.'
@@ -279,6 +284,7 @@ def validate_mapping(kind,headers,decisions,policy):
   if d.get('approved')is not True:errors.append(f'Review and confirm: {source}')
   if target is not None and not isinstance(target,str):raise Problem('Mapping targets must be canonical field names or null.')
   if target is not None and target not in allowed:errors.append(f'{source}: target {target} is outside the canonical {kind} contract.')
+  elif target is not None and allowed[target].get('derived'):errors.append(f'{source}: {target} is calculated by the app and cannot be mapped from the source.')
   if target in targets:errors.append(f'Multiple source columns map to {target}. Choose one; ignored columns still need review.')
   if target is not None:targets.add(target)
   if not isinstance(unit,str)or unit not in {'embedded','h','min','s'}:errors.append(f'{source}: unsupported unit decision.')
@@ -302,6 +308,12 @@ def calculate(rows,kind,policy):
   values=[r[field]for r in rows if r.get(field)is not None]
   return sum(values)if values else None
  if kind=='assets':return {'version':CALC_VERSION,'asset_count':len(rows),'operating_hours_total':observed_sum('operating_hours'),'definition':'Sum of declared cumulative operating hours for imported assets; not fleet utilisation or MTBF.'}
+ if kind=='pm-schedules':
+  def annual(field):
+   values=[r[field]*r['executions_per_year']for r in rows if r.get(field)is not None and r.get('executions_per_year')is not None]
+   return (sum(values)if values else None),len(values)
+  hours,hour_rows=annual('estimated_hours');cost,cost_rows=annual('cost_per_execution');crafts=Counter(r.get('assigned_craft')or'(none)'for r in rows)
+  return {'version':CALC_VERSION,'schedules':len(rows),'executions_per_year':sum(r['executions_per_year']for r in rows if r.get('executions_per_year')),'planned_hours_per_year':hours,'hours_rows':hour_rows,'planned_cost_per_year':cost,'cost_rows':cost_rows,'currency':policy.get('currency')or None,'by_craft':[{'craft':k,'schedules':v}for k,v in crafts.most_common()],'definition':'Executions per year = units per year / frequency (e.g. every 26 weeks = 2.01 per year). Annual hours and cost multiply each schedule by its executions per year. Planned figures, not actual work.'}
  if kind=='job-plans':
   tasks=Counter(r['job_plan_id']for r in rows);sizes=sorted(tasks.values())
   return {'version':CALC_VERSION,'job_plans':len(tasks),'tasks':len(rows),'tasks_per_plan':{'min':sizes[0],'max':sizes[-1],'mean':sum(sizes)/len(sizes)}if sizes else None,'definition':'Counts of imported job-plan tasks in this file; no durations or costs are inferred.'}
@@ -342,7 +354,7 @@ def evaluate(kind,headers,rows,decisions,policy,existing,corrections=None,resolu
  fixes=defaultdict(dict)
  for c in corrections or[]:fixes[c['record']][c['source']]=c['value']
  decided={r['key']:r['keep']for r in resolutions or[]};used=set();queue=[]
- fields={f['key']:f for f in CONTRACT['datasets'][kind]['columns']};key=CONTRACT['datasets'][kind]['key'];index={h:i for i,h in enumerate(headers)};items=[];issues=[];asset_ids={k for (t,k)in existing if t=='assets'}
+ fields={f['key']:f for f in CONTRACT['datasets'][kind]['columns']};key=CONTRACT['datasets'][kind]['key'];index={h:i for i,h in enumerate(headers)};items=[];issues=[];asset_ids={k for (t,k)in existing if t=='assets'};job_plans={k.split('|')[0]for (t,k)in existing if t=='job-plans'}
  for raw in rows:
   if raw['blank']:items.append({'record':raw['record'],'status':'blank','data':None,'transforms':[],'raw':{}});continue
   data={f:None for f in fields};transforms=[];row_errors=[];raw_map=dict(zip(headers,raw['values']));row_warnings=[]
@@ -372,6 +384,17 @@ def evaluate(kind,headers,rows,decisions,policy,existing,corrections=None,resolu
    if data.get('status')is None:row_warnings.append(('status','Missing completion status; excluded from completed-work analysis.'))
    if data.get('cost_total')is None and data.get('cost_labor')is not None and data.get('cost_materials')is not None:
     data['cost_total']=data['cost_labor']+data['cost_materials'];transforms.append({'target':'cost_total','rule':'labor-plus-materials-1.0','converted':data['cost_total'],'basis':'Explicit components only; no ratio estimates.'})
+  if kind=='pm-schedules':
+   if data.get('frequency')is not None and data['frequency']<=0:row_errors.append(('frequency','Frequency must be greater than zero.'))
+   elif data.get('frequency')and data.get('frequency_unit'):
+    data['executions_per_year']=PER_YEAR[data['frequency_unit']]/data['frequency'];transforms.append({'target':'executions_per_year','rule':'frequency-per-year-1.0','converted':data['executions_per_year'],'basis':f"{PER_YEAR[data['frequency_unit']]:g} {data['frequency_unit'].lower()} per year / every {data['frequency']:g} {data['frequency_unit'].lower()}"})
+   parts=[data.get(f)for f in ('labor_cost','parts_cost','service_cost')]
+   if data.get('cost_per_execution')is None and any(v is not None for v in parts):
+    data['cost_per_execution']=sum(v or 0 for v in parts);transforms.append({'target':'cost_per_execution','rule':'pm-cost-components-1.0','converted':data['cost_per_execution'],'basis':'Sum of supplied labour, parts and service costs.'})
+   elif data.get('cost_per_execution')is not None and any(v is not None for v in parts)and abs(data['cost_per_execution']-sum(v or 0 for v in parts))>0.01:row_warnings.append(('cost_per_execution','Cost per execution differs from labour + parts + service.'))
+   eq=data.get('equipment_id')
+   if eq and asset_ids and eq not in asset_ids:row_warnings.append(('equipment_id','Equipment is not in the local asset register.'))
+   if data.get('job_plan_id')and job_plans and data['job_plan_id']not in job_plans:row_warnings.append(('job_plan_id','Job plan is not in the imported job plans.'))
   for target,msg in row_errors:issues.append({'record':raw['record'],'severity':'error','field':target,'message':msg})
   for target,msg in row_warnings:issues.append({'record':raw['record'],'severity':'warning','field':target,'message':msg})
   items.append({'record':raw['record'],'status':'rejected'if row_errors else'accepted','data':data,'row_hash':fingerprint(data),'transforms':transforms,'raw':raw_map,'key':nk})
@@ -438,7 +461,7 @@ class Store:
   source={'source_format':'csv'}
   if xlsx_base64 is not None:text,source=xlsx_to_csv(xlsx_base64)
   headers,rows=parse_csv(text);identifier=str(uuid.uuid4());suggestions=[]
-  allowed={f['key']for f in CONTRACT['datasets'][kind]['columns']}
+  allowed={f['key']for f in CONTRACT['datasets'][kind]['columns']if not f.get('derived')}
   for i,header in enumerate(headers):
    suggestion=self.mapper.suggest(kind,header)
    if suggestion['target']not in allowed:suggestion['target']=None
@@ -514,7 +537,13 @@ class Store:
    elif eq in assets:linked+=1
    else:unlinked.append({'work_order_id':r['natural_key'],'equipment_id':eq,'upload_id':r['upload_id']})
   total=linked+unassigned+len(unlinked)
-  return {'version':'asset-link-check-1.0','checked_at':utcnow(),'asset_register':bool(assets),'assets':len(assets),'work_orders':total,'linked':linked if assets else 0,'unverified':0 if assets else linked+len(unlinked),'unlinked_count':len(unlinked)if assets else 0,'unassigned':unassigned,'unlinked':unlinked[:limit]if assets else[],'definition':'Stored work orders whose equipment_id is not in the current local asset register. Checked after every import, whichever dataset arrives first.'}
+  plans={r['natural_key'].split('|')[0]for r in db.execute("SELECT natural_key FROM records WHERE kind='job-plans'")};pm={'schedules':0,'equipment_missing':[],'job_plan_missing':[]}
+  for r in db.execute("SELECT natural_key,data FROM records WHERE kind='pm-schedules' ORDER BY natural_key"):
+   d=json.loads(r['data']);pm['schedules']+=1
+   if assets and d.get('equipment_id')and d['equipment_id']not in assets:pm['equipment_missing'].append({'pm':r['natural_key'],'equipment_id':d['equipment_id']})
+   if plans and d.get('job_plan_id')not in plans:pm['job_plan_missing'].append({'pm':r['natural_key'],'job_plan_id':d.get('job_plan_id')})
+  pm.update({'equipment_checked':bool(assets),'job_plans_checked':bool(plans),'equipment_missing_count':len(pm['equipment_missing']),'job_plan_missing_count':len(pm['job_plan_missing']),'equipment_missing':pm['equipment_missing'][:limit],'job_plan_missing':pm['job_plan_missing'][:limit]})
+  return {'pm_schedules':pm,'version':'asset-link-check-1.1','checked_at':utcnow(),'asset_register':bool(assets),'assets':len(assets),'work_orders':total,'linked':linked if assets else 0,'unverified':0 if assets else linked+len(unlinked),'unlinked_count':len(unlinked)if assets else 0,'unassigned':unassigned,'unlinked':unlinked[:limit]if assets else[],'definition':'Stored work orders whose equipment_id is not in the current local asset register. Checked after every import, whichever dataset arrives first.'}
  def history(self):
   with self.connect()as db:
    runs=[dict(r)for r in db.execute('SELECT id,created,kind,filename,ledger FROM uploads ORDER BY rowid DESC LIMIT 30')];counts={r['kind']:r['n']for r in db.execute('SELECT kind,count(*) AS n FROM records GROUP BY kind')};links=self.link_report(db,50)

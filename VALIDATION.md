@@ -98,3 +98,17 @@ All figures above describe the 2026-11-21 build. The current build adds five imp
 Asset results are unchanged. Caveat: the extra aliases and the export-style set were written by the same author who had seen the original held-out headers. They are synthetic, so these gains are indicative, not independent evidence. Work-order development precision is 88.4%, below the 95% target.
 
 5. **Excel upload** (`tests/test_excel.py`). The first worksheet of an `.xlsx` file is converted with the standard library. Workbooks with XML entity declarations, oversized expansion, invalid structure or legacy `.xls` format are refused.
+
+### Client export review (2026-12-01)
+
+Four real client exports (an asset register, work orders, PM schedules and job plan tasks) were run locally and kept outside the repository. The fixes are listed in README. The current build runs **107/107** functional and HTTP tests. With the new reviewer options, the exports imported as follows:
+- asset register: 1,904 of 1,904
+- job plan tasks: 349 of 349
+- PM schedules: 265 of 275, plus 10 exact duplicates
+- work orders: 506 of 521; the 15 not imported are footer rows, unknown assets and floating-point negative costs
+
+The mapping model now also covers the two prototype datasets. On their small synthetic held-out sets it is weak:
+- job plans: 28 cases, 81.8% precision, 78.6% coverage
+- PM schedules: 106 cases, 87.9% precision, 31.1% coverage
+
+Both are below the 95% target. The real export headers for these files were all suggested correctly, but every suggestion still needs reviewer confirmation.

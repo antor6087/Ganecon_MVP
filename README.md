@@ -35,6 +35,17 @@ To test manual mapping, change a target or choose a source file with unfamiliar 
 4. **Wider mapping-model coverage.** Synthetic CMMS-export work-order aliases were added (see MODEL_CARD.md and the update in VALIDATION.md).
 5. **Excel upload.** `.xlsx` files are read with the standard library. Only the first worksheet is used, and formulas are not evaluated. Date cells become ISO text without a timezone, so the reviewer still declares the offset.
 
+### Changes from the first client export review
+
+After running four real client exports (kept outside this folder), the following were added. Each is optional or labelled, so default behaviour is unchanged:
+
+- Maximo statuses `WSCH`, `APPR`, `WPLAN`, `HOLD` and `SCHEDULED` count as open work. Rows whose identifier is "Total" or "Grand Total" are refused as report footers.
+- **Text characters → Repair Mac export characters** turns `Õ`→’, `Ô`→‘, `Ê`→space and `Ð`→– in text fields. The original text is kept.
+- **Dates without a time of day → Read as midnight local** accepts date-only timestamps with a declared UTC offset. Results then state day precision, and same-day jobs are excluded.
+- Criticality `NON` means not assessed. It is stored with no rating and a warning.
+- The per-cell limit is 15,000 characters (`MAX_CELL` in `core.py`).
+- New dataset types **Job plans** (key: job plan + task sequence) and **PM schedules** (key: PM + job plan). Their fields are marked `"origin": "prototype"` in `contracts.json`: they were defined from the client export column names, not from the client template, so confirm them before production use. PM executions per year are calculated from `frequency` and `frequency_unit`, and a supplied per-year column is not used. PM links to assets and job plans are re-checked after every import.
+
 ## Actual implementation
 
 - `contracts.json`: read-only snapshot of 18 work-order and 14 asset fields from the client server-side ingestion template, including requiredness and text limits.
@@ -60,7 +71,7 @@ The trained model is included. Rebuild it with `python train_model.py`; this fit
 
 - This is an isolated, single-user proof of concept. It has no production authentication, tenant isolation, encrypted SQLite store, client PostgreSQL/Blob adapter, queue service or SOC 2 attestation. Local origin/host checks and browser controls are prototype protections, not a security certification.
 - Use synthetic or de-identified data. Local imports persist until the owner manages the data folder; no automatic production retention policy is implemented.
-- CSV and .xlsx (first worksheet only; legacy .xls is refused); asset and work-order datasets only. PM schedules, job plans, CMMS connectors and live Azure OpenAI benchmarking remain future work, because their client field contracts are not in `contracts.json`.
+- CSV and .xlsx (first worksheet only; legacy .xls is refused); asset and work-order datasets only. CMMS connectors and live Azure OpenAI benchmarking remain future work. PM schedule and job plan fields are prototype-defined, not taken from the client template.
 - The selected ML model is a local, inspectable alternative to the previously proposed Azure mapping adapter, allowing a real credential-free demonstration. It does not validate Azure model performance or predict future equipment failures.
 - The synthetic header benchmark has five wrong suggestions and fifty abstentions. Human confirmation is mandatory even for a high score. Domain-adjudicated customer-file evaluation remains pending.
 - Missing data stays unavailable; it is not turned into zero or inferred failure evidence. Unknown work types/statuses are labelled and excluded from completed corrective-work analysis. Start-date semantics must be reviewed before a restore/repair measure is named.
