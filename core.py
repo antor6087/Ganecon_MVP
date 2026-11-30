@@ -225,14 +225,42 @@ def calculate(rows,kind,policy):
  n=len(elapsed);origin=policy.get('time_origin');mean=sum(elapsed)/n if n else None
  return {'version':CALC_VERSION,'time_origin':origin,'measure':'Mean restore time (MTTR)'if origin=='reported'else'Mean repair duration'if origin=='actual_start'else'Unavailable — date meaning not reviewed','definition':'Mean completion_date minus reviewed start_date, over completed CM/RM records. Restore time requires start_date to mean reported time.','mean_restore_hours':mean if origin=='reported'else None,'mean_repair_hours':mean if origin=='actual_start'else None,'qualifying_records':n,'excluded':dict(excluded),'by_equipment':[{'equipment_id':k,'records':len(v),'mean_hours':sum(v)/len(v)}for k,v in sorted(by_asset.items())],'downtime_hours_total':observed_sum('downtime_hours'),'downtime_rows':sum(r.get('downtime_hours')is not None for r in rows),'cost_total':observed_sum('cost_total'),'cost_rows':sum(r.get('cost_total')is not None for r in rows),'currency':policy.get('currency')or None,'warning':'Small synthetic/local population; this arithmetic summary is not a predictive model, calibrated confidence score or validated estimate of future performance.'}
 
-def evaluate(kind,headers,rows,decisions,policy,existing):
+REVIEW_VERSION='reviewer-edits-1.0'
+
+def check_review_edits(headers,rows,corrections,resolutions):
+ """Validate reviewer cell corrections and conflict decisions before they are applied."""
+ corrections=corrections or[];resolutions=resolutions or[]
+ if not isinstance(corrections,list)or not isinstance(resolutions,list):raise Problem('Corrections and conflict decisions must be lists.')
+ if len(corrections)>2000 or len(resolutions)>2000:raise Problem('Too many reviewer edits in one validation.')
+ records={r['record']for r in rows if not r['blank']};seen=set();clean=[]
+ for c in corrections:
+  if not isinstance(c,dict)or type(c.get('record'))is not int or not isinstance(c.get('source'),str)or not isinstance(c.get('value'),str):raise Problem('Each correction needs a record number, source column and text value.')
+  if c['record']not in records:raise Problem(f"Correction refers to record {c['record']}, which is not a data record in this file.")
+  if c['source']not in headers:raise Problem(f"Correction refers to unknown column {c['source']}.")
+  if len(c['value'])>5000:raise Problem('A corrected value is longer than 5,000 characters.')
+  if (c['record'],c['source'])in seen:raise Problem(f"Record {c['record']} column {c['source']} is corrected twice.")
+  seen.add((c['record'],c['source']));clean.append({'record':c['record'],'source':c['source'],'value':c['value']})
+ keys=set();decided=[]
+ for r in resolutions:
+  if not isinstance(r,dict)or not isinstance(r.get('key'),str)or not(r.get('keep')=='existing'or type(r.get('keep'))is int):raise Problem('Each conflict decision needs an identifier and the record to keep (a record number or "existing").')
+  if r['key']in keys:raise Problem(f"Identifier {r['key']} has more than one conflict decision.")
+  keys.add(r['key']);decided.append({'key':r['key'],'keep':r['keep']})
+ return sorted(clean,key=lambda c:(c['record'],headers.index(c['source']))),sorted(decided,key=lambda r:r['key'])
+
+def evaluate(kind,headers,rows,decisions,policy,existing,corrections=None,resolutions=None):
+ fixes=defaultdict(dict)
+ for c in corrections or[]:fixes[c['record']][c['source']]=c['value']
+ decided={r['key']:r['keep']for r in resolutions or[]};used=set();queue=[]
  fields={f['key']:f for f in CONTRACT['datasets'][kind]['columns']};key=CONTRACT['datasets'][kind]['key'];index={h:i for i,h in enumerate(headers)};items=[];issues=[];asset_ids={k for (t,k)in existing if t=='assets'}
  for raw in rows:
   if raw['blank']:items.append({'record':raw['record'],'status':'blank','data':None,'transforms':[],'raw':{}});continue
   data={f:None for f in fields};transforms=[];row_errors=[];raw_map=dict(zip(headers,raw['values']));row_warnings=[]
+  values=list(raw['values'])
+  for source,value in fixes.get(raw['record'],{}).items():
+   transforms.append({'source':source,'rule':REVIEW_VERSION+':correction','original':raw_map[source],'corrected':value});values[index[source]]=value
   for d in decisions:
    if not d['target']:continue
-   target=d['target'];value=raw['values'][index[d['source']]]
+   target=d['target'];value=values[index[d['source']]]
    try:
     out,transform,warning=normalise(fields[target],value,kind,d['unit'],policy);data[target]=out
     if transform:transforms.append({'source':d['source'],'target':target,**transform})
@@ -261,14 +289,25 @@ def evaluate(kind,headers,rows,decisions,policy,existing):
  for natural_key,group in groups.items():
   hashes={r['row_hash']for r in group};old=existing.get((kind,natural_key))
   if len(hashes)>1 or old is not None and any(h!=old['row_hash']for h in hashes):
-   for item in group:item['status']='rejected';issues.append({'record':item['record'],'severity':'error','field':key,'message':'Conflicting records share this identifier. Existing values are never silently overwritten.'})
+   keep=decided.get(natural_key);records=[i['record']for i in group]
+   if keep=='existing'and old is not None or keep in records:
+    used.add(natural_key);kept=None if keep=='existing'else next(i for i in group if i['record']==keep)
+    for item in group:
+     if kept is None or item['row_hash']!=kept['row_hash']:item['status']='rejected';issues.append({'record':item['record'],'severity':'info','field':key,'message':'Not imported: the reviewer kept '+('the existing record.'if kept is None else f"record {kept['record']} for this identifier.")})
+     elif item is not kept or old is not None and kept['row_hash']==old['row_hash']:item['status']='duplicate';issues.append({'record':item['record'],'severity':'info','field':key,'message':'Exact canonical duplicate of the kept record; excluded from inserts.'})
+     elif old is not None:item['replaces']=old['row_hash'];issues.append({'record':item['record'],'severity':'warning','field':key,'message':'Reviewer chose this record to replace the existing one. The previous version is archived, not deleted.'})
+   else:
+    queue.append({'key':natural_key,'existing':json.loads(old['data'])if old is not None and old.get('data')else None,'candidates':[{'record':i['record'],'data':i['data']}for i in group]})
+    for item in group:item['status']='rejected';issues.append({'record':item['record'],'severity':'error','field':key,'message':'Conflicting records share this identifier. Choose which record to keep in the review queue, or correct the identifier. Existing values are never silently overwritten.'})
   else:
    for j,item in enumerate(group):
     if old is not None or j>0:item['status']='duplicate';issues.append({'record':item['record'],'severity':'info','field':key,'message':'Exact canonical duplicate; excluded from inserts.'})
+ unused=sorted(set(decided)-used)
+ if unused:raise Problem('Conflict decisions do not match a current conflict: '+', '.join(unused)+'. Validate again without them.')
  ledger={status:sum(i['status']==status for i in items)for status in ['accepted','rejected','duplicate','blank']};ledger['parsed']=len(rows)
  assert ledger['parsed']==sum(ledger[k]for k in ['accepted','rejected','duplicate','blank'])
  accepted=[i['data']for i in items if i['status']=='accepted']
- return {'ledger':ledger,'issues':issues,'rows':items,'analytics':calculate(accepted,kind,policy),'asset_links_verified':bool(asset_ids)if kind=='work-orders'else None}
+ return {'ledger':ledger,'issues':issues,'rows':items,'analytics':calculate(accepted,kind,policy),'asset_links_verified':bool(asset_ids)if kind=='work-orders'else None,'review_queue':queue}
 
 def csv_export(rows,columns):
  out=io.StringIO(newline='');writer=csv.writer(out);writer.writerow(columns)
@@ -290,6 +329,7 @@ class Store:
    CREATE TABLE IF NOT EXISTS validations(id TEXT PRIMARY KEY,preview_id TEXT NOT NULL,created REAL NOT NULL,request TEXT NOT NULL,state_hash TEXT NOT NULL,result TEXT NOT NULL,committed TEXT);
    CREATE TABLE IF NOT EXISTS uploads(id TEXT PRIMARY KEY,created TEXT NOT NULL,kind TEXT NOT NULL,filename TEXT NOT NULL,raw_text TEXT NOT NULL,provenance TEXT NOT NULL,ledger TEXT NOT NULL,result TEXT NOT NULL);
    CREATE TABLE IF NOT EXISTS records(kind TEXT NOT NULL,natural_key TEXT NOT NULL,row_hash TEXT NOT NULL,data TEXT NOT NULL,upload_id TEXT NOT NULL,source_record INTEGER NOT NULL,raw TEXT NOT NULL,transforms TEXT NOT NULL,PRIMARY KEY(kind,natural_key),FOREIGN KEY(upload_id)REFERENCES uploads(id));
+   CREATE TABLE IF NOT EXISTS record_history(id INTEGER PRIMARY KEY,kind TEXT NOT NULL,natural_key TEXT NOT NULL,row_hash TEXT NOT NULL,data TEXT NOT NULL,upload_id TEXT NOT NULL,source_record INTEGER NOT NULL,raw TEXT NOT NULL,transforms TEXT NOT NULL,replaced_by TEXT NOT NULL,replaced_at TEXT NOT NULL,FOREIGN KEY(replaced_by)REFERENCES uploads(id));
    CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY,created TEXT NOT NULL,upload_id TEXT NOT NULL,event_type TEXT NOT NULL,FOREIGN KEY(upload_id)REFERENCES uploads(id));''')
  @contextmanager
  def connect(self):
@@ -298,7 +338,7 @@ class Store:
   except BaseException:db.rollback();raise
   finally:db.close()
  def state(self,db):
-  return {(r['kind'],r['natural_key']):dict(r)for r in db.execute('SELECT kind,natural_key,row_hash,upload_id FROM records ORDER BY kind,natural_key')}
+  return {(r['kind'],r['natural_key']):dict(r)for r in db.execute('SELECT kind,natural_key,row_hash,upload_id,data FROM records ORDER BY kind,natural_key')}
  def state_hash(self,db):return fingerprint([dict(r)for r in db.execute('SELECT kind,natural_key,row_hash,upload_id FROM records ORDER BY kind,natural_key')])
  def preview(self,kind,filename,text):
   if not isinstance(kind,str)or kind not in CONTRACT['datasets']:raise Problem('Choose work-orders or assets.')
@@ -329,11 +369,12 @@ class Store:
   if not reviewer or len(reviewer)>80:raise Problem('Enter the reviewer’s name or team identifier (1–80 characters).')
   with self.connect()as db:
    p=self._get_preview(db,request.get('preview_id'));decisions=validate_mapping(p['kind'],p['headers'],request.get('mapping'),policy)
-   result=evaluate(p['kind'],p['headers'],p['rows'],decisions,policy,self.state(db));state_hash=self.state_hash(db)
+   corrections,resolutions=check_review_edits(p['headers'],p['rows'],request.get('corrections'),request.get('resolutions'))
+   result=evaluate(p['kind'],p['headers'],p['rows'],decisions,policy,self.state(db),corrections,resolutions);state_hash=self.state_hash(db)
    identifier=str(uuid.uuid4());mapping_version='map-'+fingerprint({'mapping':decisions,'policy':policy})[:16]
-   provenance={'scope':'single-user-local-prototype','content_sha256':p['content_sha256'],'schema_version':SCHEMA_VERSION,'source_contract_sha256':CONTRACT['source_sha256'],'mapping_version':mapping_version,'mapping':decisions,'unit_rule_version':UNIT_VERSION,'calculation_version':CALC_VERSION,'model_version':self.mapper.metadata['version'],'model_sha256':self.mapper.hash,'reviewer':reviewer,'reviewed_at':utcnow(),'policy':policy,'asset_dataset_upload_ids':sorted({r['upload_id']for (kind,key),r in self.state(db).items()if kind=='assets'})}
+   provenance={'scope':'single-user-local-prototype','content_sha256':p['content_sha256'],'schema_version':SCHEMA_VERSION,'source_contract_sha256':CONTRACT['source_sha256'],'mapping_version':mapping_version,'mapping':decisions,'unit_rule_version':UNIT_VERSION,'calculation_version':CALC_VERSION,'model_version':self.mapper.metadata['version'],'model_sha256':self.mapper.hash,'reviewer':reviewer,'reviewed_at':utcnow(),'policy':policy,'review_edits_version':REVIEW_VERSION,'corrections':corrections,'conflict_decisions':resolutions,'asset_dataset_upload_ids':sorted({r['upload_id']for (kind,key),r in self.state(db).items()if kind=='assets'})}
    result.update({'validation_id':identifier,'preview_id':p['id'],'kind':p['kind'],'filename':p['filename'],'provenance':provenance,'expires_in_seconds':900})
-   saved={'mapping':decisions,'policy':policy,'reviewer':reviewer}
+   saved={'mapping':decisions,'policy':policy,'reviewer':reviewer,'corrections':corrections,'resolutions':resolutions}
    db.execute('INSERT INTO validations VALUES(?,?,?,?,?,?,NULL)',(identifier,p['id'],time.time(),json.dumps(saved),state_hash,json.dumps(result,allow_nan=False)))
   return result
  def commit(self,identifier,accept_warnings=False,confirm=False):
@@ -348,13 +389,17 @@ class Store:
    if not result['ledger']['accepted']:raise Problem('No new valid records to import. Resolve errors or review duplicate records.')
    if (result['ledger']['rejected']or any(i['severity']=='warning'for i in result['issues']))and accept_warnings is not True:raise Problem('Acknowledge the rejected rows and warnings before importing only the valid records.')
    # Re-evaluate on the locked current workspace; do not trust browser-supplied rows.
-   check=evaluate(p['kind'],p['headers'],p['rows'],saved['mapping'],saved['policy'],self.state(db))
+   check=evaluate(p['kind'],p['headers'],p['rows'],saved['mapping'],saved['policy'],self.state(db),saved.get('corrections'),saved.get('resolutions'))
    if check['ledger']!=result['ledger']or fingerprint(check['rows'])!=fingerprint(result['rows']):raise Problem('Validation is stale. Run validation again.',409)
    upload_id=str(uuid.uuid4());committed_at=utcnow();result.update({'upload_id':upload_id,'committed_at':committed_at,'replayed':False})
    result['provenance'].update({'dataset_version':upload_id,'dataset_fingerprint':fingerprint([i['data']for i in result['rows']if i['status']=='accepted']),'committed_at':committed_at})
    db.execute('INSERT INTO uploads VALUES(?,?,?,?,?,?,?,?)',(upload_id,committed_at,p['kind'],p['filename'],p['text'],json.dumps(result['provenance']),json.dumps(result['ledger']),json.dumps(result,allow_nan=False)))
    key=CONTRACT['datasets'][p['kind']]['key']
    for item in result['rows']:
+    if item['status']=='accepted'and item.get('replaces'):
+     moved=db.execute('INSERT INTO record_history(kind,natural_key,row_hash,data,upload_id,source_record,raw,transforms,replaced_by,replaced_at) SELECT kind,natural_key,row_hash,data,upload_id,source_record,raw,transforms,?,? FROM records WHERE kind=? AND natural_key=? AND row_hash=?',(upload_id,committed_at,p['kind'],item['data'][key],item['replaces'])).rowcount
+     if moved!=1:raise Problem('The record chosen for replacement changed. Validate again.',409)
+     db.execute('DELETE FROM records WHERE kind=? AND natural_key=?',(p['kind'],item['data'][key]))
     if item['status']=='accepted':db.execute('INSERT INTO records VALUES(?,?,?,?,?,?,?,?)',(p['kind'],item['data'][key],item['row_hash'],json.dumps(item['data']),upload_id,item['record'],json.dumps(item['raw']),json.dumps(item['transforms'])))
    if self.fault_hook:self.fault_hook('after-records')
    db.execute('INSERT INTO events(created,upload_id,event_type)VALUES(?,?,?)',(committed_at,upload_id,'ingestion_committed'))
